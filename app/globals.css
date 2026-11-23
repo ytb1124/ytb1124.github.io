@@ -73,7 +73,7 @@ p,h1,h2,h3,strong,span,a{overflow-wrap:break-word}
 .project-media.localized-thumbnail{background:#f4f1eb}
 .project-media.localized-thumbnail img{object-fit:contain}
 .project-card-link:hover .project-media img{transform:scale(1.025);filter:grayscale(.25)}
-.project-media.ensemble-thumbnail img{transform:scale(1.8);transform-origin:49.4% 50%}
+.project-media.ensemble-thumbnail img{transform:scale(1.8);transform-origin:left 55%;object-position:left center}
 .project-card-link:hover .project-media.ensemble-thumbnail img{transform:scale(1.845)}
 .project-card-link:hover .project-media:after{opacity:1;transform:none}
 .project-copy{padding-top:18px}

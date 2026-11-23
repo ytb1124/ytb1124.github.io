@@ -148,23 +148,23 @@
       "question": "Can listeners discover their own musical cues—and find them again in a song?",
       "system": "A Korean-language interactive listening prototype for cochlear implant (CI) users.",
       "methods": "Six-step sound setup, instrument solo/mute and mixing, section loops, optional audio visualizations, and two cue-comparison sets without scores.",
-      "result": "Implemented a browser prototype with an ensemble room, cue comparisons, personal listening reports, and JSON/CSV export. Audio uses pink-noise placeholders.",
-      "next": "Select the second song, record real stems and comparison clips, check phone/Bluetooth/CI playback and latency, then run initial usability sessions with 2–5 CI users.",
-      "limitation": "Real recordings and pitched melody are absent; the second song is undecided. Participant interviews, real-device checks, and user evaluation remain planned. Listening and learning benefits are untested.",
+      "result": "The ensemble room plays four recorded parts for “Happy Birthday to You.” A second song is in preparation.",
+      "next": "Prepare the second song and recorded comparison clips, check playback and latency on phones, Bluetooth devices, and CI streams, then run usability sessions with 2–5 CI users.",
+      "limitation": "The second song and cue-comparison clips currently use pink noise. Real-device checks and participant evaluation are planned.",
       "lesson": "Adjusting sound for a room and a drum response for a player led to a new question: can listeners choose the musical cues that work for them? This is a design motivation from earlier work, not evidence of benefit for CI users.",
-      "build": "Built a React/TypeScript and Web Audio prototype: six-step sound setup, an interactive ensemble room, two cue-question sets, reflection, listening reports, and browser-local JSON/CSV export.",
-      "findOut": "The interface and audio controls are implemented; the repository records browser and audio-node checks. Pink-noise placeholders support testing the flow, but do not establish musical pitch perception or benefits for CI users. No participant findings yet."
+      "build": "Built the ensemble room in React, TypeScript, and Web Audio so listeners can isolate, mix, and loop the four recorded parts of “Happy Birthday to You.” The app also supports sound setup, cue comparisons, listening reports, and JSON/CSV export.",
+      "findOut": "The first song can now be explored one instrument or phrase at a time. The comparison clips still use pink noise. Evaluation with CI listeners is planned."
     },
     "ko": {
       "question": "나에게 들리는 음악 단서를 발견하고, 노래 안에서 다시 찾을 수 있을까?",
       "system": "인공와우(CI) 사용자를 위한 한국어 인터랙티브 청취 프로토타입입니다.",
       "methods": "6단계 소리 맞춤, 악기 솔로·켜고 끄기·믹싱, 구간 반복, 선택형 오디오 시각화, 채점 없는 단서 비교 두 세트를 구현했습니다.",
-      "result": "합주실·단서 질문·청취 리포트·JSON/CSV 내보내기를 갖춘 브라우저 프로토타입을 구현했습니다. 소리는 핑크노이즈 자리표시입니다.",
-      "next": "두 번째 곡을 정하고 실제 스템과 비교 클립을 녹음한 뒤, 휴대전화·블루투스·CI 재생과 지연을 확인하고 CI 사용자 2–5명의 초기 사용성 평가를 진행할 예정입니다.",
-      "limitation": "실제 녹음과 음높이 있는 멜로디는 없고 두 번째 곡은 미정입니다. 참여자 인터뷰·실기기 검증·사용자 평가는 앞으로 할 일이며, 청취와 학습 효과는 검증하지 않았습니다.",
+      "result": "만나 합주실에서 「생일 축하합니다」의 네 악기 녹음을 재생할 수 있습니다. 두 번째 곡은 준비 중입니다.",
+      "next": "두 번째 곡과 녹음 기반 비교 클립을 준비하고, 휴대전화·블루투스·CI 스트리밍에서 재생과 지연을 확인한 뒤 CI 사용자 2–5명과 사용성 평가를 진행할 예정입니다.",
+      "limitation": "두 번째 곡과 단서 질문의 비교 클립에는 현재 핑크노이즈를 사용합니다. 실기기 검증과 참여자 평가를 계획하고 있습니다.",
       "lesson": "공간에 맞춘 소리 보정과 연주자에 맞춘 드럼 반응을 만들며, 이제 듣는 사람도 자신에게 유효한 음악 단서를 선택할 수 있을지 묻게 됐습니다. 이는 이전 경험에서 나온 설계 동기이며 CI 사용자에게 효과가 있다는 증거는 아닙니다.",
-      "build": "React·TypeScript·Web Audio로 6단계 소리 맞춤, 인터랙티브 합주실, 단서 질문 두 세트, 성찰, 청취 리포트, 브라우저 내 저장과 JSON/CSV 내보내기를 구현했습니다.",
-      "findOut": "화면과 오디오 조작을 구현했고 저장소에 브라우저·오디오 노드 검증 기록을 남겼습니다. 핑크노이즈로 동작 흐름을 확인하는 단계이며, 음악적 음높이 지각이나 CI 사용자의 청취 효과를 확인한 결과는 아직 없습니다."
+      "build": "React·TypeScript·Web Audio로 만나 합주실을 구현해 「생일 축하합니다」의 네 악기 녹음을 따로 듣고, 섞고, 구간별로 반복할 수 있게 했습니다. 소리 맞춤, 단서 질문, 청취 리포트와 JSON/CSV 내보내기도 지원합니다.",
+      "findOut": "첫 곡은 한 악기나 한 구절을 골라 들을 수 있습니다. 단서 질문에는 아직 핑크노이즈를 사용하며, CI 사용자와의 청취 평가는 앞으로 진행할 예정입니다."
     }
   }
 }

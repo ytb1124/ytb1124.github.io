@@ -8,6 +8,12 @@ import { ContributionBox, ProjectEvidence } from './project-evidence';
 import { RendererStudy } from './renderer-study';
 import { WritingCitation } from './writing-citation';
 
+const progressLabels = {
+  done: { en: 'Completed', ko: '완료' },
+  'in-progress': { en: 'In progress', ko: '진행 중' },
+  planned: { en: 'Not started', ko: '진행 전' },
+};
+
 export function ProjectDetail({project,locale}:{project:Project;locale:Locale}) {
   const ko = locale === 'ko';
   const isRendererStudy = project.slug === 'spatial-renderer-system-identification';
@@ -45,8 +51,8 @@ export function ProjectDetail({project,locale}:{project:Project;locale:Locale}) 
         <p><a href={project.plannedSubmission.href} target="_blank" rel="noopener noreferrer">{project.plannedSubmission.venue} ↗</a><br/>{project.plannedSubmission.description[locale]}</p>
       </section>}
       {project.progress && <section className="research-progress" aria-labelledby="progress-title">
-        <header><h2 id="progress-title">{ko?'연구 진행 상황':'Research progress'}</h2><p>{ko?'완료한 작업과 앞으로 검증할 내용을 구분합니다.':'Completed work and planned validation, shown separately.'}</p></header>
-        <ol>{project.progress.map(step=><li key={step.label.en} data-state={step.state}><span className="milestone-state">{step.state==='done'?(ko?'완료':'Completed'):(ko?'진행 전':'Not started')}</span><h3>{step.label[locale]}</h3><p>{step.detail[locale]}</p></li>)}</ol>
+        <header><h2 id="progress-title">{ko?'연구 진행 상황':'Research progress'}</h2></header>
+        <ol>{project.progress.map(step=><li key={step.label.en} data-state={step.state}><span className="milestone-state">{progressLabels[step.state][locale]}</span><h3>{step.label[locale]}</h3><p>{step.detail[locale]}</p></li>)}</ol>
       </section>}
       {isRendererStudy ? <RendererStudy locale={locale} resources={resources}/> : <div className="detail-overview"><ProjectEvidence slug={project.slug} locale={locale}/><ContributionBox slug={project.slug} locale={locale}/></div>}
       {!isRendererStudy&&summary&&<div className="project-next-step"><h2>Next step</h2><p>{summary.next}</p></div>}

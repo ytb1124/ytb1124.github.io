@@ -48,7 +48,7 @@
 .simple-project-image { display: block; aspect-ratio: 16/9; overflow: hidden; background: #151515; }
 .simple-project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .simple-project-image:hover img { transform: scale(1.025); }
-.simple-ensemble-image img { transform: scale(1.8); transform-origin: 49.4% 50%; }
+.simple-ensemble-image img { transform: scale(1.8); transform-origin: left 55%; object-position: left center; }
 .simple-ensemble-image:hover img { transform: scale(1.845); }
 .simple-project-meta { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; color: #aaa; font-size: 11px; line-height: 1.5; }
 .simple-section h3 { font-size: 18px; line-height: 1.45; }
