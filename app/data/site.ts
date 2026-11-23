@@ -16,6 +16,7 @@ export type Project = {
   image: string;
   imageKo?: string;
   gallery: string[];
+  galleryKo?: Record<string, string>;
   galleryCaptions?: Record<Locale, string>[];
   body: string[];
   video?: string;

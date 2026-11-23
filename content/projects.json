@@ -448,12 +448,18 @@
     "ongoing": true,
     "description": "A listening app for cochlear implant users. Mix four recorded parts of “Happy Birthday to You” in the ensemble room. A second song is in preparation.",
     "question": "Can listeners discover their own musical cues—and find them again in a song?",
-    "image": "/images/sound-manna/ensemble-room.jpg",
+    "image": "/images/sound-manna/ensemble-room-en.jpg",
+    "imageKo": "/images/sound-manna/ensemble-room.jpg",
     "gallery": [
-      "/images/sound-manna/ensemble-room.jpg",
-      "/images/sound-manna/stem-mixing.jpg",
-      "/images/sound-manna/cue-comparison.jpg"
+      "/images/sound-manna/ensemble-room-en.jpg",
+      "/images/sound-manna/stem-mixing-en.jpg",
+      "/images/sound-manna/cue-comparison-en.jpg"
     ],
+    "galleryKo": {
+      "/images/sound-manna/ensemble-room-en.jpg": "/images/sound-manna/ensemble-room.jpg",
+      "/images/sound-manna/stem-mixing-en.jpg": "/images/sound-manna/stem-mixing.jpg",
+      "/images/sound-manna/cue-comparison-en.jpg": "/images/sound-manna/cue-comparison.jpg"
+    },
     "body": [
       "What should listeners be able to choose for themselves? Building sound systems for venues and adapting a drum response for one performer led me to this question. Sound Manna lets cochlear implant (CI) users explore it through music.",
       "The implemented flow runs from sound activation through six sound-setup steps, an ensemble room, cue questions, reflection, and a personal listening report. Setup covers listening equipment and connection, comfortable volume, left–right balance, tone, instrument levels, and optional bass support. Listeners can revisit these choices from the ensemble room.",

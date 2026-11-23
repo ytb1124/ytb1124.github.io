@@ -97,7 +97,7 @@ export function ProjectCard({ project, locale, compact=false, eager=false }: { p
   return (
     <a className="project-card-link" href={localizedPath(locale, `/projects/${project.slug}`)} aria-label={locale==='ko'?(project.titleKo??project.title):project.title}>
       <article className={`project-card${compact?' is-compact':''}`}>
-        <div className={`project-media${project.slug==='sound-manna'?' ensemble-thumbnail':''}${project.imageKo?' localized-thumbnail':''}`}><PortfolioImage src={getProjectImage(project,locale)} alt="" width={1200} height={800}
+        <div className={`project-media${project.slug==='sound-manna'?' ensemble-thumbnail':''}${project.slug==='corrective-impulse-response'?' localized-thumbnail':''}`}><PortfolioImage src={getProjectImage(project,locale)} alt="" width={1200} height={800}
           sizes={compact ? '(max-width: 480px) 96px, (max-width: 1100px) 45vw, 285px' : '(max-width: 1100px) 45vw, 560px'}
           loading={compact || eager ? 'eager' : 'lazy'} fetchPriority={compact || eager ? 'low' : undefined} /></div>
         <div className="project-copy">
