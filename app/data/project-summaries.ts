@@ -1,17 +1,13 @@
 import summariesDocument from '../../content/project-summaries.json';
+import type { Locale } from './site';
 
 export type ProjectSummary = {
   question: string;
-  build: string;
-  findOut: string;
-  system: string;
-  methods: string;
+  situation: string;
+  task: string;
+  action: string;
   result: string;
-  next: string;
-  limitation: string;
-  lesson: string;
+  next?: string;
 };
 
-type LocalizedSummary = { en: ProjectSummary; ko: ProjectSummary };
-
-export const projectSummaries = summariesDocument as Record<string, LocalizedSummary>;
+export const projectSummaries: Record<string, Record<Locale, ProjectSummary>> = summariesDocument;

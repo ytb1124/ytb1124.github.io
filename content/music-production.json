@@ -31,14 +31,12 @@
         "videoUrl": "https://youtu.be/rM2CTQfp6gE",
         "body": {
           "en": [
-            "I designed and operated a 9.1-channel outdoor system using Yamaha DME7, Dante, and L-Acoustics KARA.",
-            "I handled speaker placement, alignment, network connections, signal routing, system tuning, and live operation.",
-            "This performance led to my later study of how the Sound xR Image renderer sets each speaker’s output level."
+            "I proposed an outdoor immersive concert with classmates. When our first proposal fell through, I secured department funding, booked three acts, and presented my sound system design to Yamaha Music Korea.",
+            "On the campus lawn, I tuned the 9.1-channel AFC Image system and mixed all three acts for about 200 people. After the show, I wanted to know how moving a source in the renderer changes each speaker’s level."
           ],
           "ko": [
-            "Yamaha DME7, Dante, L-Acoustics KARA를 사용한 야외 공연용 9.1채널 시스템을 설계하고 운영했습니다.",
-            "스피커 배치와 정렬, 네트워크 연결, 신호 라우팅, 시스템 튜닝과 공연 운영을 맡았습니다.",
-            "이 공연을 계기로 Sound xR Image 렌더러가 스피커별 출력 레벨을 정하는 방식을 연구하게 됐습니다."
+            "학우들과 야외 이머시브 공연을 기획했습니다. 첫 제안이 무산된 뒤 학과 지원금을 확보하고 세 팀을 섭외했습니다. 야마하뮤직코리아에는 제가 설계한 음향 시스템을 직접 발표했습니다.",
+            "공연 당일에는 교내 잔디밭에서 9.1채널 AFC Image 시스템을 튜닝하고 관객 약 200명 앞에서 세 팀의 믹싱을 맡았습니다. 공연에서 음원의 위치를 다루면서 렌더러가 스피커별 출력 레벨을 어떻게 정하는지 궁금해졌습니다."
           ]
         },
         "videoLabel": {
@@ -75,14 +73,12 @@
         "videoUrl": "https://youtu.be/JmjZB5Tf3co",
         "body": {
           "en": [
-            "Using Lee Doo-yong’s 2003 remake as the visual source, I created music with Suno AI, restored byeonsa narration with Waves ReGen, and mixed the sound in Dolby Atmos.",
-            "The project refers to the 1926 silent film Arirang, whose original print is no longer available. Surviving period recordings informed the new music.",
-            "I also made a stereo version for YouTube. This is a reinterpretation using the remake, rather than a reconstruction of the original film soundtrack."
+            "I built a new soundtrack for a scene from Arirang. The 1926 film is lost, so I worked with footage from Lee Doo-yong’s 2003 remake and a surviving recording of a byeonsa, a narrator who performed alongside silent films.",
+            "I restored the narrator’s voice with Waves ReGen and used period recordings as a reference for new music created with Suno AI. I mixed the scene in Dolby Atmos and prepared a stereo version for YouTube."
           ],
           "ko": [
-            "이두용 감독의 2003년 리메이크 영상을 바탕으로 Suno AI로 음악을 만들고 Waves ReGen으로 변사 음성을 복원한 뒤 Dolby Atmos로 믹싱했습니다.",
-            "이 작업은 원본 필름이 남아 있지 않은 1926년 무성영화 아리랑에서 출발했습니다. 음악을 만들 때 당시의 음반 자료를 참고했습니다.",
-            "YouTube용 스테레오 버전도 만들었습니다. 원작의 사운드를 그대로 복원한 작업이 아니라 리메이크 영상에 새로운 소리를 입힌 재해석입니다."
+            "영화 「아리랑」의 한 장면에 소리를 새로 입혔습니다. 1926년 원작 필름은 남아 있지 않아 이두용 감독의 2003년 리메이크 영상과 당시 무성영화를 해설하던 변사의 음성 녹음을 재료로 삼았습니다.",
+            "Waves ReGen으로 변사의 목소리를 복원하고 당시 음반을 참고해 Suno AI로 새 음악을 만들었습니다. 목소리와 음악을 영상에 맞춰 Dolby Atmos로 믹싱한 뒤 YouTube용 스테레오 버전도 완성했습니다."
           ]
         },
         "videoLabel": {
@@ -122,12 +118,12 @@
         "websiteUrl": "https://stagematrix.site",
         "body": {
           "en": [
-            "Within the team project, I independently designed the interface and user flows, developed the frontend and backend, and set up the server.",
+            "On a team of four, I designed the interface and user flows, built the frontend and backend, and set up the server for a searchable directory of Seoul venues and live engineers.",
             "MATRIX brings together venue rental, sound, lighting, stage, and backline information that is often scattered across websites, documents, and direct inquiries. It organizes this information into consistent fields to help engineers and artists compare production conditions.",
             "Started by four Audio Production students at Dong-ah Institute of Media and Arts, the nonprofit project also connects users with public engineer profiles. Sources and verification dates help users assess the information before contacting venues and engineers directly."
           ],
           "ko": [
-            "팀 프로젝트에서 서비스의 화면과 사용자 흐름을 설계하고, 프론트엔드·백엔드 개발과 서버 구축까지 혼자 맡았습니다.",
+            "네 명으로 구성된 팀에서 화면과 사용자 흐름을 설계하고 프론트엔드·백엔드 개발과 서버 구축을 맡았습니다. 서울의 공연장과 라이브 엔지니어를 검색할 수 있습니다.",
             "홈페이지와 문서, 개별 문의에 흩어진 공연장의 대관·음향·조명·무대·백라인 정보를 한곳에 모았습니다. 공연장마다 다른 정보를 같은 항목으로 정리해 엔지니어와 아티스트가 제작 조건을 비교할 수 있도록 돕습니다.",
             "동아방송예술대학교 음향제작학과 학생 네 명이 시작한 비영리 프로젝트로, 공연장 탐색과 함께 공개 엔지니어 프로필을 제공합니다. 정보의 출처와 확인일을 함께 관리하며, 실제 대관과 섭외는 각 공연장과 엔지니어에게 직접 문의하는 방식입니다."
           ]

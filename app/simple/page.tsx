@@ -72,7 +72,7 @@ export default function SimplePage() {
           <div className="simple-section-content simple-project-grid">
             {catalogProjects.map(project => {
               const summary = getProjectSummary(project, 'en');
-              const technicalRole = projectSummaries[project.slug]?.en?.build ?? project.contribution?.design.en;
+              const technicalRole = projectSummaries[project.slug]?.en?.action ?? project.contribution?.design.en;
               return (
               <article className="simple-project" id={project.slug} key={project.slug}>
                 <a className={`simple-project-image${project.slug === 'sound-manna' ? ' simple-ensemble-image' : ''}`} href={`/projects/${project.slug}`} aria-label={`Read more about ${project.title}`}><PortfolioImage src={project.image} alt={project.title} width={1200} height={750} sizes="auto, (max-width: 900px) 45vw, 360px" /></a>
@@ -140,7 +140,7 @@ export default function SimplePage() {
             <div className="simple-bio">
               <dl className="simple-facts">
                 <div><dt>Based in</dt><dd>{site.pageContent.en.contact.location}</dd></div>
-                <div><dt>Education</dt><dd>{writing.degree}, {writing.school}<br />{writing.period} · {writing.gpa}</dd></div>
+                <div><dt>Education</dt><dd>{writing.school}{site.experience.education.map(([,degree,period]) => <span className="simple-career" key={degree}>{degree} · {period}</span>)}</dd></div>
                 <div><dt>Experience</dt><dd>{writing.highlights.map(([period, role, organization]) => <span className="simple-career" key={`${period}-${role}`}>{role} · {organization} · {period}</span>)}</dd></div>
               </dl>
             </div>

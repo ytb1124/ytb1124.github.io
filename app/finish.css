@@ -400,3 +400,25 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   /* Labels never drop below 12px */
   .site-frame main :is(.home-inquiry-focus, .section-eyebrow) { font-size: var(--fs-label) !important; }
 }
+
+/* About: the two research columns hold several short paragraphs, and the
+   research question sits above the plan as a plain indented line. */
+.site-frame .about-research p + p { margin-top: 14px; }
+.site-frame .about-research #next { scroll-margin-top: calc(var(--header-height) + 24px); }
+.site-frame .about-question {
+  margin: 0 0 18px; padding: 2px 0 2px 16px; border-left: 2px solid var(--ink);
+  color: var(--ink); font-size: var(--fs-lead); line-height: 1.6;
+}
+
+/* Home: one line on where the research is going, under the three strands. */
+.site-frame .home-next {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 8px 32px; align-items: baseline;
+  margin-top: 56px; padding-top: 20px; border-top: 1px solid #2a2a27;
+}
+.site-frame .home-next > span { color: var(--muted); font-size: var(--fs-label); }
+.site-frame .home-next > p { max-width: 62ch; margin: 0; color: var(--ink); font-size: var(--fs-body); line-height: 1.7; }
+.site-frame .home-next > a { font-size: var(--fs-small); text-decoration: underline; text-decoration-color: rgba(236, 235, 230, .35); text-underline-offset: 4px; white-space: nowrap; }
+.site-frame .home-next > a:hover { text-decoration-color: currentColor; }
+@media (max-width: 760px) {
+  .site-frame .home-next { grid-template-columns: 1fr; margin-top: 40px; }
+}

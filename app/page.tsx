@@ -13,7 +13,7 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
       <section className="home-hero">
         <HeroShader />
         <h1>{home.hero.split('\n').map(line => <span key={line}>{line}</span>)}</h1>
-        <p className="hero-caption"><span>{home.role}</span><span aria-hidden="true">·</span><a href={site.socials.cv} target="_blank" rel="noopener noreferrer">View CV ↗</a></p>
+        <p className="hero-caption"><span>{home.role}</span><span aria-hidden="true">·</span><a href={site.socials.cv} target="_blank" rel="noopener noreferrer">{locale === 'ko' ? '이력서 보기 ↗' : 'View CV ↗'}</a></p>
         <a className="hero-orb" href="#at-a-glance" aria-label={locale === 'ko' ? '짧은 소개 보기' : 'A little about me'} />
       </section>
       <section className="home-brief" id="at-a-glance" aria-labelledby="home-intro-title">
@@ -50,6 +50,11 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
             </li>
           ))}
         </ol>
+        <div className="home-next">
+          <span>{copy.nextLabel}</span>
+          <p>{copy.next}</p>
+          <a href={`${localizedPath(locale, '/profile')}#next`}>{copy.nextLink} <span aria-hidden="true">→</span></a>
+        </div>
         <p className="research-motto">Unity without Uniformity.</p>
         <p className="research-motto-copy"><span>Different ways of experiencing and expressing music.</span><span>One shared musical experience.</span></p>
       </section>

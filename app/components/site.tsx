@@ -101,7 +101,7 @@ export function ProjectCard({ project, locale, compact=false, eager=false }: { p
           sizes={compact ? '(max-width: 480px) 96px, (max-width: 1100px) 45vw, 285px' : '(max-width: 1100px) 45vw, 560px'}
           loading={compact || eager ? 'eager' : 'lazy'} fetchPriority={compact || eager ? 'low' : undefined} /></div>
         <div className="project-copy">
-          <div className="project-meta"><span>{project.year}</span><span>{locale === 'ko' ? (koreanCategories[project.category] ?? project.category) : project.category}</span></div>
+          <div className="project-meta"><span>{project.year}{project.ongoing && (locale === 'ko' ? '–현재' : '–Present')}</span><span>{locale === 'ko' ? (koreanCategories[project.category] ?? project.category) : project.category}</span></div>
           <h3>{locale==='ko'?(project.titleKo??project.title):project.title}</h3>
           {project.status && <span className="project-status">{projectStatusLabel(project.status,locale)}</span>}
           <p className="project-question">{localizedQuestion}</p>

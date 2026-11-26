@@ -15,7 +15,7 @@
 .site-frame .header-actions { margin-left: 32px; }
 .site-frame .overview-page,
 .site-frame .detail-review { padding: calc(var(--header-height) + 32px) var(--gutter) 64px; }
-.site-frame :is(.catalog-group, .music-overview section, #selected-writing, #at-a-glance) {
+.site-frame :is(.catalog-group, .music-overview section, #selected-writing, #at-a-glance, #process) {
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
@@ -363,3 +363,51 @@
 .site-frame .home-inquiry .research-motto-copy,
 .site-frame .question-progression .research-motto-copy { margin: 18px 0 0; color: #aaa; font-family: inherit; font-size: clamp(14px, 1.5vw, 17px); line-height: 1.65; letter-spacing: 0; text-align: center; }
 .research-motto-copy > span { display: block; }
+
+/* Keep the four stages near the research question, before supporting media. */
+.project-story {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin: 0 auto 3rem;
+  max-width: 1040px;
+  text-align: left;
+}
+.locale-ko .detail-title h1, .locale-ko .project-story dd { word-break: keep-all; overflow-wrap: anywhere; }
+.project-story h2 { margin: 0; font-size: 1.3rem; font-weight: 500; }
+.project-story dl { margin: 0; }
+.project-story dl > div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.project-story dl > div:first-child { padding-top: 0; }
+.project-story dt { color: var(--muted); font-size: .875rem; line-height: 1.8; }
+.project-story dd { margin: 0; max-width: 66ch; color: var(--ink); font-size: 1rem; line-height: 1.7; }
+.project-story details { margin-top: .65rem; font-size: .875rem; color: var(--soft); }
+.project-story summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: .2em; }
+.project-story details p { margin: .5rem 0 0; }
+.education-programs.education-line { display: block; }
+.education-programs ul { padding: 0; margin: .5rem 0; list-style: none; }
+.education-programs li { padding-block: .2rem; font-size: 1rem; }
+.education-programs p { margin: .5rem 0 0; font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .project-story { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem; }
+  .project-story dl > div { grid-template-columns: 1fr; gap: .25rem; }
+  .project-story dt { font-weight: 500; }
+}
+
+/* Stage and seat views retain the proportions of the field photographs. */
+.field-photos { max-width: 54rem; margin: 0 auto 2.5rem; }
+.field-photos .detail-gallery {
+  grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+  gap: clamp(.625rem, 2vw, 1.5rem);
+  padding: 0;
+  border: 0;
+}
+.field-photos .detail-gallery .gallery-frame { grid-column: auto; }
+.field-photos .detail-gallery img { width: 100%; height: auto; aspect-ratio: auto; background: transparent; }
+.field-photos figcaption { line-height: 1.5; }

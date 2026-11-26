@@ -41,7 +41,11 @@ copied(site.home.intro, '');
 copied(site.pageContent.en.contact.location, 'contact');
 copied(site.pageContent.en.contact.intro, 'contact');
 copied(site.contact.email, 'contact');
-for (const field of ['school', 'degree', 'period', 'gpa']) copied(experience[field], 'experience');
+copied(experience.school, 'experience');
+for (const [,degree,period] of site.experience.education) {
+  copied(degree, 'experience');
+  copied(period, 'experience');
+}
 for (const [, role, organization] of experience.highlights) {
   copied(role, 'experience');
   copied(organization, 'experience');
@@ -52,7 +56,16 @@ assert.deepEqual(simple.projectSlugs, catalog.map(project => project.slug), 'Cat
 for (const project of catalog) {
   copied(project.title, 'projects');
   copied(project.summary?.en ?? project.description, 'projects');
-  copied(summaries[project.slug]?.en?.build, `projects/${project.slug}`);
+  const story = summaries[project.slug];
+  copied(story?.en?.action, `projects/${project.slug}`);
+  for (const locale of ['en','ko']) {
+    const route = `${locale === 'ko' ? 'ko/' : ''}projects/${project.slug}`;
+    const page = readPage(route);
+    for (const stage of ['situation','task','action','result']) {
+      const value = story?.[locale]?.[stage];
+      if (value?.trim()) assert.ok(page.text.includes(normalize(value)), `Missing ${stage} in /${route}`);
+    }
+  }
   if (project.plannedSubmission) copied(project.plannedSubmission.description.en, `projects/${project.slug}`);
   for (const resource of project.resources ?? []) assert.ok(simple.links.includes(resource.href), `Missing project resource: ${resource.href}`);
 }
