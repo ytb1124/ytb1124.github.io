@@ -2,7 +2,7 @@ import projectsDocument from '../../content/projects.json';
 import siteDocument from '../../content/site.json';
 
 export type Locale = 'en' | 'ko';
-export type ProjectResource = { href: string; label: { en: string; ko: string }; localized?: boolean; kind?: 'paper' | 'article' };
+export type ProjectResource = { href: string; hrefKo?: string; label: { en: string; ko: string }; localized?: boolean; kind?: 'paper' | 'article' };
 export type Project = {
   slug: string;
   hidden?: boolean;
@@ -69,11 +69,15 @@ export function getProjectImage(project: Project, locale: Locale) {
   return locale === 'ko' ? project.imageKo ?? project.image : project.image;
 }
 
-export function getProjectResources(project: Project): ProjectResource[] {
-  return project.resources ?? (project.reports ? [
+export function getProjectResources(project: Project, locale: Locale = 'en'): ProjectResource[] {
+  if (project.resources) return project.resources.map(resource => ({
+    ...resource,
+    href: locale === 'ko' ? resource.hrefKo ?? resource.href : resource.href,
+  }));
+  return project.reports ? [
     { href: project.reports.ko, label: { en: 'Report (KO) ↗', ko: '한글 보고서 ↗' } },
     { href: project.reports.en, label: { en: 'Report (EN) ↗', ko: '영문 보고서 ↗' } },
-  ] : []);
+  ] : [];
 }
 
 export function projectStatusLabel(status: Project['status'], locale: Locale) {

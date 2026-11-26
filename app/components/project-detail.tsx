@@ -20,7 +20,7 @@ export function ProjectDetail({project,locale}:{project:Project;locale:Locale}) 
   const title = ko ? project.titleKo ?? project.title : project.title;
   const body = ko ? koreanProjectBodies[project.slug] ?? project.body : project.body;
   const summary = projectSummaries[project.slug]?.[locale];
-  const resources = getProjectResources(project);
+  const resources = getProjectResources(project, locale);
   const publications = project.slug === writingProjectSlug ? getSelectedWriting(locale) : [];
   return <PageShell locale={locale} path={`/projects/${project.slug}`}>
     <article className={`project-detail detail-review project-${project.slug} locale-${locale}`}>

@@ -6,7 +6,7 @@ export const writingProjectSlug = 'corrective-impulse-response';
 export function getSelectedWriting(locale: Locale) {
   const copy = site.pageContent[locale].experience;
   const project = allProjects.find(item => item.slug === writingProjectSlug);
-  const resources = project ? getProjectResources(project) : [];
+  const resources = project ? getProjectResources(project, locale) : [];
   return [
     {
       id: 'conference-paper',
@@ -17,7 +17,7 @@ export function getSelectedWriting(locale: Locale) {
       citation: copy.paperCitation,
       award: copy.writingAward,
       lang: locale,
-      links: resources.filter(resource => resource.kind === 'paper'),
+      href: resources.find(resource => resource.kind === 'paper')?.href,
     },
     {
       id: 'magazine-article',
@@ -27,7 +27,7 @@ export function getSelectedWriting(locale: Locale) {
       title: copy.magazineTitle.replace(/\s*↗$/, ''),
       citation: copy.magazineCitation,
       lang: locale,
-      links: resources.filter(resource => resource.kind === 'article'),
+      href: resources.find(resource => resource.kind === 'article')?.href,
     },
   ].filter(item => project && item.title);
 }

@@ -120,7 +120,7 @@ export default function SimplePage() {
               <p className="simple-eyebrow">{publication.kind}</p>
               <WritingCitation publication={publication} />
               {publication.award && <p className="simple-award">{publication.award}</p>}
-              <ul className="simple-links">{publication.links.map(link => <li key={link.href}><ResourceLink href={link.href}>{link.label.en.replace(/\s*↗$/, '')}</ResourceLink></li>)}</ul>
+
             </article>)}
             {plannedSubmissions.map(project => {
               const submission = project.plannedSubmission!;
