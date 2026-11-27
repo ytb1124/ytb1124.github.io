@@ -2,6 +2,9 @@ import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:
 import { join } from 'node:path';
 
 const root = join(process.cwd(), 'dist/client');
+const reports = join(root, 'reports');
+cpSync(join(reports, 'corrective-ir-paper-en.pdf'), join(reports, 'corrective-ir-en.pdf'));
+
 const routes = ['', 'admin', 'contact', 'experience', 'music-production', 'profile', 'projects', 'publications', 'simple', 'ko', 'ko/contact', 'ko/experience', 'ko/music-production', 'ko/profile', 'ko/projects', 'ko/publications'];
 function collectProjectRoutes(dir, prefix = '') {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
