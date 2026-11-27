@@ -49,7 +49,7 @@
             "slug": "room-correction-listening-study"
           },
           {
-            "label": "TUTTI (Spatial Audio Editor and Playback Engine)",
+            "label": "TUTTI (Immersive Audio Processor)",
             "slug": "spatial-renderer-system-identification"
           }
         ]
@@ -146,7 +146,7 @@
             "slug": "room-correction-listening-study"
           },
           {
-            "label": "TUTTI (공간 음향 편집기와 재생 엔진)",
+            "label": "TUTTI (이머시브 오디오 프로세서)",
             "slug": "spatial-renderer-system-identification"
           }
         ]
