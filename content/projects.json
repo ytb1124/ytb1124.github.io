@@ -317,6 +317,7 @@
       "/framer/projects/electronic-drums/02.jpeg"
     ],
     "repository": "https://github.com/ytb1124/performer-tailored-electronic-drums",
+    "video": "https://www.youtube.com/embed/8SJBnzdwtaA?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3",
     "body": [
       "For the snare and ride, I adjusted two things separately. The strength of a stroke determines which recorded sample plays and how loud it is. I set the switching points by hand for each instrument so the drummer could reach its softer and harder sounds.",
       "The hi-hat needed a different control. I used the pedal position (MIDI CC4) to set how open the hi-hat sounds while the stick controlled the level of each hit."
