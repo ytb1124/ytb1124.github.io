@@ -21,7 +21,7 @@ export type MusicProductionContent = {
       videoLabel: LocalizedText;
       reports: LocalizedText | null;
       reportLabel: LocalizedText | null;
-      sources: { label: string; href: string }[];
+      sources: { label: string; labelKo?: string; href: string }[];
     }[];
   };
   studio: {

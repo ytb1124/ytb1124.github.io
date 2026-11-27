@@ -29,7 +29,7 @@
         }
       ]
     ],
-    "experience": "Questions shaped by more than 200 live performances.",
+    "experience": "Questions shaped by live sound work at 200+ concerts, services, and events.",
     "workIntro": "My projects started with the sound of a room, then turned to the touch of a drummer and the parts of a song a listener can follow.",
     "directionTitle": "From immersive audio, to musical expression, to musical participation.",
     "directionIntro": "Live sound taught me to listen to a room. Building instruments led me to listen to the performer. Now I want to understand what helps more people take part.",
@@ -45,7 +45,7 @@
             "slug": "corrective-impulse-response"
           },
           {
-            "label": "Room Correction Beyond the Center Seat",
+            "label": "Predicting How Room Correction Changes Listener Ratings Across Seats",
             "slug": "room-correction-listening-study"
           },
           {
@@ -74,7 +74,7 @@
         "title": "Musical Participation",
         "focus": "How we join in",
         "question": "How can we be different, yet together?",
-        "body": "In Sound Manna, listeners can follow one instrument through “Happy Birthday to You” or hear all four together. A second song is in preparation.",
+        "body": "A virtual rehearsal room where listeners can explore a song, compare sounds, and record which musical cues they hear.",
         "links": [
           {
             "label": "Sound Manna · prototype",
@@ -126,7 +126,7 @@
         }
       ]
     ],
-    "experience": "200회 이상의 공연 현장에서 시작된 질문들.",
+    "experience": "200회 넘는 공연·예배·행사의 음향을 맡으며 생긴 질문들.",
     "workIntro": "공연장의 울림에서 출발해 드러머 한 사람의 터치, 그리고 청취자가 합주에서 따라갈 수 있는 소리로 질문을 넓혀 왔습니다.",
     "directionTitle": "이머시브 오디오에서 음악적 표현으로, 그리고 음악적 참여로.",
     "directionIntro": "공연 음향을 하며 공간의 소리를 듣게 됐고, 악기를 만들며 연주자에게 귀를 기울이게 됐습니다. 이제는 더 많은 사람이 음악에 참여하려면 무엇이 필요한지 묻고 싶습니다.",
@@ -142,7 +142,7 @@
             "slug": "corrective-impulse-response"
           },
           {
-            "label": "객석 중앙에 맞춘 보정은 다른 자리에서도 통할까?",
+            "label": "룸 보정에 따른 좌석별 청취 점수 변화 예측",
             "slug": "room-correction-listening-study"
           },
           {
@@ -171,7 +171,7 @@
         "title": "음악적 참여",
         "focus": "어떻게 함께하는가",
         "question": "우리는 어떻게 서로 다르면서도 함께할 수 있을까?",
-        "body": "소리와 만나에서 「생일 축하합니다」를 들으며 한 악기를 따라가거나 네 악기의 합주를 들을 수 있습니다. 두 번째 곡은 준비 중입니다.",
+        "body": "가상 합주실에서 곡을 파트별로 듣고 소리를 비교하며, 내가 음악을 구별할 때 어떤 단서를 쓰는지 기록하는 웹 프로토타입입니다.",
         "links": [
           {
             "label": "소리와 만나 · 프로토타입",

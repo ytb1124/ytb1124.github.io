@@ -14,12 +14,12 @@
         "year": "2025",
         "category": {
           "en": "Immersive Live Performance",
-          "ko": "Immersive Live Performance"
+          "ko": "이머시브 라이브 공연"
         },
-        "title": "Yamaha AFC Image",
+        "title": "Yamaha Sound xR Image Outdoor Performance",
         "question": {
-          "en": "An outdoor immersive performance with a 9.1-channel Yamaha AFC Image system.",
-          "ko": "Yamaha AFC Image 9.1채널 시스템으로 구현한 야외 이머시브 라이브 공연입니다."
+          "en": "Away from the center of a live audience, stereo sound can pull toward the nearer speaker. Could listeners at our campus concert hear each musician where they saw them onstage?",
+          "ko": "라이브 공연에서 중앙을 벗어나면 소리가 가까운 쪽 스피커로 쏠리기 쉽습니다. 교내 공연에서 관객이 무대 위 연주자를 보는 방향과 그 연주가 들리는 방향을 맞출 수 있을까요?"
         },
         "image": "/framer/projects/live-immerssive-audio/cover.jpeg",
         "gallery": [
@@ -31,12 +31,12 @@
         "videoUrl": "https://youtu.be/rM2CTQfp6gE",
         "body": {
           "en": [
-            "I proposed an outdoor immersive concert with classmates. When our first proposal fell through, I secured department funding, booked three acts, and presented my sound system design to Yamaha Music Korea.",
-            "On the campus lawn, I tuned the 9.1-channel AFC Image system and mixed all three acts for about 200 people. After the show, I wanted to know how moving a source in the renderer changes each speaker’s level."
+            "I planned and directed the outdoor concert and designed and tuned its 9.1-channel Yamaha Sound xR Image system. I used the renderer to place each instrument at its musician’s stage position.",
+            "I mixed all three acts live at front of house for an audience of about 200 on the campus lawn. The linked recording is the mix from that performance."
           ],
           "ko": [
-            "학우들과 야외 이머시브 공연을 기획했습니다. 첫 제안이 무산된 뒤 학과 지원금을 확보하고 세 팀을 섭외했습니다. 야마하뮤직코리아에는 제가 설계한 음향 시스템을 직접 발표했습니다.",
-            "공연 당일에는 교내 잔디밭에서 9.1채널 AFC Image 시스템을 튜닝하고 관객 약 200명 앞에서 세 팀의 믹싱을 맡았습니다. 공연에서 음원의 위치를 다루면서 렌더러가 스피커별 출력 레벨을 어떻게 정하는지 궁금해졌습니다."
+            "야외 공연의 기획과 연출을 총괄하고 9.1채널 Yamaha Sound xR Image 시스템의 설계와 튜닝을 맡았습니다. 렌더러에서 각 악기의 소리를 해당 연주자의 무대 위치에 배치했습니다.",
+            "교내 잔디밭에 모인 관객 약 200명 앞에서 세 팀의 공연을 모두 FOH에서 직접 믹싱했습니다. 아래 영상에서 당시 믹스를 들을 수 있습니다."
           ]
         },
         "videoLabel": {
@@ -51,7 +51,8 @@
           "en": "Open the field case study →",
           "ko": "현장 사례 보고서 열기 →"
         },
-        "sources": []
+        "sources": [],
+        "titleKo": "Yamaha Sound xR Image 야외 공연"
       },
       {
         "id": "arirang-1926",
@@ -62,8 +63,8 @@
         },
         "title": "Arirang: Sound Reinterpretation",
         "question": {
-          "en": "A Dolby Atmos reinterpretation of Arirang, with new music and restored narration.",
-          "ko": "새로운 음악과 복원한 변사 음성을 Dolby Atmos로 믹싱해 아리랑을 다시 해석했습니다."
+          "en": "The original footage of Na Un-gyu’s 1926 silent film Arirang is lost. How might a surviving narration recording give a scene from the film a new soundtrack?",
+          "ko": "나운규의 1926년 무성영화 「아리랑」은 필름이 남아 있지 않습니다. 남아 있는 내레이션 녹음으로 한 장면의 소리를 다시 구성할 수 있을까요?"
         },
         "image": "/framer/projects/arirang/cover.png",
         "gallery": [
@@ -73,12 +74,12 @@
         "videoUrl": "https://youtu.be/JmjZB5Tf3co",
         "body": {
           "en": [
-            "I built a new soundtrack for a scene from Arirang. The 1926 film is lost, so I worked with footage from Lee Doo-yong’s 2003 remake and a surviving recording of a byeonsa, a narrator who performed alongside silent films.",
-            "I restored the narrator’s voice with Waves ReGen and used period recordings as a reference for new music created with Suno AI. I mixed the scene in Dolby Atmos and prepared a stereo version for YouTube."
+            "I paired the surviving narration with footage from Lee Doo-yong’s 2003 remake. I restored the voice with Waves ReGen and used Suno AI to create music inspired by period recordings.",
+            "I mixed the restored narration and new score to picture in Dolby Atmos and prepared a stereo version for YouTube."
           ],
           "ko": [
-            "영화 「아리랑」의 한 장면에 소리를 새로 입혔습니다. 1926년 원작 필름은 남아 있지 않아 이두용 감독의 2003년 리메이크 영상과 당시 무성영화를 해설하던 변사의 음성 녹음을 재료로 삼았습니다.",
-            "Waves ReGen으로 변사의 목소리를 복원하고 당시 음반을 참고해 Suno AI로 새 음악을 만들었습니다. 목소리와 음악을 영상에 맞춰 Dolby Atmos로 믹싱한 뒤 YouTube용 스테레오 버전도 완성했습니다."
+            "남아 있는 내레이션과 이두용 감독의 2003년 리메이크 영상을 바탕으로 장면을 재구성했습니다. Waves ReGen으로 목소리를 복원하고 당시 음반을 참고해 Suno AI로 새 음악을 만들었습니다.",
+            "복원한 내레이션과 음악을 영상에 맞춰 Dolby Atmos로 믹싱하고, YouTube에서 들을 수 있는 스테레오 버전도 제작했습니다."
           ]
         },
         "videoLabel": {
@@ -89,12 +90,14 @@
         "reportLabel": null,
         "sources": [
           {
-            "label": "Byeonsa / audio reference",
-            "href": "https://youtu.be/MAmpVgZMVa4"
+            "label": "Narration and audio reference",
+            "href": "https://youtu.be/MAmpVgZMVa4",
+            "labelKo": "내레이션·음원 자료"
           },
           {
             "label": "Visual source",
-            "href": "https://youtu.be/-BC8m7ST5Us"
+            "href": "https://youtu.be/-BC8m7ST5Us",
+            "labelKo": "영상 자료"
           }
         ],
         "titleKo": "아리랑: 소리로 다시 해석하기"
@@ -108,8 +111,8 @@
         },
         "title": "MATRIX",
         "question": {
-          "en": "A nonprofit platform connecting venue information, technical specifications, and engineers for live performance.",
-          "ko": "공연장 정보와 기술 사양, 엔지니어를 연결해 공연 준비를 돕는 비영리 플랫폼입니다."
+          "en": "Before a show, artists and engineers often have to piece together venue specifications from websites, PDFs, and phone calls. How could they compare venues on the same terms?",
+          "ko": "공연을 준비할 때는 여러 웹사이트와 PDF를 뒤지고 전화로 문의해야 공연장 사양을 알 수 있었습니다. 서로 다른 공연장의 제작 조건을 같은 기준으로 비교할 수 있을까요?"
         },
         "image": "/images/music-production/matrix-logo.png",
         "gallery": [
@@ -118,14 +121,12 @@
         "websiteUrl": "https://stagematrix.site",
         "body": {
           "en": [
-            "On a team of four, I designed the interface and user flows, built the frontend and backend, and set up the server for a searchable directory of Seoul venues and live engineers.",
-            "MATRIX brings together venue rental, sound, lighting, stage, and backline information that is often scattered across websites, documents, and direct inquiries. It organizes this information into consistent fields to help engineers and artists compare production conditions.",
-            "Started by four Audio Production students at Dong-ah Institute of Media and Arts, the nonprofit project also connects users with public engineer profiles. Sources and verification dates help users assess the information before contacting venues and engineers directly."
+            "I collected venue data and organized rental terms, sound, lighting, stage, and backline specifications into common fields. I designed the interface and built the website and database to make the records searchable, with a source and a verification date for each entry.",
+            "MATRIX is a nonprofit platform where artists and engineers can compare venues side by side and find live sound engineers by role before a show."
           ],
           "ko": [
-            "네 명으로 구성된 팀에서 화면과 사용자 흐름을 설계하고 프론트엔드·백엔드 개발과 서버 구축을 맡았습니다. 서울의 공연장과 라이브 엔지니어를 검색할 수 있습니다.",
-            "홈페이지와 문서, 개별 문의에 흩어진 공연장의 대관·음향·조명·무대·백라인 정보를 한곳에 모았습니다. 공연장마다 다른 정보를 같은 항목으로 정리해 엔지니어와 아티스트가 제작 조건을 비교할 수 있도록 돕습니다.",
-            "동아방송예술대학교 음향제작학과 학생 네 명이 시작한 비영리 프로젝트로, 공연장 탐색과 함께 공개 엔지니어 프로필을 제공합니다. 정보의 출처와 확인일을 함께 관리하며, 실제 대관과 섭외는 각 공연장과 엔지니어에게 직접 문의하는 방식입니다."
+            "공연장 자료를 직접 수집해 대관 조건과 음향·조명·무대·백라인 사양을 공통 항목으로 정리했습니다. 출처와 확인일을 함께 볼 수 있도록 화면을 설계하고, 검색 가능한 웹사이트와 데이터베이스를 구축했습니다.",
+            "MATRIX는 아티스트와 엔지니어가 공연 전에 여러 공연장의 조건을 나란히 비교하고, 필요한 역할에 맞는 라이브 음향 엔지니어를 찾을 수 있는 비영리 플랫폼입니다."
           ]
         },
         "videoLabel": {

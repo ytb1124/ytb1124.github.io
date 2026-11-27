@@ -36,7 +36,7 @@ export function MusicProduction({ locale }: { locale: Locale }) {
             {project.videoUrl && <YoutubeEmbed url={project.videoUrl} locale={locale}/>}
             {!!project.sources.length && <div className="selected-project-sources">
               <span>{ko ? '참고 자료' : 'Sources'}</span>
-              {project.sources.map(source => <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{ko ? (source.label.startsWith('Byeonsa') ? '변사 음성·음원 자료' : '영상 자료') : source.label} ↗</a>)}
+              {project.sources.map(source => <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{ko ? source.labelKo ?? source.label : source.label} ↗</a>)}
             </div>}
             {project.gallery.length > 1 && <div className="production-photos">{project.gallery.slice(1).map(src => <PortfolioImage key={src} src={src} alt="" width={600} height={400} sizes="auto, 240px"/>)}</div>}
           </div>

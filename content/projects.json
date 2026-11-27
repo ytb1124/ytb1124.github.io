@@ -53,7 +53,7 @@
     "repository": "https://github.com/ytb1124/drama-space-max",
     "body": [
       "I measured each surround speaker at the center of the fourth row in DIMA Concert Hall. For each speaker, I aligned its impulse response with the one from Sir Jack Lyons Concert Hall and designed a filter for the difference between their early reflections.",
-      "I limited the correction to 125 Hz–4 kHz and capped the gain where the venue’s response was weak. During playback, the main PA carried the direct sound. The surround speakers reproduced the corrected early reflections, and I added the target hall’s reverberation from about 200 ms onward."
+      "I limited the correction to 125 Hz–4 kHz and capped the gain where the venue’s response was weak. During playback, the main speakers carried the direct sound. The surround speakers reproduced the corrected early reflections, and I added the target hall’s reverberation from about 200 ms onward."
     ],
     "status": "Working prototype",
     "titleKo": "공연장 보정 필터 시스템",
@@ -85,13 +85,13 @@
     "slug": "room-correction-listening-study",
     "year": "2026",
     "category": "Spatial audio research",
-    "title": "Room Correction Beyond the Center Seat",
-    "titleKo": "객석 중앙에 맞춘 보정은 다른 자리에서도 통할까?",
-    "question": "Can a microphone measurement tell us where listeners will hear a closer match to the target hall?",
+    "title": "Predicting How Room Correction Changes Listener Ratings Across Seats",
+    "titleKo": "룸 보정에 따른 좌석별 청취 점수 변화 예측",
+    "question": "Does a correction tuned at the center seat make other seats sound more like the target hall?",
     "description": "A listening experiment on how energy-based room correction changes the perceived similarity to a target hall at four audience seats.",
     "summary": {
-      "en": "I measured 12 positions in one concert hall and tested four of them over headphones. The same correction brought one off-center seat closer to the target sound and moved two further away in the listeners’ ratings.",
-      "ko": "지성관 콘서트홀 12곳을 측정하고 네 좌석의 소리를 헤드폰으로 비교했습니다. 같은 보정을 적용해도 중앙 밖 세 자리 중 한 곳에서만 목표 공연장과의 유사도 점수가 올랐습니다."
+      "en": "An energy model predicted the order of rating changes at three off-center seats. Only one seat sounded closer to the target hall on average.",
+      "ko": "에너지 모델로 중앙 밖 세 좌석의 유사도 점수 변화 순서를 예측했습니다. 순서는 맞았지만, 보정 후 평균 유사도 점수가 오른 자리는 한 곳뿐이었습니다."
     },
     "image": "/images/room-correction/jiseong-hall-stage.jpg",
     "gallery": [
@@ -99,7 +99,7 @@
       "/images/room-correction/microphone-p08.jpg"
     ],
     "body": [
-      "I played a sweep from the stage and measured each position three times. I used the first center measurement to design the correction. For the listening test, I used a separate measurement from each of the four seats to recreate what would reach a listener there.",
+      "I played a sweep from the stage and measured each position three times. Following the energy-based method of Menzies and colleagues, I designed the correction using the first center measurement. I used a separate measurement from each of the four test seats to prepare the listening examples.",
       "The reference was speech, bongos, or a Beethoven excerpt rendered with the Berlin hall’s impulse response alone. Over headphones, listeners scored each seat’s corrected and uncorrected versions from 0 to 100 for similarity to that reference."
     ],
     "status": "Listening study",
@@ -121,15 +121,15 @@
       }
     ],
     "plannedSubmission": {
-      "venue": "SA4ME: International Workshop on Spatial Audio for Multisensory Experiences · IEEE VR 2027",
+      "venue": "IEEE VR 2027 SA4ME Workshop",
       "href": "https://sites.google.com/view/sa4me/home",
       "label": {
         "en": "Preparing submission",
         "ko": "논문 제출 준비 중"
       },
       "description": {
-        "en": "Taebin Yoo and Inmo Yeon (corresponding author, ETRI). Manuscript in preparation for the IEEE VR 2027 SA4ME workshop.",
-        "ko": "유태빈 · 연인모(한국전자통신연구원, 교신저자). IEEE VR 2027 SA4ME 워크숍에 제출할 원고를 준비하고 있습니다."
+        "en": "Taebin Yoo and Inmo Yeon (corresponding author, ETRI). We are revising the manuscript for submission.",
+        "ko": "유태빈 · 연인모(한국전자통신연구원, 교신저자). 워크숍 제출을 목표로 원고를 수정하고 있습니다."
       }
     },
     "galleryCaptions": [
@@ -150,7 +150,7 @@
     "category": "Live Immersive Audio Research",
     "title": "TUTTI · From Spatial Audio Research to Software",
     "description": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program.",
-    "question": "What changes at the speakers when we move a sound?",
+    "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
     "image": "/images/projects/tutti-soundscape.jpg",
     "gallery": [
       "/framer/projects/spatial-renderer-system-identification/01.jpeg",
@@ -353,7 +353,7 @@
     "title": "Passaggio (Audio-to-MIDI Editor)",
     "ongoing": true,
     "description": "An audio-to-MIDI workspace exploring model adaptation, held-out evaluation, and the gap between rendered music and real recordings.",
-    "question": "Can AI ease live preparation while preserving the artist’s musical expression?",
+    "question": "Can audio-to-MIDI transcription preserve a performer’s phrasing and dynamics in a concert video shot on a phone?",
     "image": "/images/passaggio/piano-editor.png",
     "gallery": [
       "/images/passaggio/piano-editor.png",
@@ -369,8 +369,8 @@
     "status": "Working prototype",
     "titleKo": "Passaggio · 오디오를 MIDI로 옮기는 편집기",
     "summary": {
-      "en": "Turn a recorded part into MIDI, listen back to individual notes, and edit them before rehearsal.",
-      "ko": "녹음한 파트를 MIDI로 옮기고 음을 하나씩 들어 보며 합주 전에 직접 고칠 수 있습니다."
+      "en": "An audio-to-MIDI editor for revising notes while preserving the phrasing and dynamics of a recorded performance. Tests on real drum recordings are ongoing.",
+      "ko": "녹음된 연주의 프레이징과 셈여림을 살리며 음을 고칠 수 있도록 만든 오디오-MIDI 편집기입니다. 실제 드럼 녹음에서 전사 성능을 검증하고 있습니다."
     },
     "progress": [
       {
@@ -496,8 +496,8 @@
     "category": "Music accessibility",
     "title": "Sound Manna",
     "ongoing": true,
-    "description": "A listening app for cochlear implant users. Mix four recorded parts of “Happy Birthday to You” in the ensemble room. A second song is in preparation.",
-    "question": "Can listeners discover their own musical cues—and find them again in a song?",
+    "description": "An interactive web prototype where listeners with cochlear implants explore instrument parts and describe the musical cues they hear.",
+    "question": "How can listeners with cochlear implants discover what helps them take part in music?",
     "image": "/images/sound-manna/ensemble-room-en.jpg",
     "imageKo": "/images/sound-manna/ensemble-room.jpg",
     "gallery": [
@@ -517,8 +517,8 @@
     "status": "Working prototype",
     "titleKo": "소리와 만나",
     "summary": {
-      "en": "Listen to “Happy Birthday to You” one instrument at a time, or mix the four recorded parts. A second song is in preparation.",
-      "ko": "「생일 축하합니다」를 연주한 네 악기를 하나씩 듣거나 함께 섞어 들을 수 있습니다. 두 번째 곡은 준비 중입니다."
+      "en": "A virtual rehearsal room where listeners can explore a song, compare sounds, and record which musical cues they hear.",
+      "ko": "가상 합주실에서 곡을 파트별로 듣고 소리를 비교하며, 내가 음악을 구별할 때 어떤 단서를 쓰는지 기록하는 웹 프로토타입입니다."
     },
     "progress": [
       {
