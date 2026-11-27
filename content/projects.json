@@ -17,7 +17,7 @@
     "video": "https://www.youtube.com/embed/SuaV7_M-J1U?si=JWv59QuBB7qCeOs0&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1",
     "resources": [
       {
-        "href": "/reports/corrective-ir-conference-author-translation.pdf",
+        "href": "/reports/corrective-ir-conference-author-translation.pdf?v=20261127",
         "hrefKo": "/reports/corrective-ir-paper-ko.pdf?v=20261101-original",
         "kind": "paper",
         "label": {
@@ -33,7 +33,7 @@
         }
       },
       {
-        "href": "/reports/stage-sound-vol19-author-translation.pdf",
+        "href": "/reports/stage-sound-vol19-author-translation.pdf?v=20261127",
         "hrefKo": "/reports/corrective-ir-ssm-vol19-ko.pdf?v=20261101-original",
         "kind": "article",
         "label": {
@@ -105,7 +105,7 @@
     "status": "Listening study",
     "resources": [
       {
-        "href": "/reports/room-correction-listening-study-en.pdf",
+        "href": "/reports/room-correction-listening-study-en.pdf?v=20261127",
         "label": {
           "en": "Read paper",
           "ko": "영문 논문 읽기"
@@ -187,7 +187,7 @@
         }
       },
       {
-        "href": "/reports/l-isa-renderer-report-en.pdf",
+        "href": "/reports/l-isa-renderer-report-en.pdf?v=20261127",
         "label": {
           "en": "L-ISA Studio report (English) ↗",
           "ko": "L-ISA Studio 보고서 · 영어 ↗"

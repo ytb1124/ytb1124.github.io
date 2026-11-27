@@ -2,8 +2,8 @@
   "corrective-impulse-response": {
     "en": {
       "question": "Can the acoustic character of another venue be reproduced in the current space?",
-      "situation": "Play the same concert-hall recording at home and in a gym, and each room adds its own reflections. A live venue does the same when its speakers play another hall’s impulse response.",
-      "task": "I wanted to recreate the early reflections and late reverberation of a target hall during a live performance.",
+      "situation": "For DIMA’s Tuesday Concert, I wanted a live band in Jiseong Hall to sound as though it were playing in Sir Jack Lyons Concert Hall in York. Jiseong has a much shorter decay, and its own reflections still reach the audience when the PA carries the sound of another hall.",
+      "task": "I needed to account for the path from each surround speaker to the audience so I could reproduce the target hall’s early reflections and add its reverberant tail during the performance.",
       "action": "I measured six speaker paths, aligned their impulse responses in Python, and built a Max/MSP system that filters each path separately. I used Convology XT to add the target hall’s late reverberation.",
       "result": "At fourth-row center, the seat used to design the filters, mean spectral error fell from 2.69 to 2.24 dB in the first 40 ms.",
       "system": "Six FIR compensation filters in Max/MSP, with the target hall’s late reverberation added through Convology XT.",
@@ -14,8 +14,8 @@
     },
     "ko": {
       "question": "다른 공연장의 공간 음향 특성을 현재 공연장에 재현할 수 있을까?",
-      "situation": "같은 콘서트홀 녹음을 집과 체육관에서 틀면 각각의 공간에서 생긴 반사음이 더해집니다. 공연장 스피커로 다른 홀의 임펄스 응답을 재생할 때도 같은 일이 일어납니다.",
-      "task": "라이브 공연 중에 목표 홀의 초기 반사음과 후기 잔향을 재현하고 싶었습니다.",
+      "situation": "동아방송예술대학교 화요콘서트에서 지성관의 라이브 밴드 연주에 영국 요크의 Sir Jack Lyons Concert Hall 같은 울림을 입히고 싶었습니다. 지성관은 잔향이 훨씬 짧고, 스피커로 목표 홀의 울림을 더해도 객석에는 지성관 자체의 반사음이 함께 도달합니다.",
+      "task": "공연 중 목표 홀의 초기 반사음과 긴 잔향을 재현하려면, 서라운드 스피커마다 객석까지의 경로에서 소리가 어떻게 달라지는지 반영해야 했습니다.",
       "action": "스피커 여섯 대에서 측정 지점까지의 응답을 각각 측정하고 Python으로 정렬했습니다. Max/MSP에서 경로별 보정 필터를 실시간으로 적용하고 Convology XT로 목표 홀의 후기 잔향을 더했습니다.",
       "result": "필터 설계에 사용한 4열 중앙 좌석에서 초기 40 ms 구간의 평균 스펙트럼 오차가 2.69 dB에서 2.24 dB로 줄었습니다.",
       "system": "Max/MSP에서 채널별 보정 필터를 적용하고 Convology XT로 목표 홀의 잔향을 더한 6채널 시스템입니다.",
@@ -28,7 +28,7 @@
   "spatial-renderer-system-identification": {
     "en": {
       "question": "What changes at the speakers when we move a sound?",
-      "situation": "After mixing an outdoor immersive concert, I wanted to understand what each loudspeaker does as a source moves across the stage.",
+      "situation": "Mixing an outdoor immersive concert left me with a question about the panner. When I placed a source at a particular point on screen, how did the renderer set the level at each speaker?",
       "task": "I set out to predict how two spatial renderers distribute a source across speakers and use what I learned to build a live playback tool.",
       "action": "I varied source position and width in Sound xR Image and L-ISA Studio, measured their outputs, and compared them with distance- and direction-based panning models.",
       "result": "The distance-based model explained selected Sound xR measurements. Direction-based panning explained L-ISA output in the tested zero-width layouts. I applied those findings in TUTTI, with a browser editor for preparing sessions and a macOS audio engine for live playback.",
@@ -40,7 +40,7 @@
     },
     "ko": {
       "question": "소리의 위치를 옮기면 스피커 출력은 어떻게 달라질까?",
-      "situation": "야외 이머시브 공연을 믹싱한 뒤, 음원을 무대 위에서 움직일 때 스피커 한 대 한 대의 출력이 어떻게 달라지는지 궁금해졌습니다.",
+      "situation": "야외 이머시브 공연을 믹싱한 뒤 패너의 동작이 궁금해졌습니다. 화면에서 음원을 한 지점에 놓으면 렌더러는 각 스피커로 보낼 레벨을 어떻게 정할까요?",
       "task": "두 공간 음향 렌더러가 소리를 스피커에 나누는 방식을 예측하고, 그 원리를 라이브 재생 도구에 적용하고 싶었습니다.",
       "action": "Sound xR Image와 L-ISA Studio에서 음원의 위치와 폭을 바꿔 가며 각 스피커 출력을 측정하고, 거리 기반·방향 기반 패닝 모델의 예측과 비교했습니다.",
       "result": "Sound xR의 일부 측정값은 거리 기반 모델로, L-ISA에서 폭을 0으로 두고 시험한 배치의 출력은 방향 기반 패닝으로 설명할 수 있었습니다. 이를 바탕으로 브라우저에서 세션을 준비하고 macOS 오디오 엔진으로 라이브 재생하는 TUTTI를 만들었습니다.",
@@ -109,7 +109,7 @@
       "situation": "On an electronic kit, the gap between a drummer’s soft and hard strokes does not always line up with the module’s preset sample ranges.",
       "task": "I wanted the snare and ride to respond to the strength of one drummer’s strokes across a quiet-to-loud passage.",
       "action": "I built a Max/MSP drum module and adjusted the snare and ride sample thresholds and playback levels by hand. I also mapped pedal position to hi-hat openness.",
-      "result": "The tailored response made soft-to-loud passages easier for this drummer to play in performance. A controlled comparison across players is still planned.",
+      "result": "The drummer reported that the adjusted kit made soft-to-loud passages easier to play onstage. I have yet to compare the settings across players in a controlled test.",
       "system": "A Max/MSP drum module with adjustable sample selection, level, pan, and hi-hat control.",
       "methods": "Manually adjust MIDI velocity ranges and sample choices for one drummer.",
       "next": "Record velocity distributions and compare fixed and tailored mappings with more players.",
@@ -121,7 +121,7 @@
       "situation": "전자드럼 모듈에 미리 설정된 샘플 전환 구간은 드러머가 실제로 약하게 칠 때와 세게 칠 때의 타격 범위와 어긋날 수 있습니다.",
       "task": "한 드러머가 여리게 치다가 세게 치는 구절에서 스네어와 라이드 소리가 그 사람의 손에 맞게 변하도록 하고 싶었습니다.",
       "action": "Max/MSP로 드럼 모듈을 만들고 타격 세기에 따라 샘플이 바뀌는 지점과 재생 음량을 손으로 조정했습니다. 하이햇은 페달을 밟은 정도에 따라 열리도록 연결했습니다.",
-      "result": "이 드러머는 공연에서 약한 소리부터 강한 소리까지 이어지는 구절을 더 수월하게 연주할 수 있었습니다. 여러 연주자를 대상으로 한 통제 비교는 후속 과제입니다.",
+      "result": "연주자는 세팅을 바꾼 뒤 무대에서 약한 타격부터 강한 타격까지 표현하기 수월해졌다고 했습니다. 여러 연주자에게 같은 조건으로 두 세팅을 비교하는 실험은 아직 진행하지 않았습니다.",
       "system": "샘플 선택과 레벨·팬·하이햇 반응을 조절할 수 있는 Max/MSP 드럼 모듈입니다.",
       "methods": "한 연주자의 연주 방식에 맞춰 MIDI 벨로시티 구간과 샘플 선택을 수동으로 조절했습니다.",
       "next": "여러 연주자의 벨로시티 분포를 기록하고 고정 매핑과 맞춤 매핑을 비교할 예정입니다.",
@@ -158,7 +158,7 @@
   "sound-manna": {
     "en": {
       "question": "Can listeners discover their own musical cues—and find them again in a song?",
-      "situation": "When several instruments play together, which part of the song is easiest for a listener with a cochlear implant to follow?",
+      "situation": "In a full mix, the listener cannot take out the other instruments to hear what one part is doing. I wanted to explore what a listener with a cochlear implant might follow in the same passage, first alone and then in the ensemble.",
       "task": "I wanted to give listeners a way to discover which musical cues they can follow and hear those cues again in the full ensemble.",
       "action": "I built a listening room where listeners can solo the piano, cajon, trumpet, or bass, repeat a phrase, and bring the other parts back into the mix.",
       "result": "The prototype now plays four recorded parts of “Happy Birthday to You.” Testing with cochlear implant users is planned.",
@@ -170,7 +170,7 @@
     },
     "ko": {
       "question": "나에게 들리는 음악 단서를 발견하고, 노래 안에서 다시 찾을 수 있을까?",
-      "situation": "여러 악기가 함께 연주할 때, 인공와우를 사용하는 청취자에게는 어느 악기나 선율이 가장 잘 들릴지 궁금했습니다.",
+      "situation": "일반적인 합주 녹음에서는 다른 악기를 잠시 끄고 한 파트만 들어볼 수 없습니다. 인공와우를 사용하는 청취자가 같은 구절을 한 악기로 들을 때와 합주로 들을 때 각각 어떤 소리를 따라갈 수 있을지 궁금했습니다.",
       "task": "각자 따라가기 쉬운 음악적 단서를 찾고, 합주 속에서도 그 소리를 다시 들어 볼 수 있는 공간을 만들고 싶었습니다.",
       "action": "피아노·카혼·트럼펫·베이스를 한 악기씩 듣고 구절을 반복한 다음, 다른 악기를 하나씩 더해 비교할 수 있는 합주실을 만들었습니다.",
       "result": "프로토타입에서 「생일 축하합니다」의 네 악기 녹음을 들을 수 있습니다. 인공와우 사용자를 대상으로 한 평가는 예정 단계입니다.",
@@ -185,15 +185,15 @@
     "en": {
       "question": "Can a microphone measurement tell us where listeners will hear a closer match to the target hall?",
       "situation": "I wanted to reproduce the sound of the small hall at Berlin’s Konzerthaus in DIMA’s Jiseong Concert Hall. Playing the Berlin hall’s reverberation through a speaker in Jiseong adds the sound of a second room.",
-      "task": "Using the method of Menzies and colleagues, I adjusted the early and late energy of the Berlin hall’s impulse response for the center seat. I wanted to know whether measurements from other seats could predict where that correction would help most.",
-      "action": "I measured 12 positions. For three off-center seats, I estimated how much correction would bring the balance of early and late energy (C20) closer to the Berlin reference. Twenty-one people rated headphone renderings of the four seats. Ten met the screening criteria.",
+      "task": "Before anyone listened, I wanted to predict how three off-center seats would rank by the change in perceived similarity to the Berlin hall when all three used the center-seat correction.",
+      "action": "I measured 12 positions and used the energy-based method of Menzies and colleagues to design a correction at the center. At three other seats I estimated how much the early-to-late energy ratio (C20) would move toward the Berlin reference. Of 21 headphone listeners who rated all four seats, 10 met the screening criteria.",
       "result": "Mean similarity to the reference rose by 7.3 points at the center. The off-center changes followed the predicted order, from +7.2 at P08 to −2.5 at P04 and −11.1 at P05. I had predicted a gain at all three."
     },
     "ko": {
       "question": "어느 자리에서 보정한 소리가 목표 공연장에 더 가깝게 들릴지, 마이크 측정만으로 알 수 있을까?",
       "situation": "베를린 콘체르트하우스 소공연장의 울림을 동아방송예술대학교 지성관 콘서트홀에서 재현하고 싶었습니다. 베를린의 잔향을 입힌 소리를 지성관 스피커로 틀면 지성관의 잔향까지 함께 들립니다.",
-      "task": "Menzies 등의 에너지 보정 방법을 사용해 베를린 공연장 응답의 초기음과 후기음 에너지를 지성관 중앙 좌석에 맞췄습니다. 이 보정을 그대로 썼을 때 어느 자리에서 효과가 클지, 사람들에게 들려주기 전에 예측해 보고 싶었습니다.",
-      "action": "객석 12곳을 측정했습니다. 그중 중앙 밖 세 곳에서 보정 후 초기음과 후기음의 에너지 비율(C20)이 목표값에 얼마나 가까워질지 계산해 순서를 예측했습니다. 21명이 중앙을 포함한 네 자리의 소리를 헤드폰으로 평가했고, 선별 기준을 충족한 10명의 응답을 분석했습니다.",
+      "task": "청취평가 전에, 중앙용 보정을 그대로 적용하면 다른 세 좌석에서 베를린 공연장과의 유사도 점수가 얼마나 달라질지, 그 변화량의 순서를 예측하고 싶었습니다.",
+      "action": "객석 12곳을 측정하고 Menzies 등의 에너지 보정 방법으로 중앙용 보정을 설계했습니다. 다른 세 좌석에서는 초기음과 후기음의 에너지 비율(C20)이 목표값에 얼마나 가까워질지 계산했습니다. 21명이 헤드폰으로 네 좌석을 평가했고, 선별 기준을 충족한 10명의 응답을 분석했습니다.",
       "result": "기준음과의 평균 유사도는 중앙에서 7.3점 올랐습니다. 나머지 세 자리의 점수 변화도 P08(+7.2점), P04(−2.5점), P05(−11.1점) 순으로 예측과 일치했습니다. 다만 모델은 세 곳 모두 좋아질 것으로 예측했고, 실제 점수가 오른 곳은 P08이었습니다."
     }
   }
