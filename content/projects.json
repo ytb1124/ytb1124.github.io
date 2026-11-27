@@ -85,7 +85,7 @@
     "slug": "room-correction-listening-study",
     "year": "2026",
     "category": "Spatial audio research",
-    "title": "Room Correction and Perceived Similarity to a Target Hall Across Seats",
+    "title": "Do Other Seats Sound More Like the Target Hall With Center-Seat Correction?",
     "titleKo": "중앙 좌석에 맞춘 보정을 쓰면 다른 자리에서도 목표 공연장처럼 들릴까?",
     "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
     "description": "A headphone listening study of perceived similarity to a target concert hall at four seats, with and without a correction designed at the center.",
@@ -148,7 +148,7 @@
     "slug": "spatial-renderer-system-identification",
     "year": "2026",
     "category": "Live Immersive Audio Research",
-    "title": "TUTTI · From Spatial Audio Research to Software",
+    "title": "TUTTI (Spatial Audio Editor and Playback Engine)",
     "description": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program.",
     "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
     "image": "/images/projects/tutti-soundscape.jpg",
@@ -206,7 +206,7 @@
       "I used one speaker layout to work out a panning rule, then wrote down the output levels it predicted for a new layout. When a measurement missed the prediction, I changed one setting at a time. In one Sound xR Image test, I kept the speaker positions fixed and reassigned their IDs. The output level changed even on a speaker whose ID stayed the same."
     ],
     "status": "Measured study",
-    "titleKo": "TUTTI · 공간 오디오 연구에서 프로그램으로",
+    "titleKo": "TUTTI (공간 음향 편집기와 재생 엔진)",
     "summary": {
       "en": "Speaker-output measurements informed TUTTI, a browser session editor with a macOS engine for live spatial audio.",
       "ko": "두 렌더러의 스피커 출력을 측정한 결과를 바탕으로 브라우저 세션 편집기와 macOS 라이브 재생 엔진을 만들었습니다."
@@ -494,7 +494,7 @@
     "slug": "sound-manna",
     "year": "2026",
     "category": "Music accessibility",
-    "title": "Sound Manna",
+    "title": "Sound Manna (Listening App for Cochlear Implant Users)",
     "ongoing": true,
     "description": "An interactive web prototype where listeners with cochlear implants explore instrument parts and describe the musical cues they hear.",
     "question": "How can listeners with cochlear implants discover what helps them take part in music?",
@@ -515,7 +515,7 @@
       "The cue questions ask listeners to describe the difference they hear between two sounds. They can revisit their descriptions in a personal listening report. These comparison clips currently use pink noise."
     ],
     "status": "Working prototype",
-    "titleKo": "소리와 만나",
+    "titleKo": "소리와 만나 (인공와우 사용자를 위한 음악 듣기 앱)",
     "summary": {
       "en": "A virtual rehearsal room where listeners can explore a song, compare sounds, and record which musical cues they hear.",
       "ko": "가상 합주실에서 곡을 파트별로 듣고 소리를 비교하며, 내가 음악을 구별할 때 어떤 단서를 쓰는지 기록하는 웹 프로토타입입니다."
