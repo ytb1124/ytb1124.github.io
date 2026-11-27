@@ -6,6 +6,7 @@ import { projectSummaries } from '../data/project-summaries';
 import { getSelectedWriting, writingProjectSlug } from '../data/writing';
 import { ProjectEvidence } from './project-evidence';
 import { ProjectStory } from './project-story';
+import { RoomListeningResults } from './room-listening-results';
 import { RendererStudy } from './renderer-study';
 import { WritingCitation } from './writing-citation';
 
@@ -18,6 +19,7 @@ const progressLabels = {
 export function ProjectDetail({project,locale}:{project:Project;locale:Locale}) {
   const ko = locale === 'ko';
   const isRendererStudy = project.slug === 'spatial-renderer-system-identification';
+  const isListeningStudy = project.slug === 'room-correction-listening-study';
   const showVenueComparison = project.slug === 'corrective-impulse-response' && Boolean(project.imageKo);
   const title = ko ? project.titleKo ?? project.title : project.title;
   const body = ko ? koreanProjectBodies[project.slug] ?? project.body : project.body;
@@ -56,7 +58,8 @@ export function ProjectDetail({project,locale}:{project:Project;locale:Locale}) 
       </header>
       {introGallery && gallery}
       {summary && <ProjectStory summary={summary} locale={locale} tools={project.contribution?.tools[locale]} />}
-      {(body.length > 0 || project.video || Boolean(project.sources?.length)) && <section className="project-depth" id="process" aria-labelledby="process-title">
+      {isListeningStudy && <RoomListeningResults locale={locale} description={body} paper={resources.find(resource => resource.kind === 'paper')?.href} />}
+      {!isListeningStudy && (body.length > 0 || project.video || Boolean(project.sources?.length)) && <section className="project-depth" id="process" aria-labelledby="process-title">
         <h2 className="always-visible-heading" id="process-title">{project.status === 'Research concept'
           ? (ko ? '연구 방향과 구현 계획' : 'Research direction and proposed build')
           : (ko ? '작업 과정' : 'Process')}</h2>

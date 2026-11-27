@@ -183,18 +183,18 @@
   },
   "room-correction-listening-study": {
     "en": {
-      "question": "Does a correction tuned at the center seat make other seats sound more like the target hall?",
-      "situation": "In Jiseong Concert Hall, the balance of early and late sound varies from seat to seat. A correction tuned at the center to match Berlin’s Konzerthaus might have a different effect elsewhere in the audience.",
-      "task": "I tested whether listeners at three off-center positions would hear a closer match to the Berlin reference with the same correction.",
-      "action": "I measured 12 positions and used the early-to-late energy ratio (C20) to predict the order of the three off-center seats by change in similarity rating. I compared that prediction with headphone ratings from the 10 listeners who met the screening criteria.",
-      "result": "The energy model correctly ranked the three seats by the change in mean similarity rating. It predicted an improvement at all three, but listeners rated only one seat closer to the target after correction."
+      "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
+      "situation": "A filter that compensates for reflections at the center seat encounters a different room response elsewhere in the audience.",
+      "task": "I wanted to know whether the same filter would make those other seats sound more like the Berlin hall.",
+      "action": "I measured 12 seats and rendered four with and without correction. Over headphones, listeners compared each version with the Berlin reference.",
+      "result": "On average, the corrected sound was rated closer to the target at the center and at only one of the three off-center seats."
     },
     "ko": {
-      "question": "중앙 좌석에 맞춘 보정을 다른 좌석에도 적용하면 목표 공연장 소리에 더 가깝게 들릴까?",
-      "situation": "지성관 콘서트홀에서는 좌석에 따라 초기음과 후기음의 에너지 비율이 달라집니다. 베를린 콘체르트하우스 소공연장에 맞춰 중앙에서 설계한 보정도 다른 자리에서는 다르게 들릴 수 있습니다.",
-      "task": "중앙용 보정을 그대로 적용했을 때, 중앙을 벗어난 세 좌석에서도 청취자가 목표 공연장 소리에 더 가깝다고 느끼는지 확인하고자 했습니다.",
-      "action": "객석 12곳을 측정하고 초기음과 후기음의 에너지 비율(C20)을 바탕으로, 중앙 밖 세 좌석에서 보정 전후 유사도 점수의 변화량이 어떤 순서를 보일지 예측했습니다. 헤드폰 청취평가에 참여한 21명 중 선별 기준을 충족한 10명의 응답으로 예측을 검토했습니다.",
-      "result": "에너지 모델은 세 좌석의 평균 유사도 점수 변화 순서를 맞혔습니다. 다만 세 곳 모두에서 유사도가 높아질 것으로 예측한 반면, 실제로 보정 후 평균 점수가 오른 자리는 한 곳뿐이었습니다."
+      "question": "지성관 콘서트홀 네 좌석의 재생음을 베를린 콘체르트하우스 소공연장의 기준음과 비교했습니다.",
+      "situation": "스피커에서 나온 소리는 좌석마다 다른 경로로 반사되어 들립니다. 보정 필터는 객석 중앙에서 측정한 소리에 맞춰 설계했습니다.",
+      "task": "중앙에 맞춘 필터를 그대로 쓰면 다른 좌석에서도 목표 공연장 소리에 더 가깝게 들리는지 확인하고 싶었습니다.",
+      "action": "객석 12곳을 측정한 뒤 네 좌석의 보정 전후 소리를 재현했습니다. 청취자는 헤드폰으로 각 소리를 베를린 기준음과 비교했습니다.",
+      "result": "보정 후 평균적으로 목표 공연장에 더 가깝게 들린 곳은 중앙과 중앙 밖 세 자리 중 한 곳이었습니다."
     }
   }
 }

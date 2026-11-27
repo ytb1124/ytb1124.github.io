@@ -411,3 +411,25 @@
 .field-photos .detail-gallery .gallery-frame { grid-column: auto; }
 .field-photos .detail-gallery img { width: 100%; height: auto; aspect-ratio: auto; background: transparent; }
 .field-photos figcaption { line-height: 1.5; }
+
+.listening-results {
+  max-width: 44rem;
+  margin: 0 auto 3rem;
+  line-height: 1.6;
+}
+.listening-results h2 { font-size: clamp(1.25rem, 2.3vw, 1.65rem); line-height: 1.35; margin: 0 0 1rem; }
+.listening-results figure { margin: 0; }
+.listening-results figure a, .listening-results img { display: block; width: 100%; }
+.listening-results img { height: auto; }
+.listening-results figcaption { color: var(--muted); font-size: .9375rem; }
+.listening-results figcaption p { margin: .75rem 0 1rem; }
+.listening-results details { border-block: 1px solid var(--line); padding: .8rem 0; }
+.listening-results summary { cursor: pointer; font-weight: 500; }
+.listening-results table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.listening-results caption { padding: .85rem 0 .55rem; text-align: left; color: var(--muted); font-size: .9rem; }
+.listening-results th, .listening-results td { padding: .45rem .2rem; border-bottom: 1px solid var(--line); text-align: right; }
+.listening-results th:first-child { text-align: left; }
+.listening-results details p { margin: .85rem 0 .4rem; }
+@media (max-width: 480px) {
+  .listening-results table { font-size: .875rem; }
+}

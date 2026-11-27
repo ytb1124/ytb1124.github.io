@@ -45,7 +45,7 @@
             "slug": "corrective-impulse-response"
           },
           {
-            "label": "Predicting How Room Correction Changes Listener Ratings Across Seats",
+            "label": "Room Correction and Perceived Similarity to a Target Hall Across Seats",
             "slug": "room-correction-listening-study"
           },
           {
@@ -142,7 +142,7 @@
             "slug": "corrective-impulse-response"
           },
           {
-            "label": "룸 보정에 따른 좌석별 청취 점수 변화 예측",
+            "label": "중앙 좌석에 맞춘 보정을 쓰면 다른 자리에서도 목표 공연장처럼 들릴까?",
             "slug": "room-correction-listening-study"
           },
           {

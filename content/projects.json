@@ -85,13 +85,13 @@
     "slug": "room-correction-listening-study",
     "year": "2026",
     "category": "Spatial audio research",
-    "title": "Predicting How Room Correction Changes Listener Ratings Across Seats",
-    "titleKo": "룸 보정에 따른 좌석별 청취 점수 변화 예측",
-    "question": "Does a correction tuned at the center seat make other seats sound more like the target hall?",
-    "description": "A listening experiment on how energy-based room correction changes the perceived similarity to a target hall at four audience seats.",
+    "title": "Room Correction and Perceived Similarity to a Target Hall Across Seats",
+    "titleKo": "중앙 좌석에 맞춘 보정을 쓰면 다른 자리에서도 목표 공연장처럼 들릴까?",
+    "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
+    "description": "A headphone listening study of perceived similarity to a target concert hall at four seats, with and without a correction designed at the center.",
     "summary": {
-      "en": "An energy model predicted the order of rating changes at three off-center seats. Only one seat sounded closer to the target hall on average.",
-      "ko": "에너지 모델로 중앙 밖 세 좌석의 유사도 점수 변화 순서를 예측했습니다. 순서는 맞았지만, 보정 후 평균 유사도 점수가 오른 자리는 한 곳뿐이었습니다."
+      "en": "Listeners compared four seats with a target-hall reference over headphones. With the same correction, the center and one off-center seat sounded closer to the target on average.",
+      "ko": "헤드폰으로 네 좌석의 소리를 목표 공연장의 기준음과 비교했습니다. 같은 보정을 적용한 뒤 평균적으로 기준음에 더 가깝게 들린 곳은 중앙과 다른 한 자리였습니다."
     },
     "image": "/images/room-correction/jiseong-hall-stage.jpg",
     "gallery": [
@@ -99,8 +99,7 @@
       "/images/room-correction/microphone-p08.jpg"
     ],
     "body": [
-      "I played a sweep from the stage and measured each position three times. Following the energy-based method of Menzies and colleagues, I designed the correction using the first center measurement. I used a separate measurement from each of the four test seats to prepare the listening examples.",
-      "The reference was speech, bongos, or a Beethoven excerpt rendered with the Berlin hall’s impulse response alone. Over headphones, listeners scored each seat’s corrected and uncorrected versions from 0 to 100 for similarity to that reference."
+      "Average similarity ratings on a 0–100 scale for speech, bongos, and orchestra. The analysis includes the 10 of 21 listeners who met the screening criteria. C marks the center seat where the filter was designed."
     ],
     "status": "Listening study",
     "resources": [
@@ -109,7 +108,8 @@
         "label": {
           "en": "Read paper",
           "ko": "영문 논문 읽기"
-        }
+        },
+        "kind": "paper"
       },
       {
         "href": "/projects/corrective-impulse-response",
