@@ -28,7 +28,7 @@ export default function ExperiencePage({ locale = 'en' as const }: { locale?: 'e
       <section className="experience-extra"><h2 className="always-visible-heading">{ko ? '기타 경력 · 장학금 · 자격' : 'Other experience, scholarships & qualifications'}</h2>
         <div className="extra-columns"><section><h3>{ko ? '기타 경력' : 'Other experience'}</h3><ul>
           <li><strong>{copy.churchRole}</strong><span>{copy.churchDescription}</span></li>
-          <li><strong>{copy.listeningRole}</strong><span>{copy.listeningDescription}</span></li>
+          <li><strong>{copy.listeningRole}</strong><span>{copy.listeningDescription} <a className="text-link" href="https://doi.org/10.1038/s44384-026-00059-4" target="_blank" rel="noopener noreferrer">{ko ? '관련 논문 ↗' : 'Related paper ↗'}</a></span></li>
           <li><strong>{copy.tutorRole}</strong><span>{copy.tutorDescription}</span></li>
           <li><strong>{copy.militaryRole}</strong><span>{copy.militaryDescription}</span></li>
         </ul></section><section><h3>{ko ? '장학금' : 'Scholarships'}</h3><ul>{exp.scholarships.map(([name,org,year]) => <li key={name}><strong>{name}</strong><span>{org} · {year}</span></li>)}</ul></section><section><h3>{ko ? '자격과 교육' : 'Certifications & training'}</h3><ul>{exp.licenses.map(([name,org,year]) => <li key={name}><strong>{name}</strong><span>{org} · {year}</span></li>)}</ul></section></div>

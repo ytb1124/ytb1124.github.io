@@ -11,13 +11,13 @@ const copy = {
       {
         name: 'Sound xR Image',
         title: 'How does Sound xR Image work?',
-        method: 'I changed sound position, speaker layout, and renderer settings on a Yamaha DME7, and measured each output level with Smaart.',
+        method: 'The agent-run tests varied sound position, speaker layout, and renderer settings on a Yamaha DME7. Output levels were measured with Smaart.',
         finding: 'A model based on distance explained selected measurements well. Changing the layout and speaker IDs exposed behavior the model could not yet predict.',
       },
       {
         name: 'L-ISA Studio',
         title: 'What changes when a sound gets wider?',
-        method: 'I used digital loopback sweeps to measure output levels, frequency responses, and delays while changing position, distance, height, and width.',
+        method: 'Digital loopback sweeps measured output levels, frequency responses, and delays as the position, distance, height, and width settings changed.',
         finding: 'The measurements showed how sound is shared between neighboring speaker directions, with different processing across frequencies. Widening a sound also introduced a short delayed component; its full distribution remains unresolved.',
       },
     ],

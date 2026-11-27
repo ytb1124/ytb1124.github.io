@@ -203,13 +203,13 @@
       }
     ],
     "body": [
-      "I used one speaker layout to work out a panning rule, then wrote down the output levels it predicted for a new layout. When a measurement missed the prediction, I changed one setting at a time. In one Sound xR Image test, I kept the speaker positions fixed and reassigned their IDs. The output level changed even on a speaker whose ID stayed the same."
+      "The coding agent tested a panning rule from one speaker layout against another. In one Sound xR Image test, reassigning some speaker IDs while keeping their positions fixed changed the output even at a speaker whose ID stayed the same."
     ],
     "status": "Measured study",
     "titleKo": "TUTTI (이머시브 오디오 프로세서)",
     "summary": {
       "en": "Speaker-output measurements informed TUTTI, a browser session editor with a macOS engine for live spatial audio.",
-      "ko": "두 렌더러의 스피커 출력을 측정한 결과를 바탕으로 브라우저 세션 편집기와 macOS 라이브 재생 엔진을 만들었습니다."
+      "ko": "코딩 에이전트를 활용해 공간 음향 세션을 준비하는 브라우저 편집기와 macOS용 라이브 재생 엔진을 구현한 프로토타입입니다."
     },
     "contribution": {
       "problem": {
@@ -365,7 +365,7 @@
     "repository": "https://github.com/ytb1124/passaggio",
     "body": [
       "In the bass demo, Basic Pitch turns a recording into a first draft of the part. A musician can play those notes back in the piano roll, move a misplaced note or shorten one that rings too long, then listen again before exporting the MIDI.",
-      "For drums, I used HT-Demucs to isolate the kit and ADTOF to identify the hits. I selected a fine-tuned version using rendered tracks, then compared it with the original on 23 real drum recordings to decide which version to ship."
+      "For drums, HT-Demucs isolates the kit and ADTOF identifies the hits. The evaluation compares the original model with a fine-tuned version on 23 real drum recordings."
     ],
     "status": "Working prototype",
     "titleKo": "Passaggio · 오디오를 MIDI로 옮기는 편집기",
