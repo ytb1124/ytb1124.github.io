@@ -1,4 +1,5 @@
 import musicProductionDocument from '../../content/music-production.json';
+import { localizedPath, type Locale } from './site';
 
 export type LocalizedText = { en: string; ko: string };
 
@@ -24,6 +25,11 @@ export type MusicProductionContent = {
       sources: { label: string; labelKo?: string; href: string }[];
     }[];
   };
+  software: ({
+    name: string;
+    image: string;
+    description: LocalizedText;
+  } & SoftwareLink)[];
   studio: {
     eyebrow: LocalizedText;
     title: string;
@@ -49,5 +55,11 @@ export type MusicProductionContent = {
     title: string;
   };
 };
+
+type SoftwareLink = { projectSlug: string; href?: never } | { href: string; projectSlug?: never };
+
+export function softwareHref(tool: SoftwareLink, locale: Locale) {
+  return tool.href ?? localizedPath(locale, `/projects/${tool.projectSlug}/`);
+}
 
 export const musicProduction = musicProductionDocument as MusicProductionContent;

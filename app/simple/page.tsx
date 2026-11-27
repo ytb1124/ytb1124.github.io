@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { PortfolioImage } from '../components/portfolio-image';
 import { WritingCitation } from '../components/writing-citation';
-import { musicProduction } from '../data/music-production';
+import { musicProduction, softwareHref } from '../data/music-production';
 import { projectSummaries } from '../data/project-summaries';
 import { catalogProjects, getProjectResources, getProjectSummary, type Project, site } from '../data/site';
 import { getSelectedWriting } from '../data/writing';
@@ -110,6 +110,10 @@ export default function SimplePage() {
               <ul className="simple-links"><li><ResourceLink href={musicProduction.studio.playlistUrl}>{musicProduction.studio.listenLabel.en.replace(/\s*→$/, '')}</ResourceLink></li></ul>
             </article>
           </div>
+          <h3>Software</h3>
+          <ul className="simple-links">{musicProduction.software.map(tool =>
+            <li key={tool.name}><ResourceLink href={softwareHref(tool, 'en')}>{tool.name}</ResourceLink></li>
+          )}</ul>
           <p className="simple-more"><ResourceLink href={musicProduction.mixing.playlistUrl}>{musicProduction.mixing.title.en}</ResourceLink><ResourceLink href="https://taebin.link/music-production">All production work & live credits</ResourceLink></p>
         </section>
 

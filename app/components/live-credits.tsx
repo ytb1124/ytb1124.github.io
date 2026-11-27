@@ -1,5 +1,8 @@
+'use client';
+
+import { useState } from 'react';
 import { PortfolioImage } from './portfolio-image';
-import { activities } from '../data/activities';
+import { activities, type Activity } from '../data/activities';
 import type { Locale } from '../data/site';
 
 const koreanEventTypes: Record<string, string> = {
@@ -14,25 +17,71 @@ const koreanEventTypes: Record<string, string> = {
   'Theater Production': '연극 공연', 'University Sports Event': '대학 스포츠 행사', 'Vehicle Launch Event': '신차 발표회', 'Worship Service': '예배',
 };
 
-const koreanRoles: Record<string, string> = {
-  'Mixing Engineer': '믹싱 엔지니어',
-  'System Engineer': '시스템 엔지니어',
-  Technician: '음향 스태프',
-  '애매함!': '참여',
+const formats = {
+  church: { en: 'Church', ko: '교회' },
+  concert: { en: 'Concert', ko: '콘서트' },
+  event: { en: 'Event', ko: '행사' },
+  festival: { en: 'Festival', ko: '페스티벌' },
+  stage: { en: 'Stage performance', ko: '무대 공연' },
+  recording: { en: 'Broadcast & recording', ko: '방송·녹음' },
 };
+
+const roles: Record<Activity['role'], Record<Locale, string>> = {
+  'Mixing Engineer': { en: 'Mixing', ko: '믹싱' },
+  Technician: { en: 'Technician', ko: '테크니션' },
+  'System Engineer': { en: 'System engineering', ko: '시스템 엔지니어링' },
+  '애매함!': { en: 'Crew', ko: '스태프' },
+};
+
+type Format = keyof typeof formats;
+const eventFormats: Record<string, Format | undefined> = {
+  'Church Retreat': 'church', 'Church Event': 'church', 'House of Worship Audio': 'church', 'Worship Service': 'church',
+  Concert: 'concert', 'Community Concert': 'concert', 'Live Performance': 'concert', 'Outdoor Live Performance': 'concert', 'Artist Showcase': 'concert',
+  Festival: 'festival', 'Marathon & Music Festival': 'festival',
+  'Theater Production': 'stage', 'Musical Production': 'stage', 'School & Community Performance': 'stage',
+  'Broadcast & Recording Production': 'recording',
+};
+function getFormats(item: Activity): Format[] {
+  const labels = new Set<Format>();
+  if (/교회|예배|워십|군선교/.test(item.title)) labels.add('church');
+  if (/화요콘서트/.test(item.title)) labels.add('concert');
+  const format = eventFormats[item.eventType];
+  if (format) labels.add(format);
+  if (!labels.size) labels.add('event');
+  return [...labels];
+}
+const credits = activities.map(item => ({ ...item, formats: getFormats(item) }));
+const availableRoles = (Object.keys(roles) as Activity['role'][]).filter(role => credits.some(item => item.role === role));
 
 export function LiveCredits({locale}:{locale:Locale}) {
   const ko = locale === 'ko';
-  return <div className="activity-gallery credits-gallery" aria-label={ko ? '공연 참여 기록' : 'Live sound credits'}>
-    {activities.map(item => <article className="activity-card" key={item.id}>
+  const [format, setFormat] = useState<Format | null>(null);
+  const [role, setRole] = useState<Activity['role'] | null>(null);
+  const visible = credits.filter(item => (!format || item.formats.includes(format)) && (!role || item.role === role));
+  return <>
+    <div className="credits-filters">
+      <fieldset><legend>{ko ? '공연 종류' : 'Event type'}</legend>
+        <div><button type="button" aria-pressed={!format} onClick={() => setFormat(null)}>{ko ? '전체' : 'All'}</button>
+        {(Object.keys(formats) as Format[]).map(key => <button type="button" key={key} aria-pressed={format === key} onClick={() => setFormat(format === key ? null : key)}>{formats[key][locale]}</button>)}</div>
+      </fieldset>
+      <fieldset><legend>{ko ? '맡은 역할' : 'Role'}</legend>
+        <div><button type="button" aria-pressed={!role} onClick={() => setRole(null)}>{ko ? '전체' : 'All'}</button>
+        {availableRoles.map(key => <button type="button" key={key} aria-pressed={role === key} onClick={() => setRole(role === key ? null : key)}>{roles[key][locale]}</button>)}</div>
+      </fieldset>
+    </div>
+    <p className="credit-result-count" role="status">{ko ? `${visible.length}건` : `${visible.length} ${visible.length === 1 ? 'credit' : 'credits'}`}</p>
+    {!visible.length && <button className="credit-reset" type="button" onClick={() => { setRole(null); setFormat(null); }}>{ko ? '필터 초기화' : 'Clear filters'}</button>}
+    <div className="activity-gallery credits-gallery" aria-label={ko ? '공연 참여 기록' : 'Live sound credits'}>
+    {visible.map(item => <article className="activity-card" key={item.id}>
       <div className="activity-media">{item.image ? <PortfolioImage src={item.image} alt="" width={600} height={450} sizes="auto, (max-width: 760px) 30vw, 360px"/> : <div className="activity-placeholder" aria-hidden="true">♪</div>}</div>
       <div className="activity-meta">
         <div className="activity-title-group">
           <h3>{ko ? item.title : item.englishTitle}</h3>
           <span>{ko ? koreanEventTypes[item.eventType] ?? item.eventType : item.eventType} · {item.year}</span>
         </div>
-        <p>{ko ? koreanRoles[item.role] : item.role === '애매함!' ? 'Crew' : item.role}</p>
       </div>
+      <ul className="credit-tags">{item.formats.map(key => <li key={key}>{formats[key][locale]}</li>)}<li>{roles[item.role]?.[locale] ?? item.role}</li></ul>
     </article>)}
-  </div>;
+    </div>
+  </>;
 }

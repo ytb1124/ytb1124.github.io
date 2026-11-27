@@ -71,7 +71,7 @@
           "/framer/projects/arirang/cover.png",
           "/framer/projects/arirang/01.jpeg"
         ],
-        "videoUrl": "https://youtu.be/JmjZB5Tf3co",
+        "videoUrl": "https://youtu.be/RoVfnWImnKg",
         "body": {
           "en": [
             "I paired the surviving narration with footage from Lee Doo-yong’s 2003 remake. I restored the voice with Waves ReGen and used Suno AI to create music inspired by period recordings.",
@@ -121,11 +121,11 @@
         "websiteUrl": "https://stagematrix.site",
         "body": {
           "en": [
-            "I collected venue data and organized rental terms, sound, lighting, stage, and backline specifications into common fields. I designed the interface and built the website and database to make the records searchable, with a source and a verification date for each entry.",
+            "I collected data on Seoul venues and organized rental terms, sound, lighting, stage, and backline specifications into common fields. I designed the interface and built the website and database to make the records searchable, with a source and a verification date for each entry.",
             "MATRIX is a nonprofit platform where artists and engineers can compare venues side by side and find live sound engineers by role before a show."
           ],
           "ko": [
-            "공연장 자료를 직접 수집해 대관 조건과 음향·조명·무대·백라인 사양을 공통 항목으로 정리했습니다. 출처와 확인일을 함께 볼 수 있도록 화면을 설계하고, 검색 가능한 웹사이트와 데이터베이스를 구축했습니다.",
+            "서울 공연장 자료를 직접 수집해 대관 조건과 음향·조명·무대·백라인 사양을 공통 항목으로 정리했습니다. 출처와 확인일을 함께 볼 수 있도록 화면을 설계하고, 검색 가능한 웹사이트와 데이터베이스를 구축했습니다.",
             "MATRIX는 아티스트와 엔지니어가 공연 전에 여러 공연장의 조건을 나란히 비교하고, 필요한 역할에 맞는 라이브 음향 엔지니어를 찾을 수 있는 비영리 플랫폼입니다."
           ]
         },
@@ -202,5 +202,34 @@
       "ko": "활동 이력"
     },
     "title": "Live Sound"
-  }
+  },
+  "software": [
+    {
+      "name": "TUTTI",
+      "projectSlug": "spatial-renderer-system-identification",
+      "image": "/images/music-production/tutti-stage.jpg",
+      "description": {
+        "en": "Moves each instrument’s sound between speakers during a live show.",
+        "ko": "라이브 공연에서 악기별 소리를 스피커 사이로 이동시킵니다."
+      }
+    },
+    {
+      "name": "Passaggio",
+      "projectSlug": "passaggio",
+      "image": "/images/passaggio/piano-editor.png",
+      "description": {
+        "en": "Turns an instrument recording into MIDI notes you can play back and edit.",
+        "ko": "악기 녹음을 MIDI 음표로 바꿔 다시 듣고 편집할 수 있습니다."
+      }
+    },
+    {
+      "name": "Ponte",
+      "href": "https://github.com/ytb1124/ponte",
+      "image": "/images/music-production/ponte.svg",
+      "description": {
+        "en": "An AES67 virtual sound card for recording compatible Dante devices on a Mac.",
+        "ko": "Mac에서 호환되는 Dante 장비의 소리를 녹음하는 AES67 가상 사운드 카드입니다."
+      }
+    }
+  ]
 }

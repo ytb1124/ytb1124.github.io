@@ -5,7 +5,7 @@
     "instagram": "https://www.instagram.com/brightlight_more",
     "linkedin": "https://www.linkedin.com/in/taebin-yoo-414177389",
     "youtube": "https://youtube.com/playlist?list=PL_kWYUD-HpqlcTCfJSD_4k87kQdzyD4DZ&si=rZomAf1jsF4kKa-S",
-    "cv": "/reports/taebin-yoo-cv-20261128.pdf?v=6"
+    "cv": "/reports/taebin-yoo-cv-20261128.pdf?v=11"
   },
   "nav": [
     {
@@ -181,8 +181,7 @@
       "koreanQuestion": "소리는 공간을 어떻게 재구성할 수 있을까?",
       "projectSlugs": [
         "corrective-impulse-response",
-        "room-correction-listening-study",
-        "spatial-renderer-system-identification"
+        "room-correction-listening-study"
       ]
     },
     {
@@ -192,8 +191,7 @@
       "question": "How can music reflect individuality?",
       "koreanQuestion": "음악은 각자의 개성을 어떻게 담아낼 수 있을까?",
       "projectSlugs": [
-        "electronic-drums",
-        "passaggio"
+        "electronic-drums"
       ]
     },
     {
@@ -226,8 +224,8 @@
   },
   "featuredProjectSlugs": [
     "corrective-impulse-response",
+    "room-correction-listening-study",
     "electronic-drums",
-    "passaggio",
     "sound-manna"
   ],
   "overview": {
