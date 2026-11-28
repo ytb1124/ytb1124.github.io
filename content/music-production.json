@@ -18,8 +18,8 @@
         },
         "title": "Yamaha Sound xR Image Outdoor Performance",
         "question": {
-          "en": "Away from the center of a live audience, stereo sound can pull toward the nearer speaker. Could listeners at our campus concert hear each musician where they saw them onstage?",
-          "ko": "라이브 공연에서 중앙을 벗어나면 소리가 가까운 쪽 스피커로 쏠리기 쉽습니다. 교내 공연에서 관객이 무대 위 연주자를 보는 방향과 그 연주가 들리는 방향을 맞출 수 있을까요?"
+          "en": "Could listeners at an outdoor campus concert hear each musician where they saw them onstage?",
+          "ko": "교내 야외 공연에서 관객이 연주자를 보는 방향과 그 소리가 들리는 방향을 맞출 수 있을까요?"
         },
         "image": "/framer/projects/live-immerssive-audio/cover.jpeg",
         "gallery": [
@@ -31,12 +31,12 @@
         "videoUrl": "https://youtu.be/rM2CTQfp6gE",
         "body": {
           "en": [
-            "I planned and directed the outdoor concert and designed and tuned its 9.1-channel Yamaha Sound xR Image system. I used the renderer to place each instrument at its musician’s stage position.",
-            "I mixed all three acts live at front of house for an audience of about 200 on the campus lawn. The linked recording is the mix from that performance."
+            "I secured a processor loan from the distributor and planned and directed the show. I designed and tuned the 9.1-channel system, using Yamaha Sound xR Image to place each instrument at its musician’s stage position.",
+            "I mixed three live sets at front of house for about 200 listeners on the campus lawn. The performance recording captures that mix."
           ],
           "ko": [
-            "야외 공연의 기획과 연출을 총괄하고 9.1채널 Yamaha Sound xR Image 시스템의 설계와 튜닝을 맡았습니다. 렌더러에서 각 악기의 소리를 해당 연주자의 무대 위치에 배치했습니다.",
-            "교내 잔디밭에 모인 관객 약 200명 앞에서 세 팀의 공연을 모두 FOH에서 직접 믹싱했습니다. 아래 영상에서 당시 믹스를 들을 수 있습니다."
+            "수입사에서 프로세서를 빌려 공연을 기획·연출했습니다. 9.1채널 시스템을 직접 설계하고 튜닝한 뒤 Yamaha Sound xR Image로 각 악기의 소리를 연주자의 무대 위치에 배치했습니다.",
+            "잔디밭에 모인 관객 약 200명 앞에서 세 팀의 공연을 모두 FOH에서 믹싱했습니다. 공연 영상에서 당시 믹스를 들을 수 있습니다."
           ]
         },
         "videoLabel": {
@@ -52,7 +52,12 @@
           "ko": "현장 사례 보고서 열기 →"
         },
         "sources": [],
-        "titleKo": "Yamaha Sound xR Image 야외 공연"
+        "titleKo": "Yamaha Sound xR Image 야외 공연",
+        "slug": "live-immerssive-audio",
+        "situation": {
+          "en": "Most listeners at a live concert stand off-center, where a stereo mix can pull a musician’s sound toward the nearer speaker.",
+          "ko": "라이브 공연에서는 관객 대부분이 중앙을 벗어나 듣기 때문에 연주자의 소리가 가까운 쪽 스피커로 쏠릴 수 있습니다."
+        }
       },
       {
         "id": "arirang-1926",
@@ -63,8 +68,8 @@
         },
         "title": "Arirang: Sound Reinterpretation",
         "question": {
-          "en": "The original footage of Na Un-gyu’s 1926 silent film Arirang is lost. How might a surviving narration recording give a scene from the film a new soundtrack?",
-          "ko": "나운규의 1926년 무성영화 「아리랑」은 필름이 남아 있지 않습니다. 남아 있는 내레이션 녹음으로 한 장면의 소리를 다시 구성할 수 있을까요?"
+          "en": "How could that voice anchor a new soundtrack for a scene from Arirang?",
+          "ko": "남아 있는 내레이션을 중심으로 「아리랑」의 한 장면에 어떤 소리를 새로 입힐 수 있을까요?"
         },
         "image": "/framer/projects/arirang/cover.png",
         "gallery": [
@@ -100,7 +105,12 @@
             "labelKo": "영상 자료"
           }
         ],
-        "titleKo": "아리랑: 소리로 다시 해석하기"
+        "titleKo": "아리랑: 소리로 다시 해석하기",
+        "slug": "arirang",
+        "situation": {
+          "en": "The footage of Na Un-gyu’s 1926 silent film Arirang is lost, but a recording of a silent-film narrator survives.",
+          "ko": "나운규의 1926년 무성영화 「아리랑」은 필름이 소실됐지만, 당시 영화를 해설하던 변사의 목소리는 녹음으로 남아 있습니다."
+        }
       },
       {
         "id": "matrix",
@@ -111,12 +121,12 @@
         },
         "title": "MATRIX",
         "question": {
-          "en": "Before a show, artists and engineers often have to piece together venue specifications from websites, PDFs, and phone calls. How could they compare venues on the same terms?",
-          "ko": "공연을 준비할 때는 여러 웹사이트와 PDF를 뒤지고 전화로 문의해야 공연장 사양을 알 수 있었습니다. 서로 다른 공연장의 제작 조건을 같은 기준으로 비교할 수 있을까요?"
+          "en": "How could a touring artist compare Seoul venues and find a sound engineer before booking a show?",
+          "ko": "공연을 예약하기 전에 서울 공연장들의 조건을 한눈에 비교하고 필요한 음향 엔지니어를 찾을 수 있을까요?"
         },
         "image": "/images/music-production/matrix-logo.png",
         "gallery": [
-          "/images/music-production/matrix-logo.png"
+          "/images/music-production/matrix-venues.png"
         ],
         "websiteUrl": "https://stagematrix.site",
         "body": {
@@ -135,7 +145,16 @@
         },
         "reports": null,
         "reportLabel": null,
-        "sources": []
+        "sources": [],
+        "slug": "matrix",
+        "situation": {
+          "en": "Before a show, artists and engineers often have to piece together rental terms and equipment lists from venue websites, PDFs, and phone calls.",
+          "ko": "공연을 준비할 때 대관 조건과 장비 목록을 알아보려면 공연장 홈페이지와 PDF를 뒤지고 전화로 따로 문의해야 했습니다."
+        },
+        "galleryCaption": {
+          "en": "The Seoul venue directory lets artists filter by rental day, capacity, and budget.",
+          "ko": "서울 공연장 목록에서 대관 요일, 수용 인원, 예산 등 공연 조건으로 후보를 좁힐 수 있습니다."
+        }
       }
     ]
   },

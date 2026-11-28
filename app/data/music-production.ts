@@ -9,6 +9,9 @@ export type MusicProductionContent = {
     title: LocalizedText;
     projects: {
       id: string;
+      slug?: string;
+      situation?: LocalizedText;
+      galleryCaption?: LocalizedText;
       year: string;
       category: LocalizedText;
       title: string;
@@ -63,3 +66,9 @@ export function softwareHref(tool: SoftwareLink, locale: Locale) {
 }
 
 export const musicProduction = musicProductionDocument as MusicProductionContent;
+
+export type ProductionWork = MusicProductionContent['selectedProjects']['projects'][number];
+
+export function productionPath(work: ProductionWork) {
+  return `/projects/${work.slug ?? work.id}/`;
+}

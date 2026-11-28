@@ -1,8 +1,8 @@
 import { PageIntro } from './page-intro';
 import { PortfolioImage } from './portfolio-image';
-import { musicProduction, softwareHref } from '../data/music-production';
-import { site, type Locale } from '../data/site';
-import { PageShell, YoutubeEmbed } from './site';
+import { musicProduction, productionPath, softwareHref } from '../data/music-production';
+import { localizedPath, site, type Locale } from '../data/site';
+import { PageShell } from './site';
 import { LiveCredits } from './live-credits';
 import { ProductionGallery } from './production-gallery';
 import './music-production.css';
@@ -17,22 +17,7 @@ export function MusicProduction({ locale }: { locale: Locale }) {
       <ProductionGallery tiles={musicProduction.selectedProjects.projects.map(project => ({
           id: project.id, year: project.year, title: ko ? project.titleKo ?? project.title : project.title,
           cover: <PortfolioImage className="music-tile-cover" src={project.image} alt="" width={600} height={400} sizes="(max-width: 1000px) 30vw, 360px" loading="eager"/>,
-          detail: <>
-            <p className="production-focus">{project.category[locale]}</p>
-            <p>{project.question[locale]}</p>
-            {project.body[locale].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-            <div className="production-resource-links">
-              {project.websiteUrl && <a className="text-link" href={project.websiteUrl} target="_blank" rel="noopener noreferrer">{ko ? 'MATRIX 사이트 방문 ↗' : 'Visit MATRIX ↗'}</a>}
-              {project.videoUrl && <a className="text-link" href={project.videoUrl} target="_blank" rel="noopener noreferrer">{ko ? '영상 보기 ↗' : 'Watch video ↗'}</a>}
-              {project.reports && <a className="text-link" href={project.reports[locale]} target="_blank" rel="noopener noreferrer">{ko ? '보고서 읽기 ↗' : 'Read report ↗'}</a>}
-            </div>
-            {project.videoUrl && <YoutubeEmbed url={project.videoUrl} locale={locale}/>}
-            {!!project.sources.length && <div className="selected-project-sources">
-              <span>{ko ? '참고 자료' : 'Sources'}</span>
-              {project.sources.map(source => <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{ko ? source.labelKo ?? source.label : source.label} ↗</a>)}
-            </div>}
-            {project.gallery.length > 1 && <div className="production-photos">{project.gallery.slice(1).map(src => <PortfolioImage key={src} src={src} alt="" width={600} height={400} sizes="auto, 240px"/>)}</div>}
-          </>
+          href: localizedPath(locale, productionPath(project)),
       }))}/>
     </section>
     <section id="software" className="music-software">

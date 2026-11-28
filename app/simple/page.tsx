@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { PortfolioImage } from '../components/portfolio-image';
 import { WritingCitation } from '../components/writing-citation';
-import { musicProduction, softwareHref } from '../data/music-production';
+import { musicProduction, productionPath, softwareHref } from '../data/music-production';
 import { projectSummaries } from '../data/project-summaries';
 import { catalogProjects, getProjectResources, getProjectSummary, type Project, site } from '../data/site';
 import { getSelectedWriting } from '../data/writing';
@@ -94,9 +94,9 @@ export default function SimplePage() {
           <p className="simple-section-description">{site.pageContent.en.music.intro}</p>
           <div className="simple-section-content simple-music-grid">
             {musicProduction.selectedProjects.projects.map(project => <article className="simple-music-project" key={project.id}>
-              <a className="simple-project-image" href={project.websiteUrl ?? project.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.websiteUrl ? 'Visit' : 'Watch'} ${project.title}`}><PortfolioImage src={project.image} alt={project.title} width={1200} height={675} sizes="auto, (max-width: 900px) 45vw, 360px" /></a>
+              <a className="simple-project-image" href={productionPath(project)} aria-label={`View ${project.title}`}><PortfolioImage src={project.image} alt={project.title} width={1200} height={675} sizes="auto, (max-width: 900px) 45vw, 360px" /></a>
               <div className="simple-project-meta"><span>{project.category.en}</span><span>{project.year}</span></div>
-              <h3>{project.title}</h3>
+              <h3><a href={productionPath(project)}>{project.title}</a></h3>
               <p className="simple-project-summary">{project.question.en}</p>
               <div className="simple-role"><h4>My role</h4><p>{project.body.en[0]}</p></div>
               <ul className="simple-links">{project.websiteUrl && <li><ResourceLink href={project.websiteUrl}>Visit {project.title}</ResourceLink></li>}{project.videoUrl && <li><ResourceLink href={project.videoUrl}>{project.videoLabel.en.replace(/\s*→$/, '')}</ResourceLink></li>}{project.reports && <li><ResourceLink href={project.reports.en}>{project.reportLabel?.en.replace(/\s*→$/, '') ?? 'Read report'}</ResourceLink></li>}</ul>

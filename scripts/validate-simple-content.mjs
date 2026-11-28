@@ -74,8 +74,13 @@ if (ir) for (const field of ['paperTitle', 'paperCitation', 'writingAward', 'mag
 copied(site.pageContent.en.music.intro, 'music-production');
 for (const project of production.selectedProjects.projects) {
   copied(project.title, 'music-production');
-  copied(project.question.en, 'music-production');
-  copied(project.body.en[0], 'music-production');
+  const route = `projects/${project.slug ?? project.id}`;
+  copied(project.question.en, route);
+  copied(project.body.en[0], route);
+  for (const prefix of ['', 'ko/']) {
+    assert.ok(readPage(prefix + 'music-production').links.includes('/' + prefix + route + '/'), `Missing music project link: ${prefix}${route}`);
+    assert.ok(existsSync(join(root, prefix + route, 'index.html')));
+  }
   if (project.videoUrl) assert.ok(simple.links.includes(project.videoUrl), `Missing production video: ${project.id}`);
   if (project.websiteUrl) assert.ok(simple.links.includes(project.websiteUrl), `Missing production website: ${project.id}`);
 }
