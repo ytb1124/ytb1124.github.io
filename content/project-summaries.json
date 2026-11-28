@@ -196,5 +196,21 @@
       "action": "객석 12곳을 측정한 뒤 네 좌석의 보정 전후 소리를 재현했습니다. 청취자는 헤드폰으로 각 소리를 베를린 기준음과 비교했습니다.",
       "result": "보정 후 평균적으로 목표 공연장에 더 가깝게 들린 곳은 중앙과 중앙 밖 세 자리 중 한 곳이었습니다."
     }
+  },
+  "ponte": {
+    "en": {
+      "question": "How can I record a Dante wireless microphone directly on a Mac?",
+      "situation": "A Dante wireless receiver can put its microphone signal on the network. To record it, the Mac needs an audio device that recording software can select as an input.",
+      "task": "Make the receiver easy to find on the network and route its microphone to a recording track on the Mac.",
+      "action": "Using a coding agent, I adapted AES67eleven, an open-source virtual sound card. Ponte adds stream discovery and announcements via SAP. In its web interface, you select the receiver, then choose Ponte as the input in your recording software.",
+      "result": "A Mac recorded a microphone from a Shure ULXD4D receiver with AES67 enabled. Sending audio from the Mac back to Dante hardware still needs testing."
+    },
+    "ko": {
+      "question": "Dante 무선 마이크 신호를 Mac에서 바로 녹음할 수 있을까?",
+      "situation": "Dante 무선 수신기는 마이크 소리를 네트워크로 보낼 수 있습니다. Mac에서 그 소리를 녹음하려면 녹음 프로그램에서 입력으로 선택할 수 있는 오디오 장치가 필요합니다.",
+      "task": "네트워크에 연결된 수신기를 쉽게 찾아 마이크 소리를 Mac의 녹음 트랙으로 보내는 것이 목표였습니다.",
+      "action": "코딩 에이전트와 함께 오픈소스 가상 사운드 카드 AES67eleven에 SAP로 오디오 스트림을 찾고 알리는 기능을 더했습니다. 웹 화면에서 수신기를 선택한 뒤, 녹음 프로그램의 입력 장치를 Ponte로 설정합니다.",
+      "result": "AES67을 켠 Shure ULXD4D 수신기의 마이크 소리를 Mac에서 녹음했습니다. 반대 방향인 Mac에서 Dante 장비로 소리를 보내는 경로는 후속 검증 과제입니다."
+    }
   }
 }

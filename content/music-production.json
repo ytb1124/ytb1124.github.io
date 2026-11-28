@@ -224,7 +224,7 @@
     },
     {
       "name": "Ponte",
-      "href": "https://github.com/ytb1124/ponte",
+      "projectSlug": "ponte",
       "image": "/images/music-production/ponte.svg",
       "description": {
         "en": "An AES67 virtual sound card for recording compatible Dante devices on a Mac.",

@@ -60,7 +60,9 @@ export function ProjectDetail({project,locale}:{project:Project;locale:Locale}) 
       {summary && <ProjectStory summary={summary} locale={locale} tools={project.contribution?.tools[locale]} />}
       {isListeningStudy && <RoomListeningResults locale={locale} description={body} paper={resources.find(resource => resource.kind === 'paper')?.href} />}
       {!isListeningStudy && (body.length > 0 || project.video || Boolean(project.sources?.length)) && <section className="project-depth" id="process" aria-labelledby="process-title">
-        <h2 className="always-visible-heading" id="process-title">{project.status === 'Research concept'
+        <h2 className="always-visible-heading" id="process-title">{project.video && !body.length && !project.sources?.length
+          ? (ko ? '데모 영상' : 'Demo')
+          : project.status === 'Research concept'
           ? (ko ? '연구 방향과 구현 계획' : 'Research direction and proposed build')
           : (ko ? '작업 과정' : 'Process')}</h2>
         <div className="detail-body">{body.map((text,i)=><p key={i}>{text}</p>)}

@@ -628,5 +628,44 @@
         "en": "Cue comparison — listen to two sounds and describe their differences. This is the unanswered practice screen, not a participant result."
       }
     ]
+  },
+  {
+    "slug": "ponte",
+    "year": "2026",
+    "category": "Audio networking",
+    "status": "Working prototype",
+    "title": "Ponte (AES67 Virtual Sound Card)",
+    "titleKo": "Ponte · Mac용 AES67 가상 사운드 카드",
+    "description": "Record a microphone from an AES67-enabled Dante receiver directly into recording software on a Mac.",
+    "question": "How can I record a Dante wireless microphone directly on a Mac?",
+    "image": "/images/music-production/ponte.svg",
+    "gallery": [],
+    "body": [],
+    "video": "https://www.youtube-nocookie.com/embed/wPMCeYiGYQM",
+    "resources": [
+      {
+        "href": "https://youtu.be/wPMCeYiGYQM",
+        "label": {
+          "en": "Watch demo",
+          "ko": "데모 영상 보기"
+        }
+      },
+      {
+        "href": "https://github.com/ytb1124/ponte/releases/latest",
+        "label": {
+          "en": "Download for macOS",
+          "ko": "macOS용 다운로드"
+        }
+      },
+      {
+        "href": "https://github.com/ytb1124/ponte/blob/main/SAP_STATUS.md",
+        "hrefKo": "https://github.com/ytb1124/ponte/blob/main/SAP_STATUS.ko.md",
+        "label": {
+          "en": "Hardware test notes",
+          "ko": "장비 테스트 기록"
+        }
+      }
+    ],
+    "repository": "https://github.com/ytb1124/ponte"
   }
 ]
