@@ -148,7 +148,7 @@ export default function SimplePage() {
                 <div><dt>Experience</dt><dd>{writing.highlights.map(([period, role, organization]) => <span className="simple-career" key={`${period}-${role}`}>{role} · {organization} · {period}</span>)}</dd></div>
               </dl>
             </div>
-            <div className="simple-cv" id="cv"><div><h3>Curriculum vitae</h3><p>{site.experience.cvDescription}</p></div><ResourceLink href={site.socials.cv}>View CV (PDF)</ResourceLink></div>
+            <div className="simple-cv" id="cv"><div><h3>Curriculum vitae</h3><p>{site.experience.cvDescription}</p></div><ResourceLink href={site.socials.cv}>View CV (PDF)</ResourceLink><a href={site.socials.cvWord} download>Download Word</a></div>
             <div className="simple-contact" id="contact">
               <h3>{site.pageContent.en.contact.title}</h3>
               <p className="simple-section-description">{site.pageContent.en.contact.intro}</p>

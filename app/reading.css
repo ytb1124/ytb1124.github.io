@@ -43,6 +43,7 @@
 .page-intro-copy > p { max-width: 680px; margin: 16px 0 0; font-size: var(--body-size); line-height: 1.8; color: #c0c0c0; }
 .page-intro-action { margin-top: 20px; }
 .page-intro-aside { padding-top: 28px; }
+.cv-downloads { display: flex; flex-wrap: wrap; gap: 8px; }
 .page-intro-aside img { width: 128px; height: 160px; object-fit: cover; }
 .page-intro-aside .pill-link { display: inline-block; padding: 10px 16px; margin: 0; }
 .site-frame :is(.text-link, .home-inline-link) { font-weight: 400; line-height: 1.6; }

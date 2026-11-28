@@ -12,7 +12,10 @@ export default function ExperiencePage({ locale = 'en' as const }: { locale?: 'e
   return <PageShell locale={locale} path="/experience">
     <div className="experience-essential overview-page">
       <PageIntro eyebrow={copy.eyebrow} title={exp.title}
-        aside={<a className="pill-link" href={site.socials.cv} target="_blank" rel="noopener noreferrer">{ko ? 'CV 보기 ↗' : 'View CV ↗'}</a>}
+        aside={<div className="cv-downloads">
+          <a className="pill-link" href={site.socials.cv} target="_blank" rel="noopener noreferrer">{ko ? 'CV 보기 (PDF)' : 'View CV (PDF)'}</a>
+          <a className="pill-link" href={site.socials.cvWord} download>{ko ? 'Word 다운로드' : 'Download Word'}</a>
+        </div>}
       />
       <section className="education-line education-programs" aria-label={ko ? '학력' : 'Education'}>
         <strong>{copy.school}</strong>
