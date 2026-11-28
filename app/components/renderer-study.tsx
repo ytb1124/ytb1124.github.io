@@ -1,12 +1,13 @@
-import { imagePreview } from './portfolio-image';
 import { type Locale, type ProjectResource } from '../data/site';
+
+const demoVideoId = 'GkepjVnSrog';
 
 const copy = {
   en: {
     outcomeTitle: 'TUTTI in use',
     outcomeWorkflow: 'The browser-based Session Editor works without installation; live audio on a Mac requires the TUTTI Bridge app.',
     outcomeLink: 'Open TUTTI ↗',
-    outcomeVideo: 'TUTTI walkthrough · English',
+    outcomeVideo: 'Watch the TUTTI demo on YouTube',
     studies: [
       {
         name: 'Sound xR Image',
@@ -46,7 +47,7 @@ const copy = {
     outcomeTitle: 'TUTTI 사용 데모',
     outcomeWorkflow: '브라우저의 Session Editor는 설치 없이 사용할 수 있고, Mac에서 실제 오디오를 출력하려면 TUTTI Bridge 앱이 필요합니다.',
     outcomeLink: 'TUTTI 실행하기 ↗',
-    outcomeVideo: 'TUTTI 사용 안내 · 한국어',
+    outcomeVideo: 'YouTube에서 TUTTI 데모 보기',
     studies: [
       {
         name: 'Sound xR Image',
@@ -90,11 +91,9 @@ export function RendererStudy({ locale, resources }: { locale: Locale; resources
     <section className="renderer-outcome" aria-labelledby="renderer-outcome-title">
       <h2 id="renderer-outcome-title">{text.outcomeTitle}</h2>
       <figure>
-        <video controls playsInline preload="none" poster={imagePreview(`/images/projects/tutti-demo-${locale}.jpg`, 1200)} aria-label={text.outcomeVideo}>
-          <source src={`/videos/tutti-demo-${locale}.mp4`} type="video/mp4"/>
-          <a href={`/videos/tutti-demo-${locale}.mp4`}>{text.outcomeVideo}</a>
-        </video>
-        <figcaption>{text.outcomeVideo}</figcaption>
+        <iframe src={`https://www.youtube.com/embed/${demoVideoId}?playsinline=1&rel=0`}
+          title={text.outcomeTitle} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+        <figcaption><a className="text-link" href={`https://youtu.be/${demoVideoId}`} target="_blank" rel="noopener noreferrer">{text.outcomeVideo}</a></figcaption>
       </figure>
       <p>{text.outcomeWorkflow}</p>
       <div className="report-links"><a href="https://taebin.link/tutti/" target="_blank" rel="noopener noreferrer">{text.outcomeLink}</a></div>
