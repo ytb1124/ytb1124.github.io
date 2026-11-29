@@ -18,8 +18,8 @@
         },
         "title": "Yamaha Sound xR Image Outdoor Performance",
         "question": {
-          "en": "Could listeners at an outdoor campus concert hear each musician where they saw them onstage?",
-          "ko": "교내 야외 공연에서 관객이 연주자를 보는 방향과 그 소리가 들리는 방향을 맞출 수 있을까요?"
+          "en": "Designed the spatial mix so listeners could hear each musician where they saw them onstage.",
+          "ko": "관객에게 각 연주자의 소리가 무대에서 보이는 위치에서 들리도록 공간 믹스를 설계했습니다."
         },
         "image": "/framer/projects/live-immerssive-audio/cover.jpeg",
         "gallery": [
@@ -31,12 +31,12 @@
         "videoUrl": "https://youtu.be/rM2CTQfp6gE",
         "body": {
           "en": [
-            "I secured a processor loan from the distributor and planned and directed the show. I designed and tuned the 9.1-channel system, using Yamaha Sound xR Image to place each instrument at its musician’s stage position.",
-            "I mixed three live sets at front of house for about 200 listeners on the campus lawn. The performance recording captures that mix."
+            "Secured a processor loan from the distributor and built and tuned the 9.1-channel system.",
+            "Directed the concert and mixed all three sets at front of house for an audience of about 200."
           ],
           "ko": [
-            "수입사에서 프로세서를 빌려 공연을 기획·연출했습니다. 9.1채널 시스템을 직접 설계하고 튜닝한 뒤 Yamaha Sound xR Image로 각 악기의 소리를 연주자의 무대 위치에 배치했습니다.",
-            "잔디밭에 모인 관객 약 200명 앞에서 세 팀의 공연을 모두 FOH에서 믹싱했습니다. 공연 영상에서 당시 믹스를 들을 수 있습니다."
+            "수입사에서 프로세서를 대여해 9.1채널 시스템을 구축하고 튜닝했습니다.",
+            "공연을 총괄 연출하고 약 200명의 관객 앞에서 세 팀의 공연을 모두 FOH에서 믹싱했습니다."
           ]
         },
         "videoLabel": {
@@ -55,8 +55,8 @@
         "titleKo": "Yamaha Sound xR Image 야외 공연",
         "slug": "live-immerssive-audio",
         "situation": {
-          "en": "Most listeners at a live concert stand off-center, where a stereo mix can pull a musician’s sound toward the nearer speaker.",
-          "ko": "라이브 공연에서는 관객 대부분이 중앙을 벗어나 듣기 때문에 연주자의 소리가 가까운 쪽 스피커로 쏠릴 수 있습니다."
+          "en": "Most concertgoers listen off-center, where the stereo image can shift toward the nearer speaker.",
+          "ko": "공연장에서는 대부분의 관객이 중앙을 벗어난 곳에서 듣기 때문에 스테레오 음상이 가까운 스피커 쪽으로 치우칠 수 있습니다."
         }
       },
       {
@@ -68,8 +68,8 @@
         },
         "title": "Arirang: Sound Reinterpretation",
         "question": {
-          "en": "How could that voice anchor a new soundtrack for a scene from Arirang?",
-          "ko": "남아 있는 내레이션을 중심으로 「아리랑」의 한 장면에 어떤 소리를 새로 입힐 수 있을까요?"
+          "en": "Reimagined a scene using archival narration and footage from Lee Doo-yong’s remake.",
+          "ko": "기록으로 남은 내레이션과 이두용 감독의 리메이크 영상을 바탕으로 한 장면을 재구성했습니다."
         },
         "image": "/framer/projects/arirang/cover.png",
         "gallery": [
@@ -79,12 +79,12 @@
         "videoUrl": "https://youtu.be/RoVfnWImnKg",
         "body": {
           "en": [
-            "I paired the surviving narration with footage from Lee Doo-yong’s 2003 remake. I restored the voice with Waves ReGen and used Suno AI to create music inspired by period recordings.",
-            "I mixed the restored narration and new score to picture in Dolby Atmos and prepared a stereo version for YouTube."
+            "Restored narration with Waves ReGen and used Suno AI to make music inspired by period recordings.",
+            "Mixed the soundtrack in Dolby Atmos and stereo."
           ],
           "ko": [
-            "남아 있는 내레이션과 이두용 감독의 2003년 리메이크 영상을 바탕으로 장면을 재구성했습니다. Waves ReGen으로 목소리를 복원하고 당시 음반을 참고해 Suno AI로 새 음악을 만들었습니다.",
-            "복원한 내레이션과 음악을 영상에 맞춰 Dolby Atmos로 믹싱하고, YouTube에서 들을 수 있는 스테레오 버전도 제작했습니다."
+            "Waves ReGen으로 내레이션을 복원하고, 당시 음반에서 영감을 받아 Suno AI로 새 음악을 만들었습니다.",
+            "사운드트랙을 Dolby Atmos와 스테레오 두 가지 버전으로 믹싱했습니다."
           ]
         },
         "videoLabel": {
@@ -108,8 +108,8 @@
         "titleKo": "아리랑: 소리로 다시 해석하기",
         "slug": "arirang",
         "situation": {
-          "en": "The footage of Na Un-gyu’s 1926 silent film Arirang is lost, but a recording of a silent-film narrator survives.",
-          "ko": "나운규의 1926년 무성영화 「아리랑」은 필름이 소실됐지만, 당시 영화를 해설하던 변사의 목소리는 녹음으로 남아 있습니다."
+          "en": "Na Un-gyu’s 1926 silent film Arirang is lost, though its theme song endures.",
+          "ko": "나운규의 1926년 무성영화 「아리랑」은 필름이 소실됐지만 주제가는 지금도 불립니다."
         }
       },
       {
@@ -119,10 +119,10 @@
           "en": "Live Production Platform",
           "ko": "공연 제작 플랫폼"
         },
-        "title": "MATRIX",
+        "title": "MATRIX (Live Production Platform)",
         "question": {
-          "en": "How could a touring artist compare Seoul venues and find a sound engineer before booking a show?",
-          "ko": "공연을 예약하기 전에 서울 공연장들의 조건을 한눈에 비교하고 필요한 음향 엔지니어를 찾을 수 있을까요?"
+          "en": "Make it easy to compare the technical setup and cost of playing different venues in Seoul.",
+          "ko": "서울 공연장의 기술 사양과 대관 비용을 같은 기준으로 비교할 수 있게 하고자 했습니다."
         },
         "image": "/images/music-production/matrix-logo.png",
         "gallery": [
@@ -131,12 +131,12 @@
         "websiteUrl": "https://stagematrix.site",
         "body": {
           "en": [
-            "I collected data on Seoul venues and organized rental terms, sound, lighting, stage, and backline specifications into common fields. I designed the interface and built the website and database to make the records searchable, with a source and a verification date for each entry.",
-            "MATRIX is a nonprofit platform where artists and engineers can compare venues side by side and find live sound engineers by role before a show."
+            "Collected venue specifications and rental terms and built a searchable site with the source and verification date for each entry.",
+            "Compare Seoul venues’ gear and rental fees."
           ],
           "ko": [
-            "서울 공연장 자료를 직접 수집해 대관 조건과 음향·조명·무대·백라인 사양을 공통 항목으로 정리했습니다. 출처와 확인일을 함께 볼 수 있도록 화면을 설계하고, 검색 가능한 웹사이트와 데이터베이스를 구축했습니다.",
-            "MATRIX는 아티스트와 엔지니어가 공연 전에 여러 공연장의 조건을 나란히 비교하고, 필요한 역할에 맞는 라이브 음향 엔지니어를 찾을 수 있는 비영리 플랫폼입니다."
+            "공연장별 장비와 대관 조건을 수집해 검색 가능한 사이트를 만들고, 각 항목에 출처와 확인 날짜를 표시했습니다.",
+            "서울 공연장의 보유 장비와 대관료를 비교할 수 있습니다."
           ]
         },
         "videoLabel": {
@@ -148,13 +148,14 @@
         "sources": [],
         "slug": "matrix",
         "situation": {
-          "en": "Before a show, artists and engineers often have to piece together rental terms and equipment lists from venue websites, PDFs, and phone calls.",
-          "ko": "공연을 준비할 때 대관 조건과 장비 목록을 알아보려면 공연장 홈페이지와 PDF를 뒤지고 전화로 따로 문의해야 했습니다."
+          "en": "Preparing a show meant piecing together venue equipment lists and rental terms from separate sources.",
+          "ko": "공연을 준비하려면 여러 곳에 흩어진 공연장 장비 목록과 대관 조건을 따로 확인해야 했습니다."
         },
         "galleryCaption": {
           "en": "The Seoul venue directory lets artists filter by rental day, capacity, and budget.",
           "ko": "서울 공연장 목록에서 대관 요일, 수용 인원, 예산 등 공연 조건으로 후보를 좁힐 수 있습니다."
-        }
+        },
+        "titleKo": "MATRIX (라이브 공연 제작 플랫폼)"
       }
     ]
   },
@@ -228,8 +229,8 @@
       "projectSlug": "spatial-renderer-system-identification",
       "image": "/images/music-production/tutti-stage.jpg",
       "description": {
-        "en": "Moves each instrument’s sound between speakers during a live show.",
-        "ko": "라이브 공연에서 악기별 소리를 스피커 사이로 이동시킵니다."
+        "en": "Models panning in L-ISA and Sound xR Image.",
+        "ko": "L-ISA와 Sound xR Image의 패닝을 모델링합니다."
       }
     },
     {
@@ -237,8 +238,8 @@
       "projectSlug": "passaggio",
       "image": "/images/passaggio/piano-editor.png",
       "description": {
-        "en": "Turns an instrument recording into MIDI notes you can play back and edit.",
-        "ko": "악기 녹음을 MIDI 음표로 바꿔 다시 듣고 편집할 수 있습니다."
+        "en": "Turns recordings into editable notes.",
+        "ko": "녹음을 편집 가능한 MIDI 음표로 변환합니다."
       }
     },
     {
@@ -246,8 +247,8 @@
       "projectSlug": "ponte",
       "image": "/images/music-production/ponte.svg",
       "description": {
-        "en": "An AES67 virtual sound card for recording compatible Dante devices on a Mac.",
-        "ko": "Mac에서 호환되는 Dante 장비의 소리를 녹음하는 AES67 가상 사운드 카드입니다."
+        "en": "Records Dante audio on a Mac via AES67.",
+        "ko": "AES67을 통해 Dante 장비의 소리를 Mac에 녹음합니다."
       }
     }
   ]

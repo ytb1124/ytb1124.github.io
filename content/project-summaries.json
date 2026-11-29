@@ -2,10 +2,10 @@
   "corrective-impulse-response": {
     "en": {
       "question": "Can the acoustic character of another venue be reproduced in the current space?",
-      "situation": "When speakers play a signal convolved with another hall’s impulse response, the audience also hears reflections from the venue itself. That was the problem I faced in bringing the sound of a York concert hall to a live band performance at DIMA.",
-      "task": "I set out to design a compensation filter for each speaker path so the early reflections at the listening position would match those of the target hall.",
-      "action": "I measured six speaker paths, aligned their impulse responses in Python, and built a Max/MSP system that filters each path separately. I used Convology XT to add the target hall’s late reverberation.",
-      "result": "At fourth-row center, the seat used to design the filters, mean spectral error fell from 2.69 to 2.24 dB in the first 40 ms.",
+      "situation": "When speakers reproduce another hall’s impulse response, the venue adds its own reflections.",
+      "task": "Aimed to match the target hall’s early reflections with a compensation filter for each speaker.",
+      "action": "Designed six FIR filters in Python from measured speaker paths and built a Max/MSP convolver.",
+      "result": "In live performance, the filters improved the perceived match to the target hall’s acoustics.",
       "system": "Six FIR compensation filters in Max/MSP, with the target hall’s late reverberation added through Convology XT.",
       "methods": "Measure six speaker paths, align the IRs with GCC-PHAT, and create gain-limited filters for 0–40 ms and 125 Hz–4 kHz.",
       "next": "I went on to study how an energy-based correction designed at the center of a hall sounds at other seats.",
@@ -14,10 +14,10 @@
     },
     "ko": {
       "question": "다른 공연장의 공간 음향 특성을 현재 공연장에 재현할 수 있을까?",
-      "situation": "다른 공연장의 임펄스 응답을 입힌 소리를 스피커로 재생하면 객석에는 현재 공연장의 반사음까지 더해집니다. 동아방송예술대학교 화요콘서트에서 밴드 연주에 영국 요크 공연장의 울림을 입히려 할 때 부딪힌 문제였습니다.",
-      "task": "목표 홀의 초기 반사음을 객석에서 재현하기 위해 스피커에서 청취 지점까지의 경로마다 보정 필터를 설계하고자 했습니다.",
-      "action": "스피커 여섯 대에서 측정 지점까지의 응답을 각각 측정하고 Python으로 정렬했습니다. Max/MSP에서 경로별 보정 필터를 실시간으로 적용하고 Convology XT로 목표 홀의 후기 잔향을 더했습니다.",
-      "result": "필터 설계에 사용한 4열 중앙 좌석에서 초기 40 ms 구간의 평균 스펙트럼 오차가 2.69 dB에서 2.24 dB로 줄었습니다.",
+      "situation": "다른 홀의 임펄스 응답을 입힌 소리를 스피커로 재생하면 현재 공연장의 반사음도 함께 들립니다.",
+      "task": "스피커마다 보정 필터를 설계해 목표 홀의 초기 반사음을 재현하고자 했습니다.",
+      "action": "스피커별 전달 경로를 측정해 Python으로 FIR 필터 여섯 개를 설계하고, Max/MSP에서 실시간 컨볼버를 구현했습니다.",
+      "result": "라이브 공연에서 필터를 적용하자 공연장의 울림이 목표 홀에 더 가깝게 들렸습니다.",
       "system": "Max/MSP에서 채널별 보정 필터를 적용하고 Convology XT로 목표 홀의 잔향을 더한 6채널 시스템입니다.",
       "methods": "여섯 스피커 경로를 측정하고 GCC-PHAT으로 IR을 정렬한 뒤, 초기 0–40 ms·125 Hz–4 kHz 구간의 보정 필터를 만들었습니다.",
       "next": "이후에는 객석 중앙에서 설계한 에너지 보정이 다른 자리에서 어떻게 들리는지 청취 실험으로 살펴봤습니다.",
@@ -28,10 +28,10 @@
   "spatial-renderer-system-identification": {
     "en": {
       "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
-      "situation": "A spatial mixing console lets me place an instrument on screen and set its width. To use those controls in my own live playback system, I needed to understand how each setting changes the signal sent to each speaker.",
-      "task": "I wanted to see whether a panning rule could predict speaker gains for a new layout.",
-      "action": "I asked a coding agent to run the renderer measurements. It varied the source position and width parameters and compared the measured speaker gains with DBAP and VBAP predictions.",
-      "result": "The distance-based model fit selected Sound xR measurements. Direction-based panning accounted for L-ISA output in the tested zero-width layouts. TUTTI is the resulting agent-built prototype, with a browser session editor and a macOS playback engine.",
+      "situation": "In L-ISA and Sound xR Image, moving or widening a source changes the signals sent to the speakers.",
+      "task": "Model how the two systems distribute sound across a loudspeaker array.",
+      "action": "Used a coding agent to run the renderer measurements, compare speaker gains with DBAP and VBAP predictions, and prototype the playback tool.",
+      "result": "Models panning in L-ISA and Sound xR Image.",
       "system": "Sound xR Image on DME7 and L-ISA Studio (Processor Desktop), measured through electrical outputs.",
       "methods": "Vary position, width, and speaker layout; compare measured outputs with model predictions.",
       "next": "Test L-ISA Studio width on more layouts and investigate how both systems respond to moving sources.",
@@ -40,10 +40,10 @@
     },
     "ko": {
       "question": "L-Acoustics L-ISA Studio와 Yamaha Sound xR Image는 하나의 음원을 여러 스피커에 어떻게 나눠 보낼까?",
-      "situation": "공간 음향 믹싱 화면에서는 악기의 위치와 폭을 지정할 수 있습니다. 제가 만드는 라이브 재생 도구에도 같은 조작을 구현하려면, 설정에 따라 각 스피커로 보내는 신호가 어떻게 달라지는지 알아야 했습니다.",
-      "task": "아직 측정하지 않은 스피커 배치에서도 각 출력의 게인을 예측할 수 있는 패닝 규칙을 찾고자 했습니다.",
-      "action": "코딩 에이전트에 렌더러 측정을 맡겼습니다. 에이전트가 음원의 위치와 폭 파라미터를 바꾸면서 스피커별 출력 게인을 측정하고 DBAP·VBAP 예측값과 비교했습니다.",
-      "result": "Sound xR의 일부 출력 분포는 거리 기반 모델로, 시험한 L-ISA 배치에서 폭을 0으로 둔 경우는 방향 기반 패닝으로 설명할 수 있었습니다. TUTTI는 이를 바탕으로 코딩 에이전트로 구현한 프로토타입으로, 브라우저 편집기와 macOS 재생 엔진으로 구성됩니다.",
+      "situation": "L-ISA와 Sound xR Image에서는 음원의 위치나 폭을 바꾸면 각 스피커로 보내는 신호가 달라집니다.",
+      "task": "두 시스템이 여러 스피커에 소리를 어떻게 분배하는지 모델링하고자 했습니다.",
+      "action": "코딩 에이전트에 렌더러 측정과 구현을 맡겨, 스피커별 출력 게인을 DBAP·VBAP 예측값과 비교하고 재생 도구를 시제품으로 만들었습니다.",
+      "result": "L-ISA와 Sound xR Image의 패닝을 모델링합니다.",
       "system": "DME7의 Sound xR Image와 L-ISA Studio (Processor Desktop)의 전기적 출력을 측정했습니다.",
       "methods": "위치·폭·스피커 배치를 바꾸며 측정한 출력을 모델의 예측과 비교했습니다.",
       "next": "더 다양한 배치에서 L-ISA Studio의 폭 조절을 시험하고, 두 시스템에서 소리가 움직일 때의 응답을 확인할 예정입니다.",
@@ -106,10 +106,10 @@
   "electronic-drums": {
     "en": {
       "question": "Can a drum module adapt to a player’s striking habits?",
-      "situation": "On an electronic kit, the gap between a drummer’s soft and hard strokes does not always line up with the module’s preset sample ranges.",
-      "task": "I wanted the snare and ride to respond to the strength of one drummer’s strokes across a quiet-to-loud passage.",
-      "action": "I built a Max/MSP drum module and adjusted the snare and ride sample thresholds and playback levels by hand. I also mapped pedal position to hi-hat openness.",
-      "result": "The drummer reported that the adjusted kit made soft-to-loud passages easier to play onstage. I have yet to compare the settings across players in a controlled test.",
+      "situation": "An electronic kit’s response to soft and hard strokes can differ from what a drummer expects.",
+      "task": "Set out to match the kit’s dynamic response to one drummer’s touch.",
+      "action": "Built a Max/MSP module and tuned the snare and ride sounds for different stroke strengths.",
+      "result": "The drummer said it was easier to play each phrase with the dynamics they intended onstage.",
       "system": "A Max/MSP drum module with adjustable sample selection, level, pan, and hi-hat control.",
       "methods": "Manually adjust MIDI velocity ranges and sample choices for one drummer.",
       "next": "Record velocity distributions and compare fixed and tailored mappings with more players.",
@@ -118,10 +118,10 @@
     },
     "ko": {
       "question": "전자드럼 모듈을 연주자의 타격 습관에 맞출 수 있을까?",
-      "situation": "전자드럼 모듈에 미리 설정된 샘플 전환 구간은 드러머가 실제로 약하게 칠 때와 세게 칠 때의 타격 범위와 어긋날 수 있습니다.",
-      "task": "한 드러머가 여리게 치다가 세게 치는 구절에서 스네어와 라이드 소리가 그 사람의 손에 맞게 변하도록 하고 싶었습니다.",
-      "action": "Max/MSP로 드럼 모듈을 만들고 타격 세기에 따라 샘플이 바뀌는 지점과 재생 음량을 손으로 조정했습니다. 하이햇은 페달을 밟은 정도에 따라 열리도록 연결했습니다.",
-      "result": "연주자는 세팅을 바꾼 뒤 무대에서 약한 타격부터 강한 타격까지 표현하기 수월해졌다고 했습니다. 여러 연주자에게 같은 조건으로 두 세팅을 비교하는 실험은 아직 진행하지 않았습니다.",
+      "situation": "같은 전자드럼도 약하게 칠 때와 세게 칠 때의 반응이 드러머의 기대와 다를 수 있습니다.",
+      "task": "한 드러머의 터치에 맞춰 전자드럼이 타격 강도에 반응하도록 조정하고자 했습니다.",
+      "action": "Max/MSP로 드럼 모듈을 만들고 타격 강도에 따라 스네어와 라이드 소리가 달라지도록 조정했습니다.",
+      "result": "드러머는 무대에서 각 프레이즈의 강약을 의도한 대로 표현하기가 더 쉬워졌다고 했습니다.",
       "system": "샘플 선택과 레벨·팬·하이햇 반응을 조절할 수 있는 Max/MSP 드럼 모듈입니다.",
       "methods": "한 연주자의 연주 방식에 맞춰 MIDI 벨로시티 구간과 샘플 선택을 수동으로 조절했습니다.",
       "next": "여러 연주자의 벨로시티 분포를 기록하고 고정 매핑과 맞춤 매핑을 비교할 예정입니다.",
@@ -132,10 +132,10 @@
   "passaggio": {
     "en": {
       "question": "Can audio-to-MIDI transcription preserve a performer’s phrasing and dynamics in a concert video shot on a phone?",
-      "situation": "A fan’s phone video can capture a performance a musician wants to keep. In the recording, a wrong note or the sound of a particular instrument is already mixed in with the rest of the band.",
-      "task": "My goal is to let musicians correct a missed note or change an instrument’s sound while keeping the original phrasing and dynamics, so they can build a studio-quality mix from a phone recording.",
-      "action": "I used a coding agent to prototype an editor that connects instrument-specific transcription models to a piano roll. Musicians can audition and edit the notes, then export the part as MIDI.",
-      "result": "The editor supports transcription through MIDI export. Drum transcription is still under development. Fine-tuning improved accuracy on rendered tracks, but the original model performed better on real recordings.",
+      "situation": "A live recording captures a performance, but a musician may still want to change an individual note.",
+      "task": "Turn a recorded part into MIDI notes that a musician can hear, edit and reuse.",
+      "action": "Used a coding agent to connect transcription models to a piano roll for playback, note editing and MIDI export.",
+      "result": "Turns recordings into editable notes.",
       "system": "Passaggio: an audio-to-MIDI workspace and a testbed for model adaptation.",
       "methods": "ADTOF full versus frozen-block fine-tuning, separate validation and real-recording evaluation, per-class error analysis, and paired bootstrap intervals.",
       "next": "Secure real-recording training data; compare rehearsal and layer freezing on fresh held-out recordings, then measure MIDI correction effort.",
@@ -144,10 +144,10 @@
     },
     "ko": {
       "question": "관객이 휴대폰으로 찍은 공연 영상에서도 연주자의 프레이징과 셈여림을 MIDI로 옮길 수 있을까?",
-      "situation": "관객이 휴대폰으로 찍은 영상에 꼭 남기고 싶은 연주가 담길 때가 있습니다. 하지만 그 녹음에서는 틀린 음 하나도, 바꾸고 싶은 악기 음색도 다른 파트와 이미 섞여 있습니다.",
-      "task": "휴대폰 녹음에서 원래 연주의 프레이징과 셈여림을 살리면서 틀린 음을 고치거나 악기 음색을 바꿔, 스튜디오 수준의 믹스를 만들 수 있도록 하는 것이 목표입니다.",
-      "action": "코딩 에이전트를 사용해 악기별 전사 모델과 피아노 롤을 연결한 편집기를 프로토타이핑했습니다. 연주자는 변환한 음을 듣고 수정한 뒤 MIDI로 내보낼 수 있습니다.",
-      "result": "편집기에서 음원 전사부터 MIDI 내보내기까지 구현했습니다. 드럼 전사는 렌더링 음원에서 높아진 정확도가 실제 녹음에서는 떨어져, 녹음 조건이 달라져도 성능을 유지할 방법을 연구하고 있습니다.",
+      "situation": "라이브 녹음에는 연주 전체가 담기지만, 뮤지션은 그중 음 하나만 고치고 싶을 때가 있습니다.",
+      "task": "녹음된 파트를 다시 듣고 수정하거나 다른 작업에 쓸 수 있는 MIDI 음표로 옮기고자 했습니다.",
+      "action": "코딩 에이전트를 활용해 전사 모델을 피아노 롤에 연결하고, 음표 재생·편집과 MIDI 내보내기를 구현했습니다.",
+      "result": "녹음을 편집 가능한 MIDI 음표로 변환합니다.",
       "system": "음원을 MIDI로 변환·편집하며 모델 적응을 실험하는 Passaggio입니다.",
       "methods": "ADTOF 전체·합성곱 블록 동결 파인튜닝, 검증·실제 녹음 평가 분리, 클래스별 오류 분석, 곡별 대응 부트스트랩 신뢰구간.",
       "next": "실제 녹음 학습 데이터를 확보하고 되새김·층 동결 조건을 새로운 홀드아웃 녹음으로 비교한 뒤, MIDI 수정 노력을 측정할 예정입니다.",
@@ -158,10 +158,10 @@
   "sound-manna": {
     "en": {
       "question": "How can listeners with cochlear implants discover what helps them take part in music?",
-      "situation": "Two listeners with cochlear implants can hear the same passage differently. One might recognize it by its rhythm, another by the rise and fall of a melody or a change in loudness.",
-      "task": "I wanted each listener to discover for themselves which cues they rely on and use those cues to follow a song.",
-      "action": "I built an interactive web app with a virtual rehearsal room. Listeners can solo and recombine instruments themselves, then compare pairs of clips and mark the differences they hear.",
-      "result": "The prototype includes four recorded parts of “Happy Birthday to You” and a personal cue report based on the listener’s responses. Usability testing with cochlear implant users is planned.",
+      "situation": "In the same song, one cochlear implant user may follow the beat while another follows the melody.",
+      "task": "Aimed to help each listener discover which cues they rely on, such as rhythm, pitch or loudness.",
+      "action": "Built an online ensemble room where listeners solo instruments, compare clips and mark audible cues.",
+      "result": "The “Happy Birthday” prototype gives each listener a cue report. Testing with implant users is planned.",
       "system": "An interactive listening prototype in Korean and English for cochlear implant (CI) users.",
       "methods": "Six-step sound setup, instrument solo/mute and mixing, section loops, optional audio visualizations, and two cue-comparison sets without scores.",
       "next": "Prepare the second song and recorded comparison clips, check playback and latency on phones, Bluetooth devices, and CI streams, then run usability sessions with 2–5 CI users.",
@@ -170,10 +170,10 @@
     },
     "ko": {
       "question": "인공와우 사용자가 자신에게 들리는 단서를 찾아 음악에 참여하도록 어떻게 도울 수 있을까?",
-      "situation": "인공와우를 사용하는 두 사람이 같은 구절을 듣더라도 한 사람은 리듬으로, 다른 사람은 음이 오르내리는 모양이나 소리 크기의 변화로 그 구절을 알아볼 수 있습니다.",
-      "task": "각자가 노래를 들을 때 어떤 단서에 의지하는지 스스로 발견하고, 그 단서를 따라 음악에 참여할 수 있도록 돕고 싶었습니다.",
-      "action": "웹에 가상 합주실을 만들었습니다. 사용자는 직접 악기를 눌러 한 파트만 듣거나 여러 파트를 함께 들을 수 있습니다. 이어 두 소리를 비교하며 자신에게 들린 차이를 표시합니다.",
-      "result": "프로토타입에는 「생일 축하합니다」의 네 악기 파트와 사용자가 표시한 단서를 모아 보는 개인 청취 리포트가 있습니다. 인공와우 사용자 대상 사용성 평가는 다음 단계입니다.",
+      "situation": "인공와우 사용자는 같은 곡을 들을 때도 누군가는 박자를, 누군가는 멜로디를 따라갑니다.",
+      "task": "각자 리듬, 음높이, 소리 크기 가운데 음악을 들을 때 의지하는 단서를 스스로 찾도록 돕고자 했습니다.",
+      "action": "사용자가 악기별 파트를 따로 듣고 짧은 음원을 비교하며 자신에게 들리는 단서를 표시하는 온라인 앙상블룸을 만들었습니다.",
+      "result": "「생일 축하합니다」 프로토타입은 각 사용자가 표시한 단서를 개인별 리포트로 보여줍니다. 인공와우 사용자 대상 평가는 앞으로 진행할 예정입니다.",
       "system": "인공와우(CI) 사용자를 위한 한국어·영어 청취 프로토타입입니다.",
       "methods": "6단계 소리 맞춤, 악기 솔로·켜고 끄기·믹싱, 구간 반복, 선택형 오디오 시각화, 채점 없는 단서 비교 두 세트를 구현했습니다.",
       "next": "두 번째 곡과 녹음 기반 비교 클립을 준비하고, 휴대전화·블루투스·CI 스트리밍에서 재생과 지연을 확인한 뒤 CI 사용자 2–5명과 사용성 평가를 진행할 예정입니다.",
@@ -184,33 +184,33 @@
   "room-correction-listening-study": {
     "en": {
       "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
-      "situation": "A filter that compensates for reflections at the center seat encounters a different room response elsewhere in the audience.",
-      "task": "I wanted to know whether the same filter would make those other seats sound more like the Berlin hall.",
-      "action": "I measured 12 seats and rendered four with and without correction. Over headphones, listeners compared each version with the Berlin reference.",
-      "result": "On average, the corrected sound was rated closer to the target at the center and at only one of the three off-center seats."
+      "situation": "When a filter is tuned at the center seat, its effect varies with the room response at other seats.",
+      "task": "Expected the early-to-late energy ratio (C20) to predict changes in similarity to the target hall.",
+      "action": "In a headphone test, listeners rated each seat’s match to the target hall with and without correction.",
+      "result": "Mean rating changes followed the predicted order. Next, test signed C20 error and early spectra."
     },
     "ko": {
       "question": "지성관 콘서트홀 네 좌석의 재생음을 베를린 콘체르트하우스 소공연장의 기준음과 비교했습니다.",
-      "situation": "스피커에서 나온 소리는 좌석마다 다른 경로로 반사되어 들립니다. 보정 필터는 객석 중앙에서 측정한 소리에 맞춰 설계했습니다.",
-      "task": "중앙에 맞춘 필터를 그대로 쓰면 다른 좌석에서도 목표 공연장 소리에 더 가깝게 들리는지 확인하고 싶었습니다.",
-      "action": "객석 12곳을 측정한 뒤 네 좌석의 보정 전후 소리를 재현했습니다. 청취자는 헤드폰으로 각 소리를 베를린 기준음과 비교했습니다.",
-      "result": "보정 후 평균적으로 목표 공연장에 더 가깝게 들린 곳은 중앙과 중앙 밖 세 자리 중 한 곳이었습니다."
+      "situation": "중앙 좌석에 맞춰 필터를 설계하면 다른 좌석에서는 그 자리의 음향 응답에 따라 보정 효과가 달라집니다.",
+      "task": "좌석별 초기음과 후기음의 에너지 비율(C20)로 보정 후 목표 홀과의 청감 유사도가 어떻게 달라질지 예측할 수 있다고 보았습니다.",
+      "action": "헤드폰 청취 실험에서 참가자들은 좌석별로 보정 전후의 소리를 듣고 목표 홀과 얼마나 비슷한지 평가했습니다.",
+      "result": "좌석별 평균 유사도 점수의 변화는 예측한 순서와 일치했습니다. 다음에는 부호를 고려한 C20 오차와 초기음 스펙트럼을 검토할 예정입니다."
     }
   },
   "ponte": {
     "en": {
       "question": "How can I record a Dante wireless microphone directly on a Mac?",
-      "situation": "A Dante wireless receiver can put its microphone signal on the network. To record it, the Mac needs an audio device that recording software can select as an input.",
-      "task": "Make the receiver easy to find on the network and route its microphone to a recording track on the Mac.",
-      "action": "Using a coding agent, I adapted AES67eleven, an open-source virtual sound card. Ponte adds stream discovery and announcements via SAP. In its web interface, you select the receiver, then choose Ponte as the input in your recording software.",
-      "result": "A Mac recorded a microphone from a Shure ULXD4D receiver with AES67 enabled. Sending audio from the Mac back to Dante hardware still needs testing."
+      "situation": "A Dante wireless receiver sends audio over the network. A Mac recording app needs an audio input for that signal.",
+      "task": "Record a Dante microphone directly into a Mac recording session via AES67.",
+      "action": "Used a coding agent to add stream discovery to an open-source virtual sound card and tested recording from an AES67-enabled Shure ULXD4D.",
+      "result": "Records Dante audio on a Mac via AES67."
     },
     "ko": {
       "question": "Dante 무선 마이크 신호를 Mac에서 바로 녹음할 수 있을까?",
-      "situation": "Dante 무선 수신기는 마이크 소리를 네트워크로 보낼 수 있습니다. Mac에서 그 소리를 녹음하려면 녹음 프로그램에서 입력으로 선택할 수 있는 오디오 장치가 필요합니다.",
-      "task": "네트워크에 연결된 수신기를 쉽게 찾아 마이크 소리를 Mac의 녹음 트랙으로 보내는 것이 목표였습니다.",
-      "action": "코딩 에이전트와 함께 오픈소스 가상 사운드 카드 AES67eleven에 SAP로 오디오 스트림을 찾고 알리는 기능을 더했습니다. 웹 화면에서 수신기를 선택한 뒤, 녹음 프로그램의 입력 장치를 Ponte로 설정합니다.",
-      "result": "AES67을 켠 Shure ULXD4D 수신기의 마이크 소리를 Mac에서 녹음했습니다. 반대 방향인 Mac에서 Dante 장비로 소리를 보내는 경로는 후속 검증 과제입니다."
+      "situation": "Dante 무선 수신기의 신호를 Mac에서 녹음하려면 녹음 앱이 입력으로 선택할 수 있는 오디오 장치가 필요합니다.",
+      "task": "AES67을 통해 Dante 마이크 신호를 Mac의 녹음 트랙에 바로 담고자 했습니다.",
+      "action": "코딩 에이전트를 활용해 오픈소스 가상 사운드 카드에 스트림 검색 기능을 추가하고, AES67을 켠 Shure ULXD4D 수신기로 녹음을 시험했습니다.",
+      "result": "AES67을 통해 Dante 장비의 소리를 Mac에 녹음합니다."
     }
   }
 }

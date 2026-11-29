@@ -178,8 +178,8 @@
       "number": "01.",
       "title": "Immersive Audio",
       "koreanTitle": "이머시브 오디오",
-      "question": "How can sound reshape space?",
-      "koreanQuestion": "소리는 공간을 어떻게 재구성할 수 있을까?",
+      "question": "How can sound change our sense of space?",
+      "koreanQuestion": "소리는 우리가 공간을 느끼는 방식을 어떻게 바꿀 수 있을까?",
       "projectSlugs": [
         "corrective-impulse-response",
         "room-correction-listening-study"
@@ -189,8 +189,8 @@
       "number": "02.",
       "title": "Musical Expression",
       "koreanTitle": "음악적 표현",
-      "question": "How can music reflect individuality?",
-      "koreanQuestion": "음악은 각자의 개성을 어떻게 담아낼 수 있을까?",
+      "question": "How can instruments help musicians express themselves?",
+      "koreanQuestion": "악기는 연주자가 자신의 음악을 표현하는 데 어떤 도움을 줄 수 있을까?",
       "projectSlugs": [
         "electronic-drums"
       ]
@@ -199,8 +199,8 @@
       "number": "03.",
       "title": "Musical Participation",
       "koreanTitle": "음악적 참여",
-      "question": "How can we be different, yet together?",
-      "koreanQuestion": "우리는 어떻게 서로 다르면서도 함께할 수 있을까?",
+      "question": "How can we enjoy music together when we hear it differently?",
+      "koreanQuestion": "음악이 저마다 다르게 들려도 어떻게 함께 즐길 수 있을까?",
       "projectSlugs": [
         "sound-manna"
       ]
