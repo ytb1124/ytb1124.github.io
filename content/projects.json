@@ -5,7 +5,7 @@
     "category": "Acoustics system",
     "title": "Compensation Filter for Live Venues",
     "description": "A live six-channel hybrid system combining per-channel FIR compensation filters for the initial response with a separately applied target-hall reverberation tail.",
-    "question": "Can a compensation filter make one venue sound like another?",
+    "question": "Can the acoustic character of another venue be reproduced in the current space?",
     "image": "/images/projects/corrective-ir-thumbnail-en.png",
     "gallery": [
       "/framer/projects/corrective-impulse-response/04.jpg",
@@ -309,7 +309,7 @@
     "category": "Instrument",
     "title": "Personalized Electronic Drums",
     "description": "A Max/MSP drum module with velocity zones and sample layers shaped around an individual performer’s dynamic range.",
-    "question": "Can electronic drums adapt to each player’s touch?",
+    "question": "Can an electronic drum kit be tuned to match one drummer’s touch?",
     "image": "/framer/projects/electronic-drums/cover.png",
     "gallery": [
       "/framer/projects/electronic-drums/cover.png",

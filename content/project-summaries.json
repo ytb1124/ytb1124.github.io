@@ -105,7 +105,7 @@
   },
   "electronic-drums": {
     "en": {
-      "question": "Can a drum module adapt to a player’s striking habits?",
+      "question": "Can an electronic drum kit be tuned to match one drummer’s touch?",
       "situation": "An electronic kit’s response to soft and hard strokes can differ from what a drummer expects.",
       "task": "Set out to match the kit’s dynamic response to one drummer’s touch.",
       "action": "Built a Max/MSP module and tuned the snare and ride sounds for different stroke strengths.",

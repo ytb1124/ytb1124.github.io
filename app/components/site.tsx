@@ -91,7 +91,7 @@ export function HeroTitle({ children, className = '', locale = 'en' }: { childre
 }
 
 export function ProjectCard({ project, locale, compact=false, eager=false }: { project: Project; locale: Locale; compact?:boolean; minimal?:boolean; eager?:boolean }) {
-  const localizedQuestion = locale === 'ko' ? projectSummaries[project.slug]?.ko?.question ?? project.question : project.question;
+  const localizedQuestion = projectSummaries[project.slug]?.[locale]?.question ?? project.question;
   const summary = getProjectSummary(project, locale);
 
   return (
