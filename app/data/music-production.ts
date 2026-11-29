@@ -61,8 +61,12 @@ export type MusicProductionContent = {
 
 type SoftwareLink = { projectSlug: string; href?: never } | { href: string; projectSlug?: never };
 
+export function musicProjectPath(slug: string) {
+  return `/music-production/${slug}/`;
+}
+
 export function softwareHref(tool: SoftwareLink, locale: Locale) {
-  return tool.href ?? localizedPath(locale, `/projects/${tool.projectSlug}/`);
+  return tool.href ?? localizedPath(locale, musicProjectPath(tool.projectSlug));
 }
 
 export const musicProduction = musicProductionDocument as MusicProductionContent;
@@ -70,5 +74,5 @@ export const musicProduction = musicProductionDocument as MusicProductionContent
 export type ProductionWork = MusicProductionContent['selectedProjects']['projects'][number];
 
 export function productionPath(work: ProductionWork) {
-  return `/projects/${work.slug ?? work.id}/`;
+  return musicProjectPath(work.slug ?? work.id);
 }

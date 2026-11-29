@@ -8,16 +8,32 @@ import { PageShell, YoutubeEmbed } from './site';
 
 const works = musicProduction.selectedProjects.projects;
 
+const softwareSlugs = new Set(musicProduction.software.map(tool => tool.projectSlug).filter(Boolean));
+const softwareProjects = allProjects.filter(project => softwareSlugs.has(project.slug));
+const researchProjects = allProjects.filter(project => !softwareSlugs.has(project.slug));
+
 export function projectPageParams() {
-  return [...allProjects.map(project => ({ slug: project.slug })), ...works.map(work => ({ slug: work.slug ?? work.id }))];
+  return researchProjects.map(project => ({ slug: project.slug }));
 }
 
-export function PortfolioProject({ slug, locale }: { slug: string; locale: Locale }) {
-  const work = works.find(item => (item.slug ?? item.id) === slug);
-  if (work) return <ProductionDetail work={work} locale={locale}/>;
-  const project = allProjects.find(item => item.slug === slug);
+export function musicPageParams() {
+  return [...works.map(work => ({ slug: work.slug ?? work.id })), ...softwareProjects.map(project => ({ slug: project.slug }))];
+}
+
+type DetailProps = { slug: string; locale: Locale };
+
+export function PortfolioProject({ slug, locale }: DetailProps) {
+  const project = researchProjects.find(item => item.slug === slug);
   if (!project) notFound();
   return <ProjectDetail project={project} locale={locale}/>;
+}
+
+export function MusicProject({ slug, locale }: DetailProps) {
+  const work = works.find(item => (item.slug ?? item.id) === slug);
+  if (work) return <ProductionDetail work={work} locale={locale}/>;
+  const project = softwareProjects.find(item => item.slug === slug);
+  if (!project) notFound();
+  return <ProjectDetail project={project} locale={locale} software/>;
 }
 
 function ProductionDetail({ work, locale }: { work: ProductionWork; locale: Locale }) {

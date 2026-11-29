@@ -74,15 +74,31 @@ if (ir) for (const field of ['paperTitle', 'paperCitation', 'writingAward', 'mag
 copied(site.pageContent.en.music.intro, 'music-production');
 for (const project of production.selectedProjects.projects) {
   copied(project.title, 'music-production');
-  const route = `projects/${project.slug ?? project.id}`;
+  const route = `music-production/${project.slug ?? project.id}`;
   copied(project.question.en, route);
   copied(project.body.en[0], route);
-  for (const prefix of ['', 'ko/']) {
-    assert.ok(readPage(prefix + 'music-production').links.includes('/' + prefix + route + '/'), `Missing music project link: ${prefix}${route}`);
-    assert.ok(existsSync(join(root, prefix + route, 'index.html')));
-  }
   if (project.videoUrl) assert.ok(simple.links.includes(project.videoUrl), `Missing production video: ${project.id}`);
   if (project.websiteUrl) assert.ok(simple.links.includes(project.websiteUrl), `Missing production website: ${project.id}`);
+}
+for (const prefix of ['', 'ko/']) {
+  const musicPath = `/${prefix}music-production`;
+  const overview = readPage(prefix + 'music-production');
+  const works = production.selectedProjects.projects.map(work => [work.slug ?? work.id, 'production-projects']);
+  const tools = production.software.filter(tool => tool.projectSlug).map(tool => [tool.projectSlug, 'software']);
+  for (const [slug, section] of [...works, ...tools]) {
+    const path = `${musicPath}/${slug}/`;
+    assert.ok(overview.links.includes(path), `Missing card link to ${path}`);
+    const page = readPage(`${prefix}music-production/${slug}`);
+    assert.ok(page.links.includes(`${musicPath}/#${section}`), `Missing return link on ${path}`);
+    assert.ok(page.html.includes(`aria-current="page" href="${musicPath}"`), `Music menu must be active on ${path}`);
+    assert.ok(existsSync(join(root, path, 'index.html')));
+    const legacy = readPage(`${prefix}projects/${slug}`);
+    assert.ok(legacy.links.includes(path), `Legacy project URL must open ${path}`);
+  }
+  for (const section of ['projects', 'music-production']) {
+    const alias = readPage(`${prefix}${section}/live-immerssive-audio`);
+    assert.ok(alias.links.includes(`${musicPath}/live-immersive-audio/`), 'The original Yamaha URL must stay usable');
+  }
 }
 copied(production.studio.albumTitle, 'music-production');
 copied(production.studio.note.en, 'music-production');
