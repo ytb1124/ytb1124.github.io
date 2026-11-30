@@ -5,6 +5,13 @@ const root = join(process.cwd(), 'dist/client');
 const reports = join(root, 'reports');
 cpSync(join(reports, 'corrective-ir-paper-en.pdf'), join(reports, 'corrective-ir-en.pdf'));
 
+// The CV lives at one address: /cv.pdf (and /cv.docx, built from content/taebin-yoo-cv.docx).
+// Older dated links get a copy of the same file so anyone holding one still sees the latest CV.
+cpSync('content/taebin-yoo-cv.docx', join(root, 'cv.docx'));
+const legacyCvNames = ['taebin-yoo-cv', ...['1110', '1113', '1115', '1116', '1119', '1126', '1127', '1128'].map(date => `taebin-yoo-cv-2026${date}`)];
+for (const name of legacyCvNames) cpSync(join(root, 'cv.pdf'), join(reports, `${name}.pdf`));
+cpSync(join(root, 'cv.docx'), join(reports, 'taebin-yoo-cv-20261128.docx'));
+
 const routes = ['', 'admin', 'contact', 'experience', 'music-production', 'profile', 'projects', 'publications', 'simple', 'ko', 'ko/contact', 'ko/experience', 'ko/music-production', 'ko/profile', 'ko/projects', 'ko/publications'];
 function collectProjectRoutes(dir, prefix = '') {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
