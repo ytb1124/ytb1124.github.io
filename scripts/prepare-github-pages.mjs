@@ -1,15 +1,18 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = join(process.cwd(), 'dist/client');
+const reports = join(root, 'reports');
+cpSync(join(reports, 'corrective-ir-paper-en.pdf'), join(reports, 'corrective-ir-en.pdf'));
+
 const routes = ['', 'admin', 'contact', 'experience', 'music-production', 'profile', 'projects', 'publications', 'simple', 'ko', 'ko/contact', 'ko/experience', 'ko/music-production', 'ko/profile', 'ko/projects', 'ko/publications'];
 function collectProjectRoutes(dir, prefix = '') {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
     if (entry.isDirectory()) collectProjectRoutes(join(root, relative), relative);
     else {
-      const match = relative.match(/^(ko\/)?projects\/(.+)\.html$/);
-      if (match) routes.push(`${match[1] ?? ''}projects/${match[2]}`);
+      const match = relative.match(/^((?:ko\/)?(?:projects|music-production)\/.+)\.html$/);
+      if (match) routes.push(match[1]);
     }
   }
 }
@@ -26,18 +29,30 @@ for (const route of routes) {
   if (existsSync(rsc)) cpSync(rsc, join(targetDir, 'index.rsc'));
 }
 
-const renamedProjects = {
-  'audio-to-midi-system': 'passaggio',
-  'listening-tool-ci': 'sound-manna',
+const music = JSON.parse(readFileSync('content/music-production.json', 'utf8'));
+const musicSlugs = [
+  ...music.selectedProjects.projects.map(work => work.slug ?? work.id),
+  ...music.software.map(tool => tool.projectSlug).filter(Boolean),
+];
+const redirects = {
+  ...Object.fromEntries(musicSlugs.map(slug => [`projects/${slug}`, `music-production/${slug}`])),
+  'projects/live-immerssive-audio': 'music-production/live-immersive-audio',
+  'music-production/live-immerssive-audio': 'music-production/live-immersive-audio',
+  'projects/audio-to-midi-system': 'music-production/passaggio',
+  'projects/listening-tool-ci': 'projects/sound-manna',
 };
+for (const page of ['report', 'data']) {
+  const path = `spatial-renderer-system-identification/${page}`;
+  redirects[`projects/${path}`] = `music-production/${path}`;
+}
 
-for (const prefix of ['projects', 'ko/projects']) {
-  const lang = prefix === 'projects' ? 'en' : 'ko';
+for (const prefix of ['', 'ko/']) {
+  const lang = prefix ? 'ko' : 'en';
   const label = lang === 'en' ? 'Open the project' : '프로젝트 열기';
-  for (const [oldSlug, newSlug] of Object.entries(renamedProjects)) {
-    const legacyRoute = join(root, prefix, oldSlug);
-    const destination = `/${prefix}/${newSlug}/`;
-    if (!existsSync(join(root, prefix, newSlug, 'index.html'))) {
+  for (const [oldPath, newPath] of Object.entries(redirects)) {
+    const legacyRoute = join(root, prefix, oldPath);
+    const destination = `/${prefix}${newPath}/`;
+    if (!existsSync(join(root, prefix, newPath, 'index.html'))) {
       throw new Error(`Missing project redirect destination: ${destination}`);
     }
 

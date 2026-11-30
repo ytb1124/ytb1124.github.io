@@ -13,7 +13,7 @@ The editable CV source is `content/taebin-yoo-cv.docx`. After editing, export an
 The English single-page portfolio is available at `/simple`. Its layout lives in `app/simple/`; its copy reads the same content as the main site rather than maintaining a separate draft:
 
 - Introduction, name, portrait, education, career highlights, contact, and CV: `content/site.json`.
-- Project order: `site.json` section lists. Titles, card summaries, images, visibility, and resources: `content/projects.json`. Technical roles: `content/project-summaries.json` (`en.build`), as on the original project detail pages.
+- Project order: `site.json` section lists. Titles, card summaries, images, visibility, and resources: `content/projects.json`. Technical roles use the English STAR action from `content/project-summaries.json`. Each project detail page reads its localized situation, task, action, and result from the same file.
 - Music production titles, summaries, first process paragraph, recording credit, photos, and media links: `content/music-production.json`.
 - Writing titles and citations: `site.json` (`pageContent.en.experience`). Paper and article URLs: the original project's resources, classified by `kind: "paper"` or `kind: "article"`. Both writing lists use `app/data/writing.ts`.
 

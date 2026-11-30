@@ -3,7 +3,7 @@ import { PageShell } from './site';
 import type { Locale } from '../data/site';
 import type { ReactNode } from 'react';
 
-const projectPath='/projects/spatial-renderer-system-identification';
+const projectPath='/music-production/spatial-renderer-system-identification';
 
 function localizedPath(locale:Locale,path:string){return locale==='ko'?`/ko${path}`:path}
 

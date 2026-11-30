@@ -1,12 +1,14 @@
 """Build the English L-ISA Studio report from the committed translation.
 
-Requires reportlab. Set LISA_REPORT_FONT_DIR to a directory containing
+Requires reportlab and pypdf. Set LISA_REPORT_FONT_DIR to a directory containing
 DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSans-Oblique.ttf, and DejaVuSansMono.ttf.
 """
 import os
 import re
+from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
+from pypdf import PdfReader, PdfWriter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -112,12 +114,17 @@ while i < len(lines):
             i += 1
             paragraph += ' '+lines[i].strip()
         style = caption if line.startswith('**Table ') else small if line.startswith(('Taebin Yoo |','Tested components:','English translation prepared')) else body
-        story.append(Paragraph(inline(paragraph), style))
+        formatted_text = inline(paragraph)
+        if line.startswith('English translation prepared'):
+            notice, separator, remainder = formatted_text.partition('. ')
+            formatted_text = f'<span backColor="#ffff40">{notice}.</span> {remainder}' if separator else f'<span backColor="#ffff40">{notice}</span>'
+        story.append(Paragraph(formatted_text, style))
     i += 1
 
 out = ROOT/'output/pdf/l-isa-renderer-report-en.pdf'
 out.parent.mkdir(parents=True, exist_ok=True)
-doc = SimpleDocTemplate(str(out), pagesize=A4, leftMargin=19*mm, rightMargin=19*mm, topMargin=21*mm, bottomMargin=19*mm, title='L-ISA Studio: Black-Box Identification of Object Rendering', author='Taebin Yoo', subject='English translation of Revision 1.1: gain, frequency response, delay, and prediction validation')
+english = BytesIO()
+doc = SimpleDocTemplate(english, pagesize=A4, leftMargin=19*mm, rightMargin=19*mm, topMargin=21*mm, bottomMargin=19*mm, title='L-ISA Studio: Black-Box Identification of Object Rendering', author='Taebin Yoo', subject='English translation of Revision 1.1: gain, frequency response, delay, and prediction validation')
 def decorate(canvas, document):
     canvas.saveState()
     canvas.setFillColor(colors.HexColor('#667580'))
@@ -127,4 +134,8 @@ def decorate(canvas, document):
     canvas.drawRightString(A4[0]-19*mm,10*mm,str(document.page))
     canvas.restoreState()
 doc.build(story, onFirstPage=decorate, onLaterPages=decorate)
+packet = PdfWriter(clone_from=PdfReader(english))
+packet.add_outline_item('English translation', 0)
+packet.append(ROOT/'public/reports/l-isa-renderer-report-ko.pdf', outline_item='Korean original')
+packet.write(out)
 print(out)

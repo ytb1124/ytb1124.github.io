@@ -5,7 +5,7 @@
     "category": "Acoustics system",
     "title": "Compensation Filter for Live Venues",
     "description": "A live six-channel hybrid system combining per-channel FIR compensation filters for the initial response with a separately applied target-hall reverberation tail.",
-    "question": "Can a compensation filter make one venue sound like another?",
+    "question": "Can the acoustic character of another venue be reproduced in the current space?",
     "image": "/images/projects/corrective-ir-thumbnail-en.png",
     "gallery": [
       "/framer/projects/corrective-impulse-response/04.jpg",
@@ -14,57 +14,52 @@
       "/framer/projects/corrective-impulse-response/02.jpeg",
       "/framer/projects/corrective-impulse-response/03.png"
     ],
-    "video": "https://www.youtube.com/embed/SuaV7_M-J1U?si=JWv59QuBB7qCeOs0&iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1",
+    "video": "https://www.youtube.com/embed/yETAUxZCYX4?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1",
     "resources": [
       {
-        "href": "/reports/corrective-ir-paper-ko.pdf?v=20261101-original",
+        "href": "/reports/corrective-ir-conference-author-translation.pdf?v=20261127",
+        "hrefKo": "/reports/corrective-ir-paper-ko.pdf?v=20261101-original",
         "kind": "paper",
         "label": {
-          "en": "Paper (KO) ↗",
+          "en": "Conference paper ↗",
           "ko": "발표 논문 ↗"
         }
       },
       {
         "href": "/reports/corrective-ir-paper-en.pdf",
-        "kind": "paper",
         "label": {
-          "en": "Paper (EN) ↗",
-          "ko": "영문 논문 ↗"
+          "en": "Technical report ↗",
+          "ko": "기술 보고서 (영문) ↗"
         }
       },
       {
-        "href": "/reports/corrective-ir-ssm-vol19-ko.pdf?v=20261101-original",
+        "href": "/reports/stage-sound-vol19-author-translation.pdf?v=20261127",
+        "hrefKo": "/reports/corrective-ir-ssm-vol19-ko.pdf?v=20261101-original",
         "kind": "article",
         "label": {
-          "en": "Magazine article (KO) ↗",
+          "en": "Magazine article ↗",
           "ko": "관련 기고문 ↗"
+        }
+      },
+      {
+        "href": "/projects/room-correction-listening-study",
+        "localized": true,
+        "label": {
+          "en": "Related study on energy-based correction",
+          "ko": "관련 연구 · 좌석별 에너지 보정"
         }
       }
     ],
     "repository": "https://github.com/ytb1124/drama-space-max",
     "body": [
-      "Playing a target hall’s impulse response (IR) in another venue also adds the current venue’s response. I wanted to correct the current room’s coloration before adding the target hall’s reverberation.",
-      "I measured six surround-loudspeaker-to-microphone paths and used Python to align them with the target IR. For each channel I designed a Tikhonov-regularized inverse filter, G = A·B* / (|B|² + λ), where A is the target hall IR and B is the current venue’s path. The regularization limits gain where the venue’s response is weak. I aligned the IRs with GCC-PHAT and fractional-delay correction, applied correction only in the 125 Hz–4 kHz band, smoothed the response, and capped the gain. The final filter is a 226 ms FIR.",
-      "Max/MSP applies a separate compensation filter to each of the six surround speakers in real time. Convology XT adds the target hall’s reverberation from about 200 ms onward. The main PA carries the direct sound.",
-      "At the fourth-row center, mean spectral error fell from 2.69 to 2.24 dB across six channels. This comparison uses the same path measurements that were used to create the filters. It does not establish improvement at other seats or a perceptual match to the target hall."
+      "I measured each surround speaker at the center of the fourth row in DIMA Concert Hall. For each speaker, I aligned its impulse response with the one from Sir Jack Lyons Concert Hall and designed a filter for the difference between their early reflections.",
+      "I limited the correction to 125 Hz–4 kHz and capped the gain where the venue’s response was weak. During playback, the main speakers carried the direct sound. The surround speakers reproduced the corrected early reflections, and I added the target hall’s reverberation from about 200 ms onward."
     ],
-    "plannedSubmission": {
-      "venue": "SA4ME: International Workshop on Spatial Audio for Multisensory Experiences · IEEE VR 2027",
-      "href": "https://sites.google.com/view/sa4me/home",
-      "label": {
-        "en": "Preparing submission",
-        "ko": "논문 제출 준비 중"
-      },
-      "description": {
-        "en": "I am preparing a paper for submission to the IEEE VR 2027 SA4ME workshop, analysing how the effectiveness of spatial audio compensation varies across listening positions and how those differences relate to acoustic measures.",
-        "ko": "공간 음향 보정이 청취 위치에 따라 얼마나 효과적인지, 그 차이가 음향 지표와 어떤 관계가 있는지 분석하는 논문을 IEEE VR 2027 SA4ME 워크숍에 제출하기 위해 준비하고 있습니다."
-      }
-    },
     "status": "Working prototype",
-    "titleKo": "공연장 보정 필터 시스템",
+    "titleKo": "라이브 공연장을 위한 보정 필터",
     "summary": {
-      "en": "Built a six-channel correction system. At one position, mean spectral error fell from 2.69 to 2.24 dB.",
-      "ko": "6채널 보정 시스템을 만들었고, 한 측정 위치에서 평균 스펙트럼 오차가 2.69→2.24 dB로 줄었습니다."
+      "en": "In live performance, the filters improved the perceived match to the target hall’s acoustics.",
+      "ko": "라이브 공연에서 필터를 적용하자 공연장의 울림이 목표 홀에 더 가깝게 들렸습니다."
     },
     "contribution": {
       "problem": {
@@ -87,12 +82,75 @@
     "imageKo": "/images/projects/corrective-ir-thumbnail-ko.png"
   },
   {
+    "slug": "room-correction-listening-study",
+    "year": "2026",
+    "category": "Spatial audio research",
+    "title": "Predicting Room Correction Across Listening Positions",
+    "titleKo": "청취 위치별 룸 보정 효과 예측",
+    "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
+    "description": "A headphone listening study of perceived similarity to a target concert hall at four seats, with and without a correction designed at the center.",
+    "summary": {
+      "en": "Mean rating changes followed the predicted order. Next, test signed C20 error and early spectra.",
+      "ko": "좌석별 평균 유사도 점수의 변화는 예측한 순서와 일치했습니다. 다음에는 부호를 고려한 C20 오차와 초기음 스펙트럼을 검토할 예정입니다."
+    },
+    "image": "/images/room-correction/jiseong-hall-stage.jpg",
+    "gallery": [
+      "/images/room-correction/jiseong-hall-stage.jpg",
+      "/images/room-correction/microphone-p08.jpg"
+    ],
+    "body": [
+      "Average similarity ratings on a 0–100 scale for speech, bongos, and orchestra. The analysis includes the 10 of 21 listeners who met the screening criteria. C marks the center seat where the filter was designed."
+    ],
+    "status": "Listening study",
+    "resources": [
+      {
+        "href": "/reports/room-correction-listening-study-en.pdf?v=20261127",
+        "label": {
+          "en": "Read paper",
+          "ko": "영문 논문 읽기"
+        },
+        "kind": "paper"
+      },
+      {
+        "href": "/projects/corrective-impulse-response",
+        "localized": true,
+        "label": {
+          "en": "Earlier project on inverse filtering",
+          "ko": "이전 연구 · 공연장 역필터 설계"
+        }
+      }
+    ],
+    "plannedSubmission": {
+      "venue": "IEEE VR 2027 SA4ME Workshop",
+      "href": "https://sites.google.com/view/sa4me/home",
+      "label": {
+        "en": "Preparing submission",
+        "ko": "논문 제출 준비 중"
+      },
+      "description": {
+        "en": "Taebin Yoo and Inmo Yeon (corresponding author, ETRI). We are revising the manuscript for submission.",
+        "ko": "유태빈 · 연인모(한국전자통신연구원, 교신저자). 워크숍 제출을 목표로 원고를 수정하고 있습니다."
+      }
+    },
+    "galleryCaptions": [
+      {
+        "en": "The fixed sound source onstage at Jiseong Concert Hall.",
+        "ko": "지성관 콘서트홀 무대 중앙에 고정한 측정용 스피커."
+      },
+      {
+        "en": "Measurement microphone at P08, seat H18.",
+        "ko": "P08(H열 18번)에 놓은 측정 마이크."
+      }
+    ],
+    "galleryPosition": "intro"
+  },
+  {
     "slug": "spatial-renderer-system-identification",
     "year": "2026",
     "category": "Live Immersive Audio Research",
-    "title": "TUTTI · From Spatial Audio Research to Software",
-    "description": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program.",
-    "question": "What changes at the speakers when we move a sound?",
+    "title": "Tutti (Immersive Audio Processor)",
+    "description": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop Tutti, an immersive audio program.",
+    "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
     "image": "/images/projects/tutti-soundscape.jpg",
     "gallery": [
       "/framer/projects/spatial-renderer-system-identification/01.jpeg",
@@ -103,8 +161,8 @@
       {
         "href": "https://taebin.link/tutti/",
         "label": {
-          "en": "Open TUTTI ↗",
-          "ko": "TUTTI 실행하기 ↗"
+          "en": "Open Tutti ↗",
+          "ko": "Tutti 실행하기 ↗"
         }
       },
       {
@@ -129,14 +187,14 @@
         }
       },
       {
-        "href": "/reports/l-isa-renderer-report-en.pdf",
+        "href": "/reports/l-isa-renderer-report-en.pdf?v=20261127",
         "label": {
           "en": "L-ISA Studio report (English) ↗",
           "ko": "L-ISA Studio 보고서 · 영어 ↗"
         }
       },
       {
-        "href": "/projects/spatial-renderer-system-identification/data",
+        "href": "/music-production/spatial-renderer-system-identification/data",
         "localized": true,
         "label": {
           "en": "Sound xR measurement data →",
@@ -145,15 +203,13 @@
       }
     ],
     "body": [
-      "This study began after using Sound xR Image for an outdoor performance. I wanted to connect the controls on screen with what each speaker actually receives. The images below show the Sound xR work and the L-ISA Studio Soundscape interface.",
-      "I extended the investigation to L-ISA Studio with digital loopback measurements. Both studies compare measured outputs with mathematical models; they describe the tested software and settings. Listening tests and measurements across audience seats remain future work.",
-      "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program."
+      "The coding agent tested a panning rule from one speaker layout against another. In one Sound xR Image test, reassigning some speaker IDs while keeping their positions fixed changed the output even at a speaker whose ID stayed the same."
     ],
     "status": "Measured study",
-    "titleKo": "TUTTI · 공간 오디오 연구에서 프로그램으로",
+    "titleKo": "Tutti (이머시브 오디오 프로세서)",
     "summary": {
-      "en": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program.",
-      "ko": "Sound xR Image와 L-ISA Studio의 동작 원리를 측정·분석하고, 이를 바탕으로 자체 이머시브 오디오 프로그램 TUTTI를 개발했습니다."
+      "en": "Models panning in L-ISA and Sound xR Image.",
+      "ko": "L-ISA와 Sound xR Image의 패닝을 모델링합니다."
     },
     "contribution": {
       "problem": {
@@ -161,8 +217,8 @@
         "ko": "위치와 폭 조절이 각 스피커로 보내는 신호를 어떻게 바꾸는지 알고 싶었습니다."
       },
       "design": {
-        "en": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program.",
-        "ko": "Sound xR Image와 L-ISA Studio의 동작 원리를 측정·분석하고, 이를 바탕으로 자체 이머시브 오디오 프로그램 TUTTI를 개발했습니다."
+        "en": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop Tutti, an immersive audio program.",
+        "ko": "Sound xR Image와 L-ISA Studio의 동작 원리를 측정·분석하고, 이를 바탕으로 자체 이머시브 오디오 프로그램 Tutti를 개발했습니다."
       },
       "analysis": {
         "en": "Compared candidate models, tested predictions on new layouts, and used controlled changes to investigate failures.",
@@ -251,9 +307,9 @@
     "slug": "electronic-drums",
     "year": "2025",
     "category": "Instrument",
-    "title": "Performer-Tailored Electronic Drum Module",
+    "title": "Personalized Electronic Drums",
     "description": "A Max/MSP drum module with velocity zones and sample layers shaped around an individual performer’s dynamic range.",
-    "question": "Can electronic drums adapt to each player’s touch?",
+    "question": "Can an electronic drum kit be tuned to match one drummer’s touch?",
     "image": "/framer/projects/electronic-drums/cover.png",
     "gallery": [
       "/framer/projects/electronic-drums/cover.png",
@@ -261,16 +317,16 @@
       "/framer/projects/electronic-drums/02.jpeg"
     ],
     "repository": "https://github.com/ytb1124/performer-tailored-electronic-drums",
+    "video": "https://www.youtube.com/embed/8SJBnzdwtaA?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3",
     "body": [
-      "The fixed response of a commercial electronic drum module may not match how a particular drummer plays. I built a Max/MSP module to adjust sample choice and playback level to one player’s striking range.",
-      "The patch routes MIDI notes to drum sounds and uses custom velocity ranges for snare and ride samples. MIDI velocity sets playback level, CC4 controls hi-hat openness, and the player can set gain, pan, and output for each drum.",
-      "The mapping is adjusted manually for one player. It does not learn automatically. Recorded velocity distributions and a controlled comparison with a fixed mapping are still needed."
+      "For the snare and ride, I adjusted two things separately. The strength of a stroke determines which recorded sample plays and how loud it is. I set the switching points by hand for each instrument so the drummer could reach its softer and harder sounds.",
+      "The hi-hat needed a different control. I used the pedal position (MIDI CC4) to set how open the hi-hat sounds while the stick controlled the level of each hit."
     ],
     "status": "Working prototype",
-    "titleKo": "연주자 맞춤 전자드럼 모듈",
+    "titleKo": "연주자 맞춤 전자드럼",
     "summary": {
-      "en": "Built a Max/MSP drum module with manually adjusted velocity ranges for one player.",
-      "ko": "한 연주자의 타격 범위에 맞춰 소리 반응을 수동으로 조절하는 Max/MSP 드럼 모듈을 만들었습니다."
+      "en": "The drummer said it was easier to play each phrase with the dynamics they intended onstage.",
+      "ko": "드러머는 무대에서 각 프레이즈의 강약을 의도한 대로 표현하기가 더 쉬워졌다고 했습니다."
     },
     "contribution": {
       "problem": {
@@ -295,10 +351,10 @@
     "slug": "passaggio",
     "year": "2026",
     "category": "Technology",
-    "title": "Passaggio — Audio-to-MIDI & ML Evaluation",
+    "title": "Passaggio (Audio-to-MIDI Editor)",
     "ongoing": true,
     "description": "An audio-to-MIDI workspace exploring model adaptation, held-out evaluation, and the gap between rendered music and real recordings.",
-    "question": "Can AI ease live preparation while preserving the artist’s musical expression?",
+    "question": "Can audio-to-MIDI transcription preserve a performer’s phrasing and dynamics in a concert video shot on a phone?",
     "image": "/images/passaggio/piano-editor.png",
     "gallery": [
       "/images/passaggio/piano-editor.png",
@@ -308,19 +364,14 @@
     ],
     "repository": "https://github.com/ytb1124/passaggio",
     "body": [
-      "Passaggio turns recorded music into editable MIDI for performance preparation. It combines specialist transcription models, Demucs stem separation, a piano-roll editor, audition, and MIDI export. The Next.js interface and FastAPI processing pipeline also support a local Tauri desktop application.",
-      "The ML question is whether adapting a pretrained model to the actual processing path improves transcription on unfamiliar recordings. Piano uses Transkun, bass uses Basic Pitch with hybrid post-processing, and drums use ADTOF on HT-Demucs stems. These are existing models integrated into an assistive editing workflow; generated notes remain open to correction.",
-      "ADTOF fine-tuning targeted separation artifacts and weak drum classes. Slakh supplies paired rendered audio and MIDI labels, making supervised adaptation to separated stems possible. The reduced experiment used 40 Slakh train songs for training and a separate 16 for validation. MDB Drums, 23 real recordings, was reserved for test evaluation. The original plan included real-recording training and rehearsal data; ADTOF data required access approval and the ENST download was too slow, so those conditions were not run.",
-      "The experiment compared pretrained weights (A0), full fine-tuning (A1), and a frozen convolutional/batch-normalization block with trainable GRU and output layers (A4f). The initial learning rate was 1e-4, one fifth of the original setting. A smaller update and frozen feature extractor were conservative adaptation choices, not a demonstrated optimum from a learning-rate sweep. The implementation uses Adam, binary cross-entropy, seed 0, validation-loss early stopping (patience 3), and learning-rate reduction. Candidate selection then uses validation F1.",
-      "A4f led rendered validation: F1 rose from 0.695 to 0.786. On MDB, it fell from 0.859 to 0.816; the paired difference was −0.043 with a 95% bootstrap interval of [−0.066, −0.022]. Hi-hat and tom performance declined despite gains for kick and cymbal. The candidate was rejected and pretrained ADTOF remained the default. A1 also scored 0.816 on MDB, but that additional test was recorded outside the planned single-candidate selection rule.",
-      "This reversal is consistent with domain shift and loss of useful pretrained behavior, but it does not isolate the cause. A proposed follow-up would compare rendered-only training, real-recording training, and mixed training with rehearsal, each with frozen and unfrozen feature blocks. Data access, matched training budgets, multiple seeds, real-recording validation, and a fresh untouched final test set would be needed. Per-class errors and paired intervals would determine adoption; repeated inspection of MDB should not become test-set tuning.",
-      "This is AI-assisted development with documented model integration, fine-tuning code, and evaluation records. The research contribution presented here is the question, experimental comparison, and evidence-based adoption decision. The project does not claim a new foundation model or proven workflow benefit. MIDI correction effort and rehearsal preparation time still require user evaluation."
+      "In the bass demo, Basic Pitch turns a recording into a first draft of the part. A musician can play those notes back in the piano roll, move a misplaced note or shorten one that rings too long, then listen again before exporting the MIDI.",
+      "For drums, HT-Demucs isolates the kit and ADTOF identifies the hits. The evaluation compares the original model with a fine-tuned version on 23 real drum recordings."
     ],
     "status": "Working prototype",
-    "titleKo": "Passaggio — 오디오 MIDI 변환과 ML 실험",
+    "titleKo": "Passaggio (오디오-MIDI 편집기)",
     "summary": {
-      "en": "ADTOF fine-tuning improved rendered validation F1 (0.695 → 0.786) but reduced real-recording F1 (0.859 → 0.816). The pretrained model was retained.",
-      "ko": "ADTOF 파인튜닝으로 렌더링 검증 F1은 0.695 → 0.786, 실제 녹음 F1은 0.859 → 0.816이었습니다. 평가 결과에 따라 기존 모델을 유지했습니다."
+      "en": "Turns recordings into editable notes.",
+      "ko": "녹음을 편집 가능한 MIDI 음표로 변환합니다."
     },
     "progress": [
       {
@@ -444,10 +495,10 @@
     "slug": "sound-manna",
     "year": "2026",
     "category": "Music accessibility",
-    "title": "Sound Manna",
+    "title": "Sound Manna (Music Exploration App for Cochlear Implant Users)",
     "ongoing": true,
-    "description": "A listening app for cochlear implant users. Mix four recorded parts of “Happy Birthday to You” in the ensemble room. A second song is in preparation.",
-    "question": "Can listeners discover their own musical cues—and find them again in a song?",
+    "description": "An interactive web prototype where listeners with cochlear implants explore instrument parts and describe the musical cues they hear.",
+    "question": "How can listeners with cochlear implants discover what helps them take part in music?",
     "image": "/images/sound-manna/ensemble-room-en.jpg",
     "imageKo": "/images/sound-manna/ensemble-room.jpg",
     "gallery": [
@@ -461,18 +512,14 @@
       "/images/sound-manna/cue-comparison-en.jpg": "/images/sound-manna/cue-comparison.jpg"
     },
     "body": [
-      "What should listeners be able to choose for themselves? Building sound systems for venues and adapting a drum response for one performer led me to this question. Sound Manna lets cochlear implant (CI) users explore it through music.",
-      "The implemented flow runs from sound activation through six sound-setup steps, an ensemble room, cue questions, reflection, and a personal listening report. Setup covers listening equipment and connection, comfortable volume, left–right balance, tone, instrument levels, and optional bass support. Listeners can revisit these choices from the ensemble room.",
-      "In the Manna Ensemble Room, “Happy Birthday to You” is available as four recorded parts. Listeners can follow the piano, cajon, trumpet, or bass on its own, bring the other players back in, and loop a phrase to hear how the parts fit together. Optional lanes, waveforms, spectra, and performer animations follow the playback.",
-      "Two cue-question sets use comparisons and reflections without correct answers or scores. The report describes patterns in the current session and lets listeners revise their own explanations. Settings, interaction logs, and responses are stored in the browser; JSON and CSV export and full data deletion are implemented. The prototype uses React, TypeScript, Web Audio, and Canvas 2D.",
-      "A second song is in preparation. Its ensemble room and the clips used for cue comparisons still use pink noise. The pitch comparison changes the frequency band of the noise. Listening and learning outcomes have yet to be evaluated with CI users.",
-      "The repository documents the prototype’s October 2026 browser, audio-level, layout, and accessibility checks. Next steps include preparing recorded comparison clips, checking playback and latency on phones, Bluetooth devices, and CI streams, and holding initial usability sessions with 2–5 CI users."
+      "Listeners first set a comfortable volume and adjust the left–right balance. In the ensemble room they can loop a phrase of “Happy Birthday to You,” listen to the piano alone, then bring in the bass while the same phrase repeats.",
+      "The cue questions ask listeners to describe the difference they hear between two sounds. They can revisit their descriptions in a personal listening report. These comparison clips currently use pink noise."
     ],
     "status": "Working prototype",
-    "titleKo": "소리와 만나",
+    "titleKo": "소리와 만나 (인공와우 사용자를 위한 음악 탐색 앱)",
     "summary": {
-      "en": "Listen to “Happy Birthday to You” one instrument at a time, or mix the four recorded parts. A second song is in preparation.",
-      "ko": "「생일 축하합니다」를 연주한 네 악기를 하나씩 듣거나 함께 섞어 들을 수 있습니다. 두 번째 곡은 준비 중입니다."
+      "en": "The “Happy Birthday” prototype gives each listener a cue report. Testing with implant users is planned.",
+      "ko": "「생일 축하합니다」 프로토타입은 각 사용자가 표시한 단서를 개인별 리포트로 보여줍니다. 인공와우 사용자 대상 평가는 앞으로 진행할 예정입니다."
     },
     "progress": [
       {
@@ -545,11 +592,12 @@
     "repository": "https://github.com/ytb1124/sound-manna",
     "resources": [
       {
-        "href": "https://taebin.link/sound-manna/",
+        "href": "https://soundmanna.site/en/",
         "label": {
           "en": "Try the prototype ↗",
           "ko": "프로토타입 체험 ↗"
-        }
+        },
+        "hrefKo": "https://soundmanna.site/"
       },
       {
         "href": "https://github.com/ytb1124/sound-manna/blob/main/README.md",
@@ -580,5 +628,48 @@
         "en": "Cue comparison — listen to two sounds and describe their differences. This is the unanswered practice screen, not a participant result."
       }
     ]
+  },
+  {
+    "slug": "ponte",
+    "year": "2026",
+    "category": "Audio networking",
+    "status": "Working prototype",
+    "title": "Ponte (AES67 Virtual Sound Card)",
+    "titleKo": "Ponte (AES67 가상 사운드 카드)",
+    "description": "Record a microphone from an AES67-enabled Dante receiver directly into recording software on a Mac.",
+    "question": "How can I record a Dante wireless microphone directly on a Mac?",
+    "image": "/images/music-production/ponte.svg",
+    "gallery": [],
+    "body": [],
+    "video": "https://www.youtube-nocookie.com/embed/wPMCeYiGYQM",
+    "resources": [
+      {
+        "href": "https://youtu.be/wPMCeYiGYQM",
+        "label": {
+          "en": "Watch demo",
+          "ko": "데모 영상 보기"
+        }
+      },
+      {
+        "href": "https://github.com/ytb1124/ponte/releases/latest",
+        "label": {
+          "en": "Download for macOS",
+          "ko": "macOS용 다운로드"
+        }
+      },
+      {
+        "href": "https://github.com/ytb1124/ponte/blob/main/SAP_STATUS.md",
+        "hrefKo": "https://github.com/ytb1124/ponte/blob/main/SAP_STATUS.ko.md",
+        "label": {
+          "en": "Hardware test notes",
+          "ko": "장비 테스트 기록"
+        }
+      }
+    ],
+    "repository": "https://github.com/ytb1124/ponte",
+    "summary": {
+      "en": "Records Dante audio on a Mac via AES67.",
+      "ko": "AES67을 통해 Dante 장비의 소리를 Mac에 녹음합니다."
+    }
   }
 ]

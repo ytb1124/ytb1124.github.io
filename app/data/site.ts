@@ -2,7 +2,7 @@ import projectsDocument from '../../content/projects.json';
 import siteDocument from '../../content/site.json';
 
 export type Locale = 'en' | 'ko';
-export type ProjectResource = { href: string; label: { en: string; ko: string }; localized?: boolean; kind?: 'paper' | 'article' };
+export type ProjectResource = { href: string; hrefKo?: string; label: { en: string; ko: string }; localized?: boolean; kind?: 'paper' | 'article' };
 export type Project = {
   slug: string;
   hidden?: boolean;
@@ -16,6 +16,7 @@ export type Project = {
   image: string;
   imageKo?: string;
   gallery: string[];
+  galleryPosition?: 'intro';
   galleryKo?: Record<string, string>;
   galleryCaptions?: Record<Locale, string>[];
   body: string[];
@@ -28,7 +29,7 @@ export type Project = {
   ongoing?: boolean;
   progress?: { label: Record<Locale, string>; state: 'done' | 'in-progress' | 'planned'; detail: Record<Locale, string> }[];
   contribution?: Record<'problem' | 'design' | 'analysis' | 'tools', Record<Locale, string>>;
-  status?: 'Measured study' | 'Working prototype' | 'Research concept' | 'Field experiment' | 'Technical experiment';
+  status?: 'Listening study' | 'Measured study' | 'Working prototype' | 'Research concept' | 'Field experiment' | 'Technical experiment';
   plannedSubmission?: {
     venue: string;
     href: string;
@@ -69,16 +70,20 @@ export function getProjectImage(project: Project, locale: Locale) {
   return locale === 'ko' ? project.imageKo ?? project.image : project.image;
 }
 
-export function getProjectResources(project: Project): ProjectResource[] {
-  return project.resources ?? (project.reports ? [
+export function getProjectResources(project: Project, locale: Locale = 'en'): ProjectResource[] {
+  if (project.resources) return project.resources.map(resource => ({
+    ...resource,
+    href: resource.localized ? localizedPath(locale, resource.href) : (locale === 'ko' ? resource.hrefKo ?? resource.href : resource.href),
+  }));
+  return project.reports ? [
     { href: project.reports.ko, label: { en: 'Report (KO) ↗', ko: '한글 보고서 ↗' } },
     { href: project.reports.en, label: { en: 'Report (EN) ↗', ko: '영문 보고서 ↗' } },
-  ] : []);
+  ] : [];
 }
 
 export function projectStatusLabel(status: Project['status'], locale: Locale) {
   if (!status) return '';
-  const ko = { 'Measured study': '측정·분석', 'Working prototype': '프로토타입', 'Research concept': '구상 단계', 'Field experiment': '현장 실험', 'Technical experiment': '기술 실험' };
+  const ko = { 'Listening study': '청취 실험', 'Measured study': '측정·분석', 'Working prototype': '프로토타입', 'Research concept': '구상 단계', 'Field experiment': '현장 실험', 'Technical experiment': '기술 실험' };
   return locale === 'ko' ? ko[status] : status;
 }
 

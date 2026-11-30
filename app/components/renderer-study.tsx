@@ -1,27 +1,24 @@
-import { imagePreview } from './portfolio-image';
-import { localizedPath, type Locale, type ProjectResource } from '../data/site';
-import { ContributionBox } from './project-evidence';
+import { type Locale, type ProjectResource } from '../data/site';
+
+const demoVideoId = 'GkepjVnSrog';
 
 const copy = {
   en: {
-    outcomeLabel: 'From research to a working program',
-    outcomeTitle: 'TUTTI · Immersive audio',
-    outcomeDescription: 'Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop TUTTI, an immersive audio program.',
-    outcomeWorkflow: 'The browser-based Session Editor works without installation; live audio on a Mac requires the TUTTI Bridge app.',
-    outcomeLink: 'Open TUTTI ↗',
-    outcomeVideo: 'TUTTI walkthrough · English',
-    intro: 'I measured Sound xR Image and L-ISA Studio to investigate their operating principles, then tested whether mathematical models could predict their behaviour in new speaker layouts.',
+    outcomeTitle: 'Tutti in use',
+    outcomeWorkflow: 'The browser-based Session Editor works without installation; live audio on a Mac requires the Tutti Bridge app.',
+    outcomeLink: 'Open Tutti ↗',
+    outcomeVideo: 'Watch the Tutti demo on YouTube',
     studies: [
       {
         name: 'Sound xR Image',
         title: 'How does Sound xR Image work?',
-        method: 'I changed sound position, speaker layout, and renderer settings on a Yamaha DME7, and measured each output level with Smaart.',
+        method: 'The agent-run tests varied sound position, speaker layout, and renderer settings on a Yamaha DME7. Output levels were measured with Smaart.',
         finding: 'A model based on distance explained selected measurements well. Changing the layout and speaker IDs exposed behavior the model could not yet predict.',
       },
       {
         name: 'L-ISA Studio',
         title: 'What changes when a sound gets wider?',
-        method: 'I used digital loopback sweeps to measure output levels, frequency responses, and delays while changing position, distance, height, and width.',
+        method: 'Digital loopback sweeps measured output levels, frequency responses, and delays as the position, distance, height, and width settings changed.',
         finding: 'The measurements showed how sound is shared between neighboring speaker directions, with different processing across frequencies. Widening a sound also introduced a short delayed component; its full distribution remains unresolved.',
       },
     ],
@@ -33,8 +30,6 @@ const copy = {
       ['Size / width', 'Size changes the level distribution', 'Width adds angular spread and a short delayed component'],
     ],
     comparisonNote: 'Summary of the tested conditions. DBAP = Distance-Based Amplitude Panning; VBAP = Vector Base Amplitude Panning.',
-    methodTitle: 'How I checked the explanations',
-    method: 'I compared competing models and recorded predictions before testing new conditions. When a prediction failed, I changed one factor at a time to investigate why. The reports distinguish models fitted after measurement from predictions tested on new conditions.',
     detailsTitle: 'Measurement details and limits',
     details: [
       'Sound xR: a distance-based model matched selected normal-output measurements within about 0.005 dB. Two new five-speaker tests had maximum prediction errors of 9.29 and 8.67 dB. A later fit explained one test, but did not establish a general rule.',
@@ -49,13 +44,10 @@ const copy = {
     next: 'How does L-ISA Studio distribute a wide sound in less regular speaker layouts? How do both systems respond while a sound is moving?',
   },
   ko: {
-    outcomeLabel: '연구에서 프로그램으로',
-    outcomeTitle: 'TUTTI · 이머시브 오디오',
-    outcomeDescription: 'Sound xR Image와 L-ISA Studio의 동작 원리를 측정·분석하고, 이를 바탕으로 자체 이머시브 오디오 프로그램 TUTTI를 개발했습니다.',
-    outcomeWorkflow: '브라우저의 Session Editor는 설치 없이 사용할 수 있고, Mac에서 실제 오디오를 출력하려면 TUTTI Bridge 앱이 필요합니다.',
-    outcomeLink: 'TUTTI 실행하기 ↗',
-    outcomeVideo: 'TUTTI 사용 안내 · 한국어',
-    intro: 'Sound xR Image와 L-ISA Studio의 동작 원리를 알아보기 위해 출력을 측정하고, 수학적 모델이 새로운 스피커 배치에서도 동작을 예측할 수 있는지 시험했습니다.',
+    outcomeTitle: 'Tutti 사용 데모',
+    outcomeWorkflow: '브라우저의 Session Editor는 설치 없이 사용할 수 있고, Mac에서 실제 오디오를 출력하려면 Tutti Bridge 앱이 필요합니다.',
+    outcomeLink: 'Tutti 실행하기 ↗',
+    outcomeVideo: 'YouTube에서 Tutti 데모 보기',
     studies: [
       {
         name: 'Sound xR Image',
@@ -78,8 +70,6 @@ const copy = {
       ['크기 / 폭 조절', 'Size로 레벨 분포 변경', 'Width로 각도 퍼짐과 짧은 지연 성분 추가'],
     ],
     comparisonNote: '측정한 조건의 요약입니다. DBAP는 거리 기반 진폭 패닝, VBAP는 방향 벡터 기반 진폭 패닝을 뜻합니다.',
-    methodTitle: '설명이 맞는지 확인한 방법',
-    method: '여러 후보 모델을 비교하고, 새로운 조건을 측정하기 전에 예측값을 기록했습니다. 예측이 실패하면 조건을 하나씩 바꾸며 원인을 좁혔습니다. 보고서에는 측정 뒤 맞춘 모델과 새로운 조건에서 검증한 예측을 구분해 기록했습니다.',
     detailsTitle: '측정 수치와 검증 범위 자세히 보기',
     details: [
       'Sound xR: 정상 출력 조건의 일부 측정값은 거리 기반 모델과 약 0.005 dB 이내로 맞았습니다. 새로운 5스피커 시험 두 조건에서는 최대 예측 오차가 9.29 dB와 8.67 dB였습니다. 이후 한 조건에 맞춘 설명으로도 일반적인 규칙은 확정하지 못했습니다.',
@@ -98,22 +88,16 @@ const copy = {
 export function RendererStudy({ locale, resources }: { locale: Locale; resources: ProjectResource[] }) {
   const text = copy[locale];
   return <div className="renderer-study">
-    <p className="renderer-intro">{text.intro}</p>
     <section className="renderer-outcome" aria-labelledby="renderer-outcome-title">
-      <p className="renderer-outcome-label">{text.outcomeLabel}</p>
       <h2 id="renderer-outcome-title">{text.outcomeTitle}</h2>
-      <p>{text.outcomeDescription}</p>
       <figure>
-        <video controls playsInline preload="none" poster={imagePreview(`/images/projects/tutti-demo-${locale}.jpg`, 1200)} aria-label={text.outcomeVideo}>
-          <source src={`/videos/tutti-demo-${locale}.mp4`} type="video/mp4"/>
-          <a href={`/videos/tutti-demo-${locale}.mp4`}>{text.outcomeVideo}</a>
-        </video>
-        <figcaption>{text.outcomeVideo}</figcaption>
+        <iframe src={`https://www.youtube.com/embed/${demoVideoId}?playsinline=1&rel=0`}
+          title={text.outcomeTitle} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+        <figcaption><a className="text-link" href={`https://youtu.be/${demoVideoId}`} target="_blank" rel="noopener noreferrer">{text.outcomeVideo}</a></figcaption>
       </figure>
       <p>{text.outcomeWorkflow}</p>
       <div className="report-links"><a href="https://taebin.link/tutti/" target="_blank" rel="noopener noreferrer">{text.outcomeLink}</a></div>
     </section>
-    <div className="renderer-contribution"><ContributionBox slug="spatial-renderer-system-identification" locale={locale}/></div>
     <div className="renderer-studies">
       {text.studies.map(study => <section className="renderer-study-item" key={study.name}>
         <p className="renderer-study-name">{study.name}</p>
@@ -129,7 +113,6 @@ export function RendererStudy({ locale, resources }: { locale: Locale; resources
         <tbody>{text.comparisonRows.map(([label,soundxr,lisa])=><tr key={label}><th scope="row">{label}</th><td>{soundxr}</td><td>{lisa}</td></tr>)}</tbody>
       </table>
       <p className="renderer-comparison-note">{text.comparisonNote}</p>
-      <h2>{text.methodTitle}</h2><p>{text.method}</p>
       <details className="renderer-details">
         <summary>{text.detailsTitle}</summary>
         <div>{text.details.map(detail => <p key={detail}>{detail}</p>)}</div>
@@ -139,7 +122,7 @@ export function RendererStudy({ locale, resources }: { locale: Locale; resources
       <h2>{text.reportsTitle}</h2><p>{text.reportsNote}</p>
       <div className="report-links">{resources.map(resource => <a
         key={resource.href}
-        href={resource.localized ? localizedPath(locale, resource.href) : resource.href}
+        href={resource.href}
         {...(!resource.localized ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >{resource.label[locale]}</a>)}</div>
     </section>

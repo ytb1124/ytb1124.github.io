@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { PortfolioImage } from '../components/portfolio-image';
 import { WritingCitation } from '../components/writing-citation';
-import { musicProduction } from '../data/music-production';
+import { musicProduction, productionPath, softwareHref } from '../data/music-production';
 import { projectSummaries } from '../data/project-summaries';
 import { catalogProjects, getProjectResources, getProjectSummary, type Project, site } from '../data/site';
 import { getSelectedWriting } from '../data/writing';
@@ -72,7 +72,7 @@ export default function SimplePage() {
           <div className="simple-section-content simple-project-grid">
             {catalogProjects.map(project => {
               const summary = getProjectSummary(project, 'en');
-              const technicalRole = projectSummaries[project.slug]?.en?.build ?? project.contribution?.design.en;
+              const technicalRole = projectSummaries[project.slug]?.en?.action ?? project.contribution?.design.en;
               return (
               <article className="simple-project" id={project.slug} key={project.slug}>
                 <a className={`simple-project-image${project.slug === 'sound-manna' ? ' simple-ensemble-image' : ''}`} href={`/projects/${project.slug}`} aria-label={`Read more about ${project.title}`}><PortfolioImage src={project.image} alt={project.title} width={1200} height={750} sizes="auto, (max-width: 900px) 45vw, 360px" /></a>
@@ -94,9 +94,9 @@ export default function SimplePage() {
           <p className="simple-section-description">{site.pageContent.en.music.intro}</p>
           <div className="simple-section-content simple-music-grid">
             {musicProduction.selectedProjects.projects.map(project => <article className="simple-music-project" key={project.id}>
-              <a className="simple-project-image" href={project.websiteUrl ?? project.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.websiteUrl ? 'Visit' : 'Watch'} ${project.title}`}><PortfolioImage src={project.image} alt={project.title} width={1200} height={675} sizes="auto, (max-width: 900px) 45vw, 360px" /></a>
+              <a className="simple-project-image" href={productionPath(project)} aria-label={`View ${project.title}`}><PortfolioImage src={project.image} alt={project.title} width={1200} height={675} sizes="auto, (max-width: 900px) 45vw, 360px" /></a>
               <div className="simple-project-meta"><span>{project.category.en}</span><span>{project.year}</span></div>
-              <h3>{project.title}</h3>
+              <h3><a href={productionPath(project)}>{project.title}</a></h3>
               <p className="simple-project-summary">{project.question.en}</p>
               <div className="simple-role"><h4>My role</h4><p>{project.body.en[0]}</p></div>
               <ul className="simple-links">{project.websiteUrl && <li><ResourceLink href={project.websiteUrl}>Visit {project.title}</ResourceLink></li>}{project.videoUrl && <li><ResourceLink href={project.videoUrl}>{project.videoLabel.en.replace(/\s*→$/, '')}</ResourceLink></li>}{project.reports && <li><ResourceLink href={project.reports.en}>{project.reportLabel?.en.replace(/\s*→$/, '') ?? 'Read report'}</ResourceLink></li>}</ul>
@@ -110,6 +110,10 @@ export default function SimplePage() {
               <ul className="simple-links"><li><ResourceLink href={musicProduction.studio.playlistUrl}>{musicProduction.studio.listenLabel.en.replace(/\s*→$/, '')}</ResourceLink></li></ul>
             </article>
           </div>
+          <h3>Software</h3>
+          <ul className="simple-links">{musicProduction.software.map(tool =>
+            <li key={tool.name}><ResourceLink href={softwareHref(tool, 'en')}>{tool.name}</ResourceLink></li>
+          )}</ul>
           <p className="simple-more"><ResourceLink href={musicProduction.mixing.playlistUrl}>{musicProduction.mixing.title.en}</ResourceLink><ResourceLink href="https://taebin.link/music-production">All production work & live credits</ResourceLink></p>
         </section>
 
@@ -120,7 +124,7 @@ export default function SimplePage() {
               <p className="simple-eyebrow">{publication.kind}</p>
               <WritingCitation publication={publication} />
               {publication.award && <p className="simple-award">{publication.award}</p>}
-              <ul className="simple-links">{publication.links.map(link => <li key={link.href}><ResourceLink href={link.href}>{link.label.en.replace(/\s*↗$/, '')}</ResourceLink></li>)}</ul>
+
             </article>)}
             {plannedSubmissions.map(project => {
               const submission = project.plannedSubmission!;
@@ -140,11 +144,11 @@ export default function SimplePage() {
             <div className="simple-bio">
               <dl className="simple-facts">
                 <div><dt>Based in</dt><dd>{site.pageContent.en.contact.location}</dd></div>
-                <div><dt>Education</dt><dd>{writing.degree}, {writing.school}<br />{writing.period} · {writing.gpa}</dd></div>
+                <div><dt>Education</dt><dd>{writing.school}{site.experience.education.map(([,degree,period]) => <span className="simple-career" key={degree}>{degree} · {period}</span>)}</dd></div>
                 <div><dt>Experience</dt><dd>{writing.highlights.map(([period, role, organization]) => <span className="simple-career" key={`${period}-${role}`}>{role} · {organization} · {period}</span>)}</dd></div>
               </dl>
             </div>
-            <div className="simple-cv" id="cv"><div><h3>Curriculum vitae</h3><p>{site.experience.cvDescription}</p></div><ResourceLink href={site.socials.cv}>View CV (PDF)</ResourceLink></div>
+            <div className="simple-cv" id="cv"><div><h3>Curriculum vitae</h3><p>{site.experience.cvDescription}</p></div><ResourceLink href={site.socials.cv}>View CV (PDF)</ResourceLink><a href={site.socials.cvWord} download>Download Word</a></div>
             <div className="simple-contact" id="contact">
               <h3>{site.pageContent.en.contact.title}</h3>
               <p className="simple-section-description">{site.pageContent.en.contact.intro}</p>

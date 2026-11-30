@@ -3,9 +3,10 @@
   "koreanName": "유태빈 (兪太彬)",
   "socials": {
     "instagram": "https://www.instagram.com/brightlight_more",
-    "linkedin": "https://www.linkedin.com/in/taebin-yoo-414177389",
+    "linkedin": "https://www.linkedin.com/in/taebin-yoo",
     "youtube": "https://youtube.com/playlist?list=PL_kWYUD-HpqlcTCfJSD_4k87kQdzyD4DZ&si=rZomAf1jsF4kKa-S",
-    "cv": "/reports/taebin-yoo-cv-20261119.pdf"
+    "cv": "/reports/taebin-yoo-cv-20261128.pdf?v=61b3c3d2",
+    "cvWord": "/reports/taebin-yoo-cv-20261128.docx?v=dd99e1d7"
   },
   "nav": [
     {
@@ -31,7 +32,7 @@
   ],
   "home": {
     "hero": "Why was I born?\nWho am I?\nWhat will I have to do?",
-    "intro": "Hello, I’m Taebin Yoo. I research music technology that adapts to spaces and people and work as a live sound engineer. Through spatial audio, electronic instruments, and audio software, I build tools that help people experience and express music in their own ways.",
+    "intro": "I’m Taebin Yoo, a live sound engineer. Mixing shows made me curious about how people at the same performance hear and play differently. I build and test audio tools around those differences.",
     "credentials": "DIMA · Department of Audio Production\nNational Technical Qualification for Theatrical Arts (Audio, Level 3) · Ministry of Culture, Sports and Tourism\nOutstanding Paper Presentation Award · The 5th Electroacoustics & Stage Sound Conference, The Acoustical Society of Korea",
     "role": "Music Technology & Sound Engineer",
     "disciplines": "Immersive Audio · Music Technology",
@@ -40,7 +41,7 @@
   },
   "koreanHome": {
     "hero": "Why was I born?\nWho am I?\nWhat will I have to do?",
-    "intro": "안녕하세요, 유태빈입니다. 공간과 사람에게 맞추는 음악 기술을 연구하며 라이브 사운드 엔지니어로 일합니다. 공간 음향과 전자 악기, 음향 소프트웨어 등 모두가 각자의 방식으로 음악을 경험하고 표현할 수 있는 도구를 만들고 있습니다.",
+    "intro": "라이브 사운드 엔지니어 유태빈입니다. 공연을 믹싱하면서 같은 무대에서도 사람마다 다르게 듣고 연주한다는 점에 관심을 갖게 됐습니다. 그 차이에 맞춰 음향 도구를 만들고 시험합니다.",
     "credentials": "동아방송예술대학교 음향제작학과\n문화체육관광부 무대예술전문인 무대음향 3급\n한국음향학회 제5회 전기음향&무대음향 학술대회 우수발표상",
     "role": "Music Technology & Sound Engineer",
     "disciplines": "Immersive Audio · Music Technology",
@@ -52,7 +53,9 @@
     "paragraphs": [
       "My mother is a classical composer and my father is a mathematics teacher. I grew up with music and technology close at hand. The habit of listening closely to instruments and music, and connecting with what I hear, continues to shape my sound work and research.",
       "As a child, I sang in the CTS Children’s Choir under conductor Hakwon Yoon and performed at Goyang Aram Nuri and Seoul Arts Center. I kept making music at school, at church, and in bands with friends, including performing as the drummer in The Swan.",
-      "My conscience prompts me to think about how to care for others and live well together. This is also where my wish to understand each person’s way of hearing and playing began.",
+      "Growing up in a church community, I learned to think about how to care for people who hear and play differently from me.",
+      "Rather than making everyone the same, I hope people can enjoy music together as they are.",
+      "My parents always told me there's no single right answer, and that everything I go through becomes experience.",
       "Outside my sound work, I attend Professor Chulhyun Bae’s writing class at The Chora. Writing gives me time to reflect on my feelings and understand myself better."
     ],
     "education": "After middle school, I took the high school equivalency exam instead of attending high school. At 16, I entered DIMA’s Audio Production department as the top-ranked applicant in the early admissions track. During the pandemic, I ran an online shop. I then completed my military service at the Blue House / Presidential Security Service. After completing my military service, I spent two months in Vancouver and travelled across North America by train to New York. Meeting people from different backgrounds and cultures continues to broaden my outlook. I now also teach Korean on the online platform Preply.",
@@ -60,6 +63,11 @@
       "After middle school, I took the high school equivalency exam instead of attending high school. At 16, I entered DIMA’s Audio Production department as the top-ranked applicant in the early admissions track.",
       "During the pandemic, I ran an online shop. I then completed my military service at the Blue House / Presidential Security Service.",
       "After completing my military service, I spent two months in Vancouver and travelled across North America by train to New York. Meeting people from different backgrounds and cultures continues to broaden my outlook. I now also teach Korean on the online platform Preply."
+    ],
+    "workParagraphs": [
+      "I planned and directed an outdoor concert on our campus lawn. I designed and tuned the 9.1-channel Yamaha Sound xR Image system and mixed three acts live for about 200 people.",
+      "With Knob Worship, I run sound at small rural churches and check and tune their systems while I'm there.",
+      "I set up a lecture room in 9.1.4 for a visiting engineer ahead of his talk. That led to a guest spot on his podcast and a recommendation letter for graduate school."
     ]
   },
   "experience": {
@@ -78,7 +86,7 @@
         "2025"
       ],
       [
-        "Audio Engineer – House of Worship",
+        "Sound Engineer – House of Worship",
         "Youngkwang Church, Armed Forces Central Church, Seongseok Church, Jamsildong Church",
         "2023 ~ Current"
       ],
@@ -122,25 +130,30 @@
     ],
     "education": [
       [
-        "Dong-ah Institute of Media and Arts",
-        "Associate of Arts - AA, Audio Production (Grade 4.01/4.5)",
-        "2020 ~ 2026"
+        "Dong-Ah Institute of Media and Arts",
+        "BA in Audio Production (Advanced Major Course) · GPA 4.35/4.50",
+        "Mar 2026 – Feb 2027 (expected)"
+      ],
+      [
+        "Dong-Ah Institute of Media and Arts",
+        "Associate Degree in Audio Production · GPA 4.01/4.50",
+        "Mar 2023 – Feb 2026"
       ]
     ],
     "scholarships": [
       [
-        "Academic Excellence Scholarship",
-        "Dong-ah Institute of Media and Arts",
+        "Academic merit scholarships · 5 semesters including admission",
+        "Dong-ah Institute of Media and Arts · KRW 7,050,200",
         "2020 ~ 2026"
       ],
       [
         "Jeong-do Scholarship (Top Award / 1st Place)",
-        "SAMA SOUND",
+        "SAMA SOUND · KRW 5,000,000",
         "2025"
       ],
       [
         "Mi-rae Scholarship (2nd Place)",
-        "SAMA SOUND",
+        "SAMA SOUND · KRW 2,000,000",
         "2024"
       ]
     ],
@@ -165,30 +178,29 @@
       "number": "01.",
       "title": "Immersive Audio",
       "koreanTitle": "이머시브 오디오",
-      "question": "How can sound reshape space?",
-      "koreanQuestion": "소리는 공간을 어떻게 재구성할 수 있을까?",
+      "question": "How can sound change our sense of space?",
+      "koreanQuestion": "소리는 우리가 공간을 느끼는 방식을 어떻게 바꿀 수 있을까?",
       "projectSlugs": [
         "corrective-impulse-response",
-        "spatial-renderer-system-identification"
+        "room-correction-listening-study"
       ]
     },
     {
       "number": "02.",
       "title": "Musical Expression",
       "koreanTitle": "음악적 표현",
-      "question": "How can music reflect individuality?",
-      "koreanQuestion": "음악은 각자의 개성을 어떻게 담아낼 수 있을까?",
+      "question": "How can instruments help musicians express themselves?",
+      "koreanQuestion": "악기는 연주자가 자신의 음악을 표현하는 데 어떤 도움을 줄 수 있을까?",
       "projectSlugs": [
-        "electronic-drums",
-        "passaggio"
+        "electronic-drums"
       ]
     },
     {
       "number": "03.",
       "title": "Musical Participation",
       "koreanTitle": "음악적 참여",
-      "question": "How can we be different, yet together?",
-      "koreanQuestion": "우리는 어떻게 서로 다르면서도 함께할 수 있을까?",
+      "question": "How can we enjoy music together when we hear it differently?",
+      "koreanQuestion": "음악이 저마다 다르게 들려도 어떻게 함께 즐길 수 있을까?",
       "projectSlugs": [
         "sound-manna"
       ]
@@ -213,14 +225,14 @@
   },
   "featuredProjectSlugs": [
     "corrective-impulse-response",
+    "room-correction-listening-study",
     "electronic-drums",
-    "passaggio",
     "sound-manna"
   ],
   "overview": {
     "en": {
       "pastLabel": "Past",
-      "past": "I handled live sound for over 200 performances. Seeing how music brings people together sparked my interest in music technology research.",
+      "past": "I handled live sound at over 200 concerts, services, and events. Seeing how music brings people together sparked my interest in music technology research.",
       "nowLabel": "Present",
       "now": "I design spatial audio systems and build electronic instruments and audio software.",
       "nextLabel": "Future",
@@ -232,7 +244,7 @@
     },
     "ko": {
       "pastLabel": "과거",
-      "past": "200회 이상의 공연에서 음향을 맡았습니다. 음악으로 사람들이 함께하는 모습을 보며 음악 기술 연구에 관심을 갖게 됐습니다.",
+      "past": "200회 이상의 공연·예배·행사에서 음향을 맡았습니다. 음악으로 사람들이 함께하는 모습을 보며 음악 기술 연구에 관심을 갖게 됐습니다.",
       "nowLabel": "현재",
       "now": "공간 음향을 설계하고, 전자 악기, 음향 소프트웨어를 만들고 있습니다.",
       "nextLabel": "미래",
@@ -248,15 +260,17 @@
       "profile": {
         "intro": "I research music technology and work as a live sound engineer. A childhood interest in music and technology has grown into experiments and tools that address questions from live sound work.",
         "originTitle": "What led me to research",
-        "origin": "The same music can be heard differently from one space to another, and from one listener to another. Mixing performances and tuning systems made me want to understand why people experience sound differently and build tools that suit them.",
+        "origin": "In live sound, one person says the mix is too loud while another says it's too quiet. Sometimes a player tells me their monitor sounds muffled even when everything measures fine. Working shows taught me that people really do hear the same sound differently.\n\nRunning sound at church, I also see people left out of the service, like visitors who don't speak Korean or people who have trouble hearing. I want to find ways for them to share in the music too.",
         "futureTitle": "What I want to study next",
-        "future": "In graduate school, I want to study acoustic measurements alongside people’s listening experiences. Building room correction systems and instruments tailored to individual performers has led me to an interest in tools that let people who are deaf or hard of hearing share in the experience of music.",
+        "future": "As a first step, I want to build an accompaniment system that follows a performer's tempo and dynamics without a click, then bring the same idea to live mixing and to instruments played with gesture, touch or voice. Sound Manna grew out of the same question, as did my interest in the NC Cultural Foundation's AAC module.",
         "storyTitle": "My story",
         "storySections": [
           "Background",
           "Values",
-          "Learning & experiences"
-        ]
+          "Learning & experiences",
+          "Seeing it through"
+        ],
+        "futureQuestion": "How can a music system respond in real time to the way each person expresses themselves, while leaving that person in control?"
       },
       "projects": {
         "eyebrow": "SELECTED WORK / 2025—2026",
@@ -271,10 +285,7 @@
       },
       "experience": {
         "eyebrow": "LIVE SOUND · RESEARCH · TECHNICAL SUPPORT",
-        "school": "Dong-ah Institute of Media and Arts",
-        "degree": "Associate degree · Audio Production",
-        "period": "2020–2026",
-        "gpa": "GPA 4.01 / 4.5",
+        "school": "Dong-Ah Institute of Media and Arts",
         "writingAuthor": "Yoo, T. B.",
         "writingAward": "Outstanding Paper Presentation Award · 2026",
         "paperTitle": "Generation of Corrective Impulse Responses and a Real-Time Convolution System for Spatial Reproduction",
@@ -288,7 +299,7 @@
             "2022–Present",
             "Live sound engineer",
             "Freelance",
-            "Mixing, system setup, and tuning for over 200 concerts, worship services, and events."
+            "Mixed front of house, monitors, and livestreams and tuned systems for 200+ concerts, worship services, and events."
           ],
           [
             "2023–Present",
@@ -304,17 +315,26 @@
           ],
           [
             "2023–2024",
-            "Academic activities & leadership",
-            "DIMA SR Society",
-            "Organized technical discussions and projects; served as Head of Academic Affairs in 2024."
+            "Head of Academic Affairs",
+            "DIMA TEAM SR",
+            "Led weekly labs where first-year students placed speakers and measured sound across audience seats."
+          ],
+          [
+            "2024–2026",
+            "Volunteer sound engineer",
+            "Knob Worship",
+            "Brought my own instruments and sound equipment to rural church retreats and repaired and tuned the churches’ systems."
           ]
         ],
         "churchRole": "Church sound engineer · 2023–Present",
-        "churchDescription": "One year of part-time work at Armed Forces Central Church, Seoul.",
+        "churchDescription": "Mix live sound for worship services, including those at Central Military Chapel.",
         "tutorRole": "Korean tutor, Preply · 2023–Present",
-        "tutorDescription": "Teaching Korean to learners from different backgrounds.",
+        "tutorDescription": "Teach Korean online in English to international learners.",
         "militaryRole": "Republic of Korea Army · 2021–2022",
-        "militaryDescription": "Service at the Blue House / Presidential Security Service; discharged as Sergeant."
+        "militaryDescription": "Service at the Blue House / Presidential Security Service; discharged as Sergeant.",
+        "admission": "Admitted at 16 as the top-ranked early applicant in Audio Production (March 2020).",
+        "listeningRole": "Research participant · KAIST AIRIS Lab · 2025",
+        "listeningDescription": "Took part as a listener in a binaural playback preference experiment."
       },
       "contact": {
         "eyebrow": "LET’S TALK ABOUT SOUND & MUSIC",
@@ -330,15 +350,17 @@
       "profile": {
         "intro": "음악 기술을 연구하며 라이브 사운드 엔지니어로 일하고 있습니다. 어릴 때부터 음악과 기술을 좋아했고, 지금은 공연 음향 현장에서 생긴 질문을 실험과 도구 제작으로 풀어가고 있습니다.",
         "originTitle": "연구에 관심을 갖게 된 계기",
-        "origin": "같은 음악도 공간마다, 듣는 사람마다 다르게 듣습니다. 현장에서 믹싱하고 시스템을 조정하며, 소리를 왜 다르게 느끼는지 이해하고 사람에게 맞는 도구를 만들어 보고 싶어졌습니다.",
+        "origin": "공연을 하다 보면 같은 소리를 두고도 누구는 크다고, 누구는 작다고 합니다. 측정상 문제가 없는데도 연주자가 모니터가 답답하다고 할 때도 있습니다. 현장에서 일할수록, 사람마다 같은 소리를 정말 다르게 듣는다는 걸 느낍니다.\n\n교회 음향을 맡으면서는 한국어를 모르는 외국인이나 잘 듣지 못하는 분들이 예배에서 소외되는 모습도 보게 됩니다. 이런 분들도 음악을 함께 누릴 수 있는 방법을 찾고 싶습니다.",
         "futureTitle": "앞으로 하고 싶은 연구",
-        "future": "대학원에서는 음향 측정과 실제 청취 경험을 함께 살피고 싶습니다. 공간 보정 기술과 연주자 맞춤형 악기를 직접 만든 경험에서 출발해, 청각장애인 또한 함께 음악을 공감할 수 있는 도구를 연구하려 합니다.",
+        "future": "첫 단계로 클릭 없이 연주자의 템포와 셈여림을 따라가는 반주 시스템을 만들고, 이를 라이브 믹싱이나 몸짓·터치·목소리로 연주하는 악기로 넓혀 가고 싶습니다. 소리와 만나도 같은 고민에서 시작했고, NC문화재단 AAC 모듈에 관심을 갖게 된 것도 같은 이유입니다.",
         "storyTitle": "My story",
         "storySections": [
           "배경",
           "가치관",
-          "배움과 경험"
-        ]
+          "배움과 경험",
+          "끝까지 해 본 일"
+        ],
+        "futureQuestion": "사람마다 다른 표현 방식에 실시간으로 반응하면서도, 주도권은 그 사람에게 남겨 두는 음악 시스템은 어떻게 만들 수 있을까?"
       },
       "projects": {
         "eyebrow": "주요 작업 / 2025—2026",
@@ -354,9 +376,6 @@
       "experience": {
         "eyebrow": "공연 음향 · 연구·개발 · 기술 지원",
         "school": "동아방송예술대학교",
-        "degree": "음향제작과 전문학사",
-        "period": "2020–2026",
-        "gpa": "GPA 4.01 / 4.5",
         "writingAuthor": "유태빈",
         "writingAward": "우수 논문 발표상 · 2026",
         "paperTitle": "공간 재현을 위한 보정 IR 생성 및 실시간 컨볼루션 시스템",
@@ -370,7 +389,7 @@
             "2022–현재",
             "라이브 사운드 엔지니어",
             "프리랜서",
-            "200회 이상의 콘서트·예배·행사에서 믹싱과 음향 시스템 설치·튜닝을 맡았습니다."
+            "콘서트·예배·행사 200회 이상에서 객석·모니터·송출 믹싱과 시스템 튜닝을 맡았습니다."
           ],
           [
             "2023–현재",
@@ -386,17 +405,26 @@
           ],
           [
             "2023–2024",
-            "학술 활동과 운영",
+            "학술부장",
             "동아방송예술대학교 SR 학회",
-            "기술 토론과 프로젝트를 기획하고, 2024년 학술부장을 맡았습니다."
+            "매주 1학년 학생들과 스피커를 배치하고 객석 여러 지점에서 소리를 측정하는 실습을 진행했습니다."
+          ],
+          [
+            "2024–2026",
+            "음향 봉사",
+            "노브워십",
+            "개인 악기와 음향 장비를 가지고 농촌 교회 수련회를 찾아가 음향을 맡고 교회 장비를 수리·튜닝했습니다."
           ]
         ],
         "churchRole": "교회 음향 담당 · 2023–현재",
-        "churchDescription": "국군중앙교회 파트타임 1년 근무",
+        "churchDescription": "국군중앙교회를 비롯한 여러 교회에서 예배 음향을 맡았습니다.",
         "tutorRole": "Preply 한국어 강사 · 2023–현재",
-        "tutorDescription": "다양한 배경의 학습자에게 한국어 교육",
+        "tutorDescription": "해외 학습자에게 영어로 한국어를 가르칩니다.",
         "militaryRole": "대한민국 육군 · 2021–2022",
-        "militaryDescription": "청와대·대통령경호처 복무, 병장 전역"
+        "militaryDescription": "청와대·대통령경호처 복무, 병장 전역",
+        "admission": "2020년 3월, 열여섯 살에 음향제작과 수시 전형 수석으로 입학했습니다.",
+        "listeningRole": "청취 실험 참여 · KAIST AIRIS Lab · 2025",
+        "listeningDescription": "바이노럴 재생 선호도 실험에 청취자로 참여했습니다."
       },
       "contact": {
         "eyebrow": "음향과 음악에 관해 이야기해요",

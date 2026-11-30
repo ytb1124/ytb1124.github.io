@@ -1,4 +1,5 @@
 import musicProductionDocument from '../../content/music-production.json';
+import { localizedPath, type Locale } from './site';
 
 export type LocalizedText = { en: string; ko: string };
 
@@ -8,6 +9,9 @@ export type MusicProductionContent = {
     title: LocalizedText;
     projects: {
       id: string;
+      slug?: string;
+      situation?: LocalizedText;
+      galleryCaption?: LocalizedText;
       year: string;
       category: LocalizedText;
       title: string;
@@ -21,9 +25,14 @@ export type MusicProductionContent = {
       videoLabel: LocalizedText;
       reports: LocalizedText | null;
       reportLabel: LocalizedText | null;
-      sources: { label: string; href: string }[];
+      sources: { label: string; labelKo?: string; href: string }[];
     }[];
   };
+  software: ({
+    name: string;
+    image: string;
+    description: LocalizedText;
+  } & SoftwareLink)[];
   studio: {
     eyebrow: LocalizedText;
     title: string;
@@ -50,4 +59,20 @@ export type MusicProductionContent = {
   };
 };
 
+type SoftwareLink = { projectSlug: string; href?: never } | { href: string; projectSlug?: never };
+
+export function musicProjectPath(slug: string) {
+  return `/music-production/${slug}/`;
+}
+
+export function softwareHref(tool: SoftwareLink, locale: Locale) {
+  return tool.href ?? localizedPath(locale, musicProjectPath(tool.projectSlug));
+}
+
 export const musicProduction = musicProductionDocument as MusicProductionContent;
+
+export type ProductionWork = MusicProductionContent['selectedProjects']['projects'][number];
+
+export function productionPath(work: ProductionWork) {
+  return musicProjectPath(work.slug ?? work.id);
+}
