@@ -1,6 +1,6 @@
 # Taebin Yoo portfolio
 
-This is a code-based recreation of the public Framer portfolio at https://taebin-yoo.framer.website.
+Source for my portfolio site, [taebin.link](https://taebin.link). It started as a rebuild in code of my earlier Framer portfolio (https://taebin-yoo.framer.website).
 
 ## Edit content
 
