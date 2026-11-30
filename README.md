@@ -8,7 +8,7 @@ Text, links, project metadata, and image paths live in the JSON files under `con
 
 Set `hidden: true` on a project in `content/projects.json` to exclude it from public listings and both language versions of its detail page while retaining its source content.
 
-The editable CV source is `content/taebin-yoo-cv.docx`. After editing, export and visually check the PDF, then replace `public/reports/taebin-yoo-cv.pdf`.
+The CV has one public address: https://taebin.link/cv.pdf (Word: https://taebin.link/cv.docx). Use only these links anywhere you share the CV. To update it, edit `content/taebin-yoo-cv.docx`, export it to PDF, check the PDF, and save it over `public/cv.pdf`. The build publishes the Word file from `content/taebin-yoo-cv.docx` as `/cv.docx`, and copies the PDF to the older dated addresses under `/reports/` so old links also show the latest version. GitHub Pages may serve the previous file for up to 10 minutes after a deploy.
 
 The English single-page portfolio is available at `/simple`. Its layout lives in `app/simple/`; its copy reads the same content as the main site rather than maintaining a separate draft:
 
