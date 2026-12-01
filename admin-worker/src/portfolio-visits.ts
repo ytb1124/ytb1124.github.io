@@ -1,3 +1,4 @@
+import goLinks from '../../content/go-links.json';
 import { isSchool, portfolioRef, schoolFromRef, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
@@ -34,7 +35,11 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
 
   const entrySlug = entryPath.slice(1);
   const school = isSchool(entrySlug) ? entrySlug : schoolFromRef(ref) ?? '';
-  if (!school && !ref) return false;
+  const isGoEntry = entryPath.startsWith('/go/');
+  if (isGoEntry &&
+    (kind !== 'click' || number !== 2 || path !== entryPath || !Object.hasOwn(goLinks, entryPath.slice(4)))
+  ) return false;
+  if (!school && !ref && !isGoEntry) return false;
 
   const now = Date.now();
   const start = Math.min(now, Math.max(now - 86_400_000, startedAt));

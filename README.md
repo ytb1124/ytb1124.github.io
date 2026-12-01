@@ -47,3 +47,9 @@ The private editing screen is available at `/admin`. Public content is stored as
 School links and portfolio pages opened with a `?ref=` tag start an anonymous, tab-scoped visit. The admin shows the tag and entry path alongside the visit. School slugs and any optional `refs` aliases in the same school list are grouped under their school. For example, `/projects/sound-manna?ref=umich` is grouped under Michigan. The site records link and button clicks and subsequent page views on the portfolio in the same tab. Attribution expires after 30 minutes without activity. Visit history is available under **방문 기록** in `/admin` and uses Seoul time. While the signed-in admin page is open, new visits show a banner and can also trigger browser notifications after permission is granted.
 
 The visit tables are managed by the admin Worker's D1 migrations. Apply new migrations before deploying changes to that Worker.
+
+## Permanent CV links
+
+CV links use `https://taebin.link/go/<slug>` with or without a trailing slash. Edit the destination in `content/go-links.json` and deploy GitHub Pages to update an existing link. The 13 initial slugs are permanent because submitted CVs can keep using them. Never delete or rename a permanent slug. The build fails if one is missing.
+
+The redirect pages record CV clicks in **방문 기록**. An optional `?ref=umich` or other school tag assigns the click to that school. The redirect opens the configured destination as written. To register any additional slug for analytics, deploy the admin Worker after adding it to the same destination file.

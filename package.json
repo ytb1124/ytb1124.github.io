@@ -9,7 +9,7 @@
     "predev": "npm run prepare:images",
     "dev": "vinext dev",
     "prebuild": "npm run prepare:images",
-    "build": "vinext build && node scripts/prepare-github-pages.mjs && npm run validate:simple",
+    "build": "vinext build && node scripts/prepare-github-pages.mjs && node scripts/prepare-go-links.mjs && npm run validate:simple",
     "prepare:images": "node scripts/prepare-image-previews.mjs",
     "validate:simple": "node scripts/validate-simple-content.mjs",
     "start": "wrangler dev --config dist/server/wrangler.json",

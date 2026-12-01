@@ -11,7 +11,8 @@ const date = new Intl.DateTimeFormat('ko-KR', {
 });
 
 function visitName(visit: Visit) {
-  return visit.school ? schools[visit.school] ?? visit.school : '태그 링크';
+  if (visit.school) return schools[visit.school] ?? visit.school;
+  return visit.entryPath?.startsWith('/go/') ? 'CV 링크' : '태그 링크';
 }
 
 async function fetchVisits(school: School | '', before?: number, signal?: AbortSignal): Promise<VisitPage> {
@@ -133,7 +134,11 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       {recent && !visibleVisits.size && <p>기록된 방문이 없습니다.</p>}
       {[...visibleVisits.values()].map(visit => <details className="admin-card admin-visit-card" key={visit.id} open={visit.id === recent?.visits[0]?.id ? true : undefined}>
         <summary>
-          <strong>{visitName(visit)}{visit.ref && <small>ref={visit.ref}</small>}</strong>
+          <strong>
+            {visitName(visit)}
+            {visit.entryPath?.startsWith('/go/') && <small>{visit.entryPath}</small>}
+            {visit.ref && <small>ref={visit.ref}</small>}
+          </strong>
           <span>{date.format(visit.startedAt)} {time.format(visit.startedAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
         </summary>
         <ol>
