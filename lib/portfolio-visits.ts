@@ -1,8 +1,8 @@
 import schoolLinks from '../content/school-links.json';
 
 export const PORTFOLIO_API = 'https://admin-api.taebin.link';
-export const schools = schoolLinks;
-export type School = keyof typeof schools;
+export const schools = Object.fromEntries(schoolLinks.map(({ slug, name }) => [slug, name]));
+export type School = (typeof schoolLinks)[number]['slug'];
 
 export function isSchool(value: unknown): value is School {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(schools, value);

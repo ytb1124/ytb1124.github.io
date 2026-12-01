@@ -42,7 +42,7 @@ The private editing screen is available at `/admin`. Public content is stored as
 
 ## School links and visit history
 
-`/michigan`, `/mcgill`, `/mit`, `/sfu`, and `/georgiatech` all render the main homepage component and are regenerated together on every GitHub Pages deployment. The school labels and routes come from `content/school-links.json`.
+`/michigan`, `/mcgill`, `/mit`, `/sfu`, and `/georgiatech` all render the main homepage component at their own URLs. Each page points its canonical URL to the homepage. To add a school address, add one entry with a `slug` and display `name` to the array in `content/school-links.json`. The next GitHub Pages deployment generates the address, and the admin Worker needs a deployment to accept visits for the new slug.
 
 School links start an anonymous, tab-scoped visit. The site records link and button clicks and subsequent page views on the portfolio in the same tab. Attribution expires after 30 minutes without activity. Visit history is available under **방문 기록** in `/admin` and uses Seoul time. While the signed-in admin page is open, new visits show a banner and can also trigger browser notifications after permission is granted.
 

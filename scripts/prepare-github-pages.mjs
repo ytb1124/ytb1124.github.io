@@ -12,7 +12,8 @@ const legacyCvNames = ['taebin-yoo-cv', ...['1110', '1113', '1115', '1116', '111
 for (const name of legacyCvNames) cpSync(join(root, 'cv.pdf'), join(reports, `${name}.pdf`));
 cpSync(join(root, 'cv.docx'), join(reports, 'taebin-yoo-cv-20261128.docx'));
 
-const schoolRoutes = Object.keys(JSON.parse(readFileSync('content/school-links.json', 'utf8')));
+const schoolLinks = JSON.parse(readFileSync('content/school-links.json', 'utf8'));
+const schoolRoutes = schoolLinks.map(({ slug }) => slug);
 const routes = ['admin', 'contact', 'experience', 'music-production', 'profile', 'projects', 'publications', 'simple', 'ko', 'ko/contact', 'ko/experience', 'ko/music-production', 'ko/profile', 'ko/projects', 'ko/publications', ...schoolRoutes];
 function collectProjectRoutes(dir, prefix = '') {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

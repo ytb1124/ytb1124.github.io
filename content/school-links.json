@@ -1,7 +1,7 @@
-{
-  "michigan": "Michigan",
-  "mcgill": "McGill",
-  "mit": "MIT",
-  "sfu": "SFU",
-  "georgiatech": "Georgia Tech"
-}
+[
+  { "slug": "michigan", "name": "Michigan" },
+  { "slug": "mcgill", "name": "McGill" },
+  { "slug": "mit", "name": "MIT" },
+  { "slug": "sfu", "name": "SFU" },
+  { "slug": "georgiatech", "name": "Georgia Tech" }
+]
