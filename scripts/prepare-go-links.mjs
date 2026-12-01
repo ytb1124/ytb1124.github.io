@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 
 const output = 'dist/client';
+const siteOrigin = 'https://taebin.link';
 const links = JSON.parse(readFileSync('content/go-links.json', 'utf8'));
 
 // Published CVs depend on these addresses. Keep this list independent of the destination file.
@@ -63,14 +64,17 @@ for (const [slug, target] of Object.entries(links)) {
   if (typeof target !== 'string' || target.length > 400 || /[\s\\]/.test(target)) {
     throw new Error(`Invalid CV link target: ${slug}`);
   }
-  const local = target.startsWith('/') && !target.startsWith('//');
-  const url = new URL(target, 'https://taebin.link');
-  if ((!local && !target.startsWith('https://')) || url.username || url.password || url.searchParams.has('ref')) {
+  const rootRelative = target.startsWith('/') && !target.startsWith('//');
+  const url = new URL(target, siteOrigin);
+  if ((!rootRelative && !target.startsWith('https://')) || url.username || url.password || url.searchParams.has('ref')) {
     throw new Error(`Invalid CV link target: ${slug}`);
   }
-  if (local && ![url.pathname, `${url.pathname}.html`, join(url.pathname, 'index.html')]
-    .some(path => statSync(join(output, path), { throwIfNoEntry: false })?.isFile())) {
-    throw new Error(`Missing exported CV link target: ${slug} → ${target}`);
+  if (url.origin === siteOrigin) {
+    const pathname = decodeURI(url.pathname);
+    const candidates = extname(pathname) ? [pathname] : [pathname, `${pathname}.html`, join(pathname, 'index.html')];
+    if (!candidates.some(path => statSync(join(output, path), { throwIfNoEntry: false })?.isFile())) {
+      throw new Error(`Missing exported CV link target: ${slug} → ${target} (expected ${join(output, pathname)})`);
+    }
   }
 
   const href = escapeAttribute(target);

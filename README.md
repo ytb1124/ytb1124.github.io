@@ -52,4 +52,6 @@ The visit tables are managed by the admin Worker's D1 migrations. Apply new migr
 
 CV links use `https://taebin.link/go/<slug>` with or without a trailing slash. Edit the destination in `content/go-links.json` and deploy GitHub Pages to update an existing link. The 13 initial slugs are permanent because submitted CVs can keep using them. Never delete or rename a permanent slug. The build fails if one is missing.
 
+Same-site file destinations, including `/reports/*.pdf`, must exist at their exact paths in `dist/client`. The build fails with the slug and expected file path if a destination is missing.
+
 The redirect pages record CV clicks in **방문 기록**. An optional `?ref=umich` or other school tag assigns the click to that school. The redirect opens the configured destination as written. To register any additional slug for analytics, deploy the admin Worker after adding it to the same destination file.
