@@ -8,6 +8,17 @@ export function isSchool(value: unknown): value is School {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(schools, value);
 }
 
+export function portfolioRef(value: unknown) {
+  return typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value) ? value : null;
+}
+
+export function schoolFromRef(ref: string | null): School | null {
+  if (!ref) return null;
+  const tag = ref.toLowerCase();
+  if (isSchool(tag)) return tag;
+  return schoolLinks.find(school => school.refs?.includes(tag))?.slug ?? null;
+}
+
 export type VisitAction = {
   number: number;
   kind: 'click' | 'page';
@@ -19,7 +30,9 @@ export type VisitAction = {
 
 export type Visit = {
   id: number;
-  school: School;
+  school: School | null;
+  ref: string | null;
+  entryPath: string | null;
   startedAt: number;
   actions: VisitAction[];
 };

@@ -1,7 +1,12 @@
-import { isSchool, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, portfolioRef, schoolFromRef, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function isPortfolioPath(path: unknown): path is string {
+  return typeof path === 'string' && path.length <= 400 &&
+    path.startsWith('/') && !path.startsWith('//') && !/[?#]/.test(path) && !/^\/admin(?:\/|$)/.test(path);
+}
 
 export async function recordPortfolioEvent(request: Request, db: D1Database) {
   const body = await request.text();
@@ -15,25 +20,30 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
   }
   if (!event || typeof event !== 'object') return false;
 
-  const { key, school, kind, startedAt, at, number, path, label, target } = event;
+  const { key, kind, startedAt, at, number, path, label, target } = event;
+  const ref = portfolioRef(event.ref);
+  const entryPath = event.entryPath ?? (isSchool(event.school) ? `/${event.school}` : null);
   if (
-    !isSchool(school) || typeof key !== 'string' || !uuid.test(key) ||
+    typeof key !== 'string' || !uuid.test(key) ||
     !Number.isSafeInteger(number) || number < 1 ||
     !Number.isSafeInteger(startedAt) || !Number.isSafeInteger(at) || at < startedAt ||
-    typeof path !== 'string' || !path.startsWith('/') || path.startsWith('//') ||
-    path.length > 400 || /[?#]/.test(path) || /^\/admin(?:\/|$)/.test(path) ||
+    !isPortfolioPath(path) || !isPortfolioPath(entryPath) || (event.ref != null && !ref) ||
     typeof label !== 'string' || label.length > 160 ||
     typeof target !== 'string' || target.length > 400
   ) return false;
 
+  const entrySlug = entryPath.slice(1);
+  const school = isSchool(entrySlug) ? entrySlug : schoolFromRef(ref) ?? '';
+  if (!school && !ref) return false;
+
   const now = Date.now();
   const start = Math.min(now, Math.max(now - 86_400_000, startedAt));
   const insertVisit = db.prepare(`
-    INSERT INTO portfolio_visits (visit_key, school, started_at)
-    VALUES (?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
-  `).bind(key, school, start);
+    INSERT INTO portfolio_visits (visit_key, school, started_at, entry_path, ref)
+    VALUES (?, ?, ?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
+  `).bind(key, school, start, entryPath, ref);
 
-  if (kind === 'visit' && number === 1 && path === `/${school}`) {
+  if (kind === 'visit' && number === 1 && path === entryPath) {
     await insertVisit.run();
     return true;
   }
@@ -45,25 +55,22 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
     db.prepare(`
       INSERT INTO portfolio_actions (visit_id, number, kind, at, path, label, target)
       SELECT id, ?, ?, ?, ?, ?, ?
-      FROM portfolio_visits WHERE visit_key = ? AND school = ?
+      FROM portfolio_visits WHERE visit_key = ? AND school = ? AND ref IS ?
       ON CONFLICT(visit_id, number) DO NOTHING
-    `).bind(number, kind, Math.min(now, Math.max(start, at)), path, label, target, key, school),
+    `).bind(number, kind, Math.min(now, Math.max(start, at)), path, label, target, key, school, ref),
   ]);
   return true;
 }
 
-type VisitRow = {
-  id: number;
-  school: Visit['school'];
-  startedAt: number;
-} & ({ number: null } | VisitAction);
+type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 
 export async function readPortfolioVisits(db: D1Database, url: URL): Promise<VisitPage> {
   const before = Number(url.searchParams.get('before'));
   const school = url.searchParams.get('school');
   const { results } = await db.prepare(`
     WITH recent AS (
-      SELECT id, school, started_at AS startedAt
+      SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
+        COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref
       FROM portfolio_visits
       WHERE id < ? AND (? IS NULL OR school = ?)
       ORDER BY id DESC
@@ -84,7 +91,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   for (const row of results) {
     let visit = visits.get(row.id);
     if (!visit) {
-      visit = { id: row.id, school: row.school, startedAt: row.startedAt, actions: [] };
+      const { id, school, startedAt, entryPath, ref } = row;
+      visit = { id, school, startedAt, entryPath, ref, actions: [] };
       visits.set(row.id, visit);
     }
     if (row.number !== null) {

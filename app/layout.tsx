@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { ImageLightbox } from './components/image-lightbox';
 import { PortfolioVisitTracker } from './components/portfolio-visit-tracker';
 import './globals.css';
@@ -17,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}<ImageLightbox /><PortfolioVisitTracker /></body>
+      <body>{children}<ImageLightbox /><Suspense fallback={null}><PortfolioVisitTracker /></Suspense></body>
     </html>
   );
 }

@@ -10,6 +10,10 @@ const date = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', year: 'numeric', month: 'short', day: 'numeric',
 });
 
+function visitName(visit: Visit) {
+  return visit.school ? schools[visit.school] ?? visit.school : '태그 링크';
+}
+
 async function fetchVisits(school: School | '', before?: number, signal?: AbortSignal): Promise<VisitPage> {
   const url = new URL('/portfolio-visits', PORTFOLIO_API);
   if (school) url.searchParams.set('school', school);
@@ -48,8 +52,8 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         if (newest && previousId !== null && newest.id > previousId) {
           const count = all.visits.filter(visit => visit.id > previousId).length;
           const message = count === 1
-            ? `${time.format(newest.startedAt)} ${schools[newest.school]} 새 방문`
-            : `학교 링크에 새 방문 ${count}건`;
+            ? `${time.format(newest.startedAt)} ${visitName(newest)} 새 방문${newest.ref ? ` · ref=${newest.ref}` : ''}`
+            : `포트폴리오 새 방문 ${count}건`;
           setNotice(message);
           if ('Notification' in window && Notification.permission === 'granted') {
             try {
@@ -105,14 +109,14 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
     </div>}
     {active && <section className="admin-panel">
       <div className="admin-title-row admin-visit-toolbar">
-        <h2>학교별 방문 기록</h2>
+        <h2>포트폴리오 방문 기록</h2>
         <label className="admin-field"><span id="visit-school-label">학교</span>
           <select aria-labelledby="visit-school-label" value={school} disabled={loadingOlder} onChange={event => {
             setSchool(event.target.value as School | '');
             setRecent(null);
             setOlder(null);
           }}>
-            <option value="">모든 학교</option>
+            <option value="">전체 방문</option>
             {Object.entries(schools).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
           </select>
         </label>
@@ -129,11 +133,14 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       {recent && !visibleVisits.size && <p>기록된 방문이 없습니다.</p>}
       {[...visibleVisits.values()].map(visit => <details className="admin-card admin-visit-card" key={visit.id} open={visit.id === recent?.visits[0]?.id ? true : undefined}>
         <summary>
-          <strong>{schools[visit.school]}</strong>
+          <strong>{visitName(visit)}{visit.ref && <small>ref={visit.ref}</small>}</strong>
           <span>{date.format(visit.startedAt)} {time.format(visit.startedAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
         </summary>
         <ol>
-          <li><time dateTime={new Date(visit.startedAt).toISOString()}>{time.format(visit.startedAt)}</time><span>포트폴리오 방문</span></li>
+          <li>
+            <time dateTime={new Date(visit.startedAt).toISOString()}>{time.format(visit.startedAt)}</time>
+            <span>포트폴리오 방문{visit.entryPath && <small>{visit.entryPath}</small>}</span>
+          </li>
           {visit.actions.map(action => <li key={action.number}>
             <time dateTime={new Date(action.at).toISOString()}>{time.format(action.at)}</time>
             <span>{action.label} {action.kind === 'click' ? '클릭' : '열람'}

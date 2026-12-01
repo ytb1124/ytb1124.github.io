@@ -1,15 +1,16 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
-import { isSchool, PORTFOLIO_API, type School } from '../../lib/portfolio-visits';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { isSchool, portfolioRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
 
 const storageKey = 'taebin-school-visit';
 const idleTime = 30 * 60 * 1000;
 
 type Session = {
   key: string;
-  school: School;
+  entryPath: string;
+  ref: string | null;
   startedAt: number;
   lastAt: number;
   number: number;
@@ -18,7 +19,10 @@ type Session = {
 function readVisit() {
   try {
     const value = sessionStorage.getItem(storageKey);
-    return value ? JSON.parse(value) as Session : null;
+    if (!value) return null;
+    const session = JSON.parse(value) as Session & { school?: string };
+    if (!session.entryPath && isSchool(session.school)) session.entryPath = `/${session.school}`;
+    return session.entryPath ? session : null;
   } catch {
     return null;
   }
@@ -32,8 +36,8 @@ function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: str
     sessionStorage.setItem(storageKey, JSON.stringify(session));
   } catch { /* The in-memory session still works on the current page. */ }
 
-  const { key, school, startedAt, number } = session;
-  const body = JSON.stringify({ key, school, startedAt, number, at, kind, path, label, target });
+  const { key, entryPath, ref, startedAt, number } = session;
+  const body = JSON.stringify({ key, entryPath, ref, startedAt, number, at, kind, path, label, target });
   void fetch(`${PORTFOLIO_API}/portfolio-event`, {
     method: 'POST',
     body,
@@ -53,6 +57,7 @@ function linkTarget(link: HTMLAnchorElement) {
 
 export function PortfolioVisitTracker() {
   const pathname = usePathname();
+  const searchRef = useSearchParams()?.get('ref');
   const visitRef = useRef<Session | null>(null);
   const lastPage = useRef('');
 
@@ -60,32 +65,36 @@ export function PortfolioVisitTracker() {
     const path = (pathname || location.pathname).replace(/\/+$/, '') || '/';
     if (path === '/admin' || path.startsWith('/admin/')) return;
 
-    const schoolPath = path.slice(1);
-    const school = isSchool(schoolPath) ? schoolPath : null;
+    const ref = portfolioRef(new URLSearchParams(location.search).get('ref'));
+    const isSchoolPath = isSchool(path.slice(1));
+    const pageKey = ref ? `${path}?ref=${ref}` : path;
     const openVisit = () => {
       const now = Date.now();
       const active = readVisit() ?? visitRef.current;
-      if (active && now - active.lastAt < idleTime && (!school || active.school === school)) {
+      if (active && now - active.lastAt < idleTime &&
+        (!isSchoolPath || active.entryPath === path) &&
+        (!ref || active.ref === ref)
+      ) {
         visitRef.current = active;
         return active;
       }
-      if (!school) return null;
-      const session = { key: crypto.randomUUID(), school, startedAt: now, lastAt: now, number: 0 };
+      if (!isSchoolPath && !ref) return null;
+      const session = { key: crypto.randomUUID(), entryPath: path, ref, startedAt: now, lastAt: now, number: 0 };
       visitRef.current = session;
-      lastPage.current = path;
+      lastPage.current = pageKey;
       sendVisit(session, 'visit', path);
       return session;
     };
 
     function recordPage() {
-      if (document.visibilityState !== 'visible' || lastPage.current === path) return;
+      if (document.visibilityState !== 'visible' || lastPage.current === pageKey) return;
       const visit = openVisit();
-      if (!visit || lastPage.current === path) return;
-      if (!school) {
+      if (!visit || lastPage.current === pageKey) return;
+      if (!isSchoolPath) {
         const heading = document.querySelector('main h1, main h2')?.textContent || document.title;
         sendVisit(visit, 'page', path, heading.replace(/\s+/g, ' ').trim().slice(0, 160));
       }
-      lastPage.current = path;
+      lastPage.current = pageKey;
     }
 
     function recordClick(event: MouseEvent) {
@@ -113,7 +122,7 @@ export function PortfolioVisitTracker() {
       document.removeEventListener('click', recordClick, true);
       document.removeEventListener('auxclick', recordClick, true);
     };
-  }, [pathname]);
+  }, [pathname, searchRef]);
 
   return null;
 }
