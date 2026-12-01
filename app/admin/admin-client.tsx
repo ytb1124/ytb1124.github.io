@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { PORTFOLIO_API as API } from '../../lib/portfolio-visits';
+import { PortfolioVisits } from './portfolio-visits';
 
-const API = 'https://admin-api.taebin.link';
 const paths = {
   site: 'content/site.json',
   projects: 'content/projects.json',
@@ -104,7 +105,7 @@ export function AdminClient() {
   const [csrf, setCsrf] = useState('');
   const [documents, setDocuments] = useState<Documents | null>(null);
   const [revision, setRevision] = useState('');
-  const [tab, setTab] = useState<'pages' | 'projects' | 'experience' | 'production'>('pages');
+  const [tab, setTab] = useState<'pages' | 'projects' | 'experience' | 'production' | 'visits'>('pages');
   const [assets, setAssets] = useState<Asset[]>([]);
   const [deletions, setDeletions] = useState<string[]>([]);
   const [message, setMessage] = useState('');
@@ -257,7 +258,8 @@ export function AdminClient() {
 
   return <main className="admin-shell">
     <header className="admin-header"><div><p>TAEBIN.LINK</p><h1>Portfolio Admin</h1></div><div><a href="/" target="_blank">사이트 보기</a><button type="button" onClick={logout}>로그아웃</button></div></header>
-    <nav className="admin-tabs">{([['pages','페이지·사진'],['projects','프로젝트'],['experience','경력'],['production','Music Production']] as const).map(([key,label])=><button key={key} className={tab===key?'active':''} onClick={()=>setTab(key)}>{label}</button>)}</nav>
+    <nav className="admin-tabs">{([['pages','페이지·사진'],['projects','프로젝트'],['experience','경력'],['production','Music Production'],['visits','방문 기록']] as const).map(([key,label])=><button key={key} className={tab===key?'active':''} onClick={()=>setTab(key)}>{label}</button>)}</nav>
+    <PortfolioVisits active={tab === 'visits'} open={() => setTab('visits')} />
     {message && <div className="admin-message"><span>{message}</span>{previewKey && <a className="admin-preview-link" href={`/?admin-preview=${previewKey}`} target="_blank" rel="noopener noreferrer">최신 사이트 열기</a>}</div>}
 
     {tab === 'pages' && <div className="admin-panel">
@@ -313,6 +315,6 @@ export function AdminClient() {
       <input className="admin-search" placeholder="행사명 검색" value={activitySearch} onChange={(event)=>setActivitySearch(event.target.value)}/>{activities.map((activity,index)=>({activity,index})).filter(({activity})=>!activityMatches || `${activity.title} ${activity.englishTitle}`.toLowerCase().includes(activityMatches)).map(({activity,index})=><details className="admin-card" key={activity.id}><summary><span>{activity.title}</span><span>{activity.eventType} · {activity.year}</span></summary><div className="admin-card-body"><ButtonRow index={index} length={activities.length} onMove={(direction)=>updateDocument(paths.activities,(doc)=>{const next=move(doc,index,direction);doc.splice(0,doc.length,...next);})} onDelete={()=>{if(confirm('이 행사를 삭제할까요?'))updateDocument(paths.activities,(doc)=>doc.splice(index,1));}}/><div className="admin-columns"><Field label="한국어 행사명" value={activity.title} onChange={(value)=>updateDocument(paths.activities,(doc)=>{doc[index].title=value;})}/><Field label="영문 행사명" value={activity.englishTitle} onChange={(value)=>updateDocument(paths.activities,(doc)=>{doc[index].englishTitle=value;})}/><Field label="행사 분류" value={activity.eventType} onChange={(value)=>updateDocument(paths.activities,(doc)=>{doc[index].eventType=value;})}/><Field label="연도" value={activity.year} onChange={(value)=>updateDocument(paths.activities,(doc)=>{doc[index].year=value;})}/><label className="admin-field"><span>역할</span><select value={activity.role} onChange={(event)=>updateDocument(paths.activities,(doc)=>{doc[index].role=event.target.value;})}><option>Mixing Engineer</option><option>System Engineer</option><option>Technician</option></select></label></div><ImageEditor label="행사 사진" value={activity.image} onChange={(value)=>updateDocument(paths.activities,(doc)=>{doc[index].image=value;})} queueAsset={queueAsset} removeAsset={removeAsset}/></div></details>)}
     </div>}
 
-    <footer className="admin-savebar"><span>{assets.length ? `새 사진 ${assets.length}장 대기 중` : '변경 사항을 확인한 뒤 저장하세요.'}</span><button className="primary" disabled={busy} onClick={save}>{busy?'배포 확인 중…':'저장하고 배포'}</button></footer>
+    {tab !== 'visits' && <footer className="admin-savebar"><span>{assets.length ? `새 사진 ${assets.length}장 대기 중` : '변경 사항을 확인한 뒤 저장하세요.'}</span><button className="primary" disabled={busy} onClick={save}>{busy?'배포 확인 중…':'저장하고 배포'}</button></footer>}
   </main>;
 }

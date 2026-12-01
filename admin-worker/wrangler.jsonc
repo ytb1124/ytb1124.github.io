@@ -8,5 +8,12 @@
   ],
   "kv_namespaces": [
     { "binding": "AUTH_RATE_LIMIT", "id": "ac5856fc13a84423b4dc4be0ef02ad70" }
+  ],
+  "d1_databases": [
+    {
+      "binding": "PORTFOLIO_VISITS",
+      "database_name": "taebin-portfolio-visits",
+      "database_id": "23a2af6e-ff4f-467e-8273-503334f1da80"
+    }
   ]
 }

@@ -39,3 +39,11 @@ The build writes the static site to `dist/client` and creates directory-style ro
 ## Admin
 
 The private editing screen is available at `/admin`. Public content is stored as JSON in `content/`, while the Cloudflare Worker in `admin-worker/` authenticates the administrator and commits approved edits and uploaded images to `main`. Worker credentials are stored only as Cloudflare secrets.
+
+## School links and visit history
+
+`/michigan`, `/mcgill`, `/mit`, `/sfu`, and `/georgiatech` all render the main homepage component and are regenerated together on every GitHub Pages deployment. The school labels and routes come from `content/school-links.json`.
+
+School links start an anonymous, tab-scoped visit. The site records link and button clicks and subsequent page views on the portfolio in the same tab. Attribution expires after 30 minutes without activity. Visit history is available under **방문 기록** in `/admin` and uses Seoul time. While the signed-in admin page is open, new visits show a banner and can also trigger browser notifications after permission is granted.
+
+The visit tables are managed by the admin Worker's D1 migrations. Apply new migrations before deploying changes to that Worker.

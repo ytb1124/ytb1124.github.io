@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ImageLightbox } from './components/image-lightbox';
+import { PortfolioVisitTracker } from './components/portfolio-visit-tracker';
 import './globals.css';
 import './reading.css';
 import './finish.css';
@@ -16,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}<ImageLightbox /></body>
+      <body>{children}<ImageLightbox /><PortfolioVisitTracker /></body>
     </html>
   );
 }

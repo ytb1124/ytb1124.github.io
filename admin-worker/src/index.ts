@@ -1,9 +1,12 @@
+import { readPortfolioVisits, recordPortfolioEvent } from './portfolio-visits';
+
 interface Env {
   ADMIN_USERNAME: string;
   ADMIN_PASSWORD_HASH: string;
   SESSION_SECRET: string;
   GITHUB_TOKEN: string;
   AUTH_RATE_LIMIT: KVNamespace;
+  PORTFOLIO_VISITS: D1Database;
 }
 
 const REPOSITORY = 'ytb1124/ytb1124.github.io';
@@ -173,10 +176,18 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(request) });
     const origin = request.headers.get('Origin');
     if (origin && !ALLOWED_ORIGINS.has(origin)) return json(request, { error: 'Origin not allowed' }, 403);
-    const { pathname } = new URL(request.url);
+    const url = new URL(request.url);
+    const { pathname } = url;
 
     try {
       if (pathname === '/health') return json(request, { ok: true });
+
+      if (pathname === '/portfolio-event' && request.method === 'POST') {
+        if (!origin) return json(request, { error: 'Origin required' }, 403);
+        const recorded = await recordPortfolioEvent(request, env.PORTFOLIO_VISITS);
+        if (!recorded) return json(request, { error: 'Invalid event' }, 400);
+        return new Response(null, { status: 204, headers: corsHeaders(request) });
+      }
 
       if (pathname === '/login' && request.method === 'POST') {
         const ip = clientIp(request);
@@ -203,6 +214,7 @@ export default {
       const session = await readSession(request, env);
       if (!session) return json(request, { error: '로그인이 필요합니다.' }, 401);
       if (pathname === '/session' && request.method === 'GET') return json(request, { authenticated: true, csrf: session.csrf });
+      if (pathname === '/portfolio-visits' && request.method === 'GET') return json(request, await readPortfolioVisits(env.PORTFOLIO_VISITS, url));
       if (request.method !== 'GET' && request.headers.get('X-Admin-CSRF') !== session.csrf) return json(request, { error: '잘못된 요청입니다.' }, 403);
 
       if (pathname === '/content' && request.method === 'GET') return json(request, await loadDocuments(env));
