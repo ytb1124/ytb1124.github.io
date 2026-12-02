@@ -11,5 +11,18 @@
   "corrective-ir-paper": "/reports/corrective-ir-conference-author-translation.pdf",
   "stage-sound-article": "/reports/stage-sound-vol19-author-translation.pdf",
   "sound-manna-app": "https://soundmanna.site/en",
-  "matrix-site": "https://stagematrix.site/en"
+  "matrix-site": "https://stagematrix.site/en",
+  "corrective-ir-paper-ko": "/reports/corrective-ir-paper-ko.pdf",
+  "corrective-ir-technical-report": "/reports/corrective-ir-paper-en.pdf",
+  "stage-sound-article-ko": "/reports/corrective-ir-ssm-vol19-ko.pdf",
+  "sound-xr-report-ko": "/reports/sound-xr-image-renderer-report-ko.pdf",
+  "sound-xr-report": "/reports/sound-xr-image-renderer-report-en.pdf",
+  "l-isa-report-ko": "/reports/l-isa-renderer-report-ko.pdf",
+  "l-isa-report": "/reports/l-isa-renderer-report-en.pdf",
+  "multichannel-report-ko": "/reports/multichannel-ko.pdf",
+  "multichannel-report": "/reports/multichannel-en.pdf",
+  "wan-report-ko": "/reports/wan-ko.pdf",
+  "wan-report": "/reports/wan-en.pdf",
+  "afc-report": "/reports/afc-en.pdf",
+  "afc-report-ko": "/reports/afc-ko.pdf"
 }

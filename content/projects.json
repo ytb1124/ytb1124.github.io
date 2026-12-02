@@ -17,8 +17,8 @@
     "video": "https://www.youtube.com/embed/yETAUxZCYX4?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1",
     "resources": [
       {
-        "href": "/reports/corrective-ir-conference-author-translation.pdf?v=20261127",
-        "hrefKo": "/reports/corrective-ir-paper-ko.pdf?v=20261101-original",
+        "href": "/go/corrective-ir-paper",
+        "hrefKo": "/go/corrective-ir-paper-ko",
         "kind": "paper",
         "label": {
           "en": "Conference paper ↗",
@@ -26,15 +26,15 @@
         }
       },
       {
-        "href": "/reports/corrective-ir-paper-en.pdf",
+        "href": "/go/corrective-ir-technical-report",
         "label": {
           "en": "Technical report ↗",
           "ko": "기술 보고서 (영문) ↗"
         }
       },
       {
-        "href": "/reports/stage-sound-vol19-author-translation.pdf?v=20261127",
-        "hrefKo": "/reports/corrective-ir-ssm-vol19-ko.pdf?v=20261101-original",
+        "href": "/go/stage-sound-article",
+        "hrefKo": "/go/stage-sound-article-ko",
         "kind": "article",
         "label": {
           "en": "Magazine article ↗",
@@ -104,7 +104,7 @@
     "status": "Listening study",
     "resources": [
       {
-        "href": "/reports/room-correction-listening-study-en.pdf?v=20261127",
+        "href": "/go/room-correction-paper",
         "label": {
           "en": "Read paper",
           "ko": "영문 논문 읽기"
@@ -166,28 +166,28 @@
         }
       },
       {
-        "href": "/reports/sound-xr-image-renderer-report-ko.pdf",
+        "href": "/go/sound-xr-report-ko",
         "label": {
           "en": "Sound xR report (Korean) ↗",
           "ko": "Sound xR 보고서 · 한국어 ↗"
         }
       },
       {
-        "href": "/reports/sound-xr-image-renderer-report-en.pdf",
+        "href": "/go/sound-xr-report",
         "label": {
           "en": "Sound xR report (English) ↗",
           "ko": "Sound xR 보고서 · 영어 ↗"
         }
       },
       {
-        "href": "/reports/l-isa-renderer-report-ko.pdf",
+        "href": "/go/l-isa-report-ko",
         "label": {
           "en": "L-ISA Studio report (Korean) ↗",
           "ko": "L-ISA Studio 보고서 · 한국어 ↗"
         }
       },
       {
-        "href": "/reports/l-isa-renderer-report-en.pdf?v=20261127",
+        "href": "/go/l-isa-report",
         "label": {
           "en": "L-ISA Studio report (English) ↗",
           "ko": "L-ISA Studio 보고서 · 영어 ↗"
@@ -259,8 +259,8 @@
       "/framer/projects/multicannel-mixing-system/02.jpeg"
     ],
     "reports": {
-      "ko": "/reports/multichannel-ko.pdf",
-      "en": "/reports/multichannel-en.pdf"
+      "ko": "/go/multichannel-report-ko",
+      "en": "/go/multichannel-report"
     },
     "body": [
       "I tested whether speaker placement and console routing could align the perceived direction of sound with what the audience sees on stage.",
@@ -288,8 +288,8 @@
       "/framer/projects/wan-audio-transmission/01.jpeg"
     ],
     "reports": {
-      "ko": "/reports/wan-ko.pdf",
-      "en": "/reports/wan-en.pdf"
+      "ko": "/go/wan-report-ko",
+      "en": "/go/wan-report"
     },
     "body": [
       "I tested real-time multichannel audio transmission between two remote DAWs for recording, mixing, and performance.",

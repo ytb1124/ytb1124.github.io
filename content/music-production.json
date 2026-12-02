@@ -44,8 +44,8 @@
           "ko": "YouTube에서 공연 보기 →"
         },
         "reports": {
-          "en": "/reports/afc-en.pdf",
-          "ko": "/reports/afc-ko.pdf"
+          "en": "/go/afc-report",
+          "ko": "/go/afc-report-ko"
         },
         "reportLabel": {
           "en": "Open the field case study →",
