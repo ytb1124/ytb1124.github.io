@@ -38,3 +38,4 @@ next-env.d.ts
 /work/
 /public/image-previews/
 /app/data/generated-image-previews.json
+/app/data/generated-cv-links.json

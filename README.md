@@ -8,7 +8,7 @@ Text, links, project metadata, and image paths live in the JSON files under `con
 
 Set `hidden: true` on a project in `content/projects.json` to exclude it from public listings and both language versions of its detail page while retaining its source content.
 
-The CV has one public address: https://taebin.link/cv.pdf (Word: https://taebin.link/cv.docx). Use only these links anywhere you share the CV. To update it, edit `content/taebin-yoo-cv.docx`, export it to PDF, check the PDF, and save it over `public/cv.pdf`. The build publishes the Word file from `content/taebin-yoo-cv.docx` as `/cv.docx`, and copies the PDF to the older dated addresses under `/reports/` so old links also show the latest version. GitHub Pages may serve the previous file for up to 10 minutes after a deploy.
+Share the CV at https://taebin.link/cv.pdf or https://taebin.link/cv.docx. For a content update, edit `content/taebin-yoo-cv.docx`, export it to `public/cv.pdf`, and publish the two files together. The build also serves the CV at its older addresses under `/reports/`. Links on the site include a version derived from the file, so updated CVs use a fresh cache entry. A browser that already opened an unversioned address may cache the file for up to four hours.
 
 The English single-page portfolio is available at `/simple`. Its layout lives in `app/simple/`; its copy reads the same content as the main site rather than maintaining a separate draft:
 
@@ -34,7 +34,7 @@ npm run dev
 npm run build
 ```
 
-The build writes the static site to `dist/client` and creates directory-style route copies for GitHub Pages. The included workflow deploys that directory whenever `main` is updated.
+The build writes the static site to `dist/client` and creates directory-style route copies for GitHub Pages. GitHub Actions checks that the run matches the current `main` commit before building and again before publishing. To redeploy the current version manually, use **Run workflow** from `main`. The public [version file](https://taebin.link/version.json) records the deployed commit.
 
 ## Admin
 

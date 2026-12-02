@@ -6,11 +6,12 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "predev": "npm run prepare:images",
+    "predev": "npm run prepare:assets",
     "dev": "vinext dev",
-    "prebuild": "npm run prepare:images",
+    "prebuild": "npm run prepare:assets",
     "build": "vinext build && node scripts/prepare-github-pages.mjs && node scripts/prepare-go-links.mjs && npm run validate:simple",
     "prepare:images": "node scripts/prepare-image-previews.mjs",
+    "prepare:assets": "npm run prepare:images && node scripts/prepare-cv-links.mjs",
     "validate:simple": "node scripts/validate-simple-content.mjs",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",

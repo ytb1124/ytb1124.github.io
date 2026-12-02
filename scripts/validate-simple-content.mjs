@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -102,7 +103,11 @@ for (const prefix of ['', 'ko/']) {
 }
 copied(production.studio.albumTitle, 'music-production');
 copied(production.studio.note.en, 'music-production');
-assert.ok(simple.links.includes(site.socials.cv), 'CV link must use the original CV');
+for (const key of ['cv', 'cvWord']) {
+  const path = site.socials[key];
+  const hash = createHash('sha256').update(readFileSync(join(root, path))).digest('hex');
+  assert.ok(simple.links.includes(`${path}?v=${hash.slice(0, 16)}`), `CV link must match the published ${path}`);
+}
 assert.ok(simple.links.includes(production.studio.playlistUrl), 'Album link must match');
 assert.ok(simple.links.includes(production.mixing.playlistUrl), 'Mixing playlist must match');
 for (const href of simple.links.filter(link => link.startsWith('/'))) {

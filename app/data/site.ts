@@ -1,5 +1,6 @@
 import projectsDocument from '../../content/projects.json';
 import siteDocument from '../../content/site.json';
+import cvLinks from './generated-cv-links.json';
 
 export type Locale = 'en' | 'ko';
 export type ProjectResource = { href: string; hrefKo?: string; label: { en: string; ko: string }; localized?: boolean; kind?: 'paper' | 'article' };
@@ -92,7 +93,11 @@ const sections = (siteDocument.sections as SiteSectionDocument[]).map(({ project
   projects: projectSlugs.map((slug) => allProjects.find((project) => project.slug === slug)).filter(Boolean) as Project[],
 }));
 
-export const site = { ...siteDocument, sections } as unknown as SiteData;
+export const site = {
+  ...siteDocument,
+  socials: { ...siteDocument.socials, ...cvLinks },
+  sections,
+} as unknown as SiteData;
 
 export const catalogProjects = [...new Map(sections.flatMap(section => section.projects).map(project => [project.slug, project])).values()];
 
