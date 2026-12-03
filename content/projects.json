@@ -79,7 +79,21 @@
         "ko": "Python으로 IR 정렬과 필터 생성을, Max/MSP와 Convology XT로 실시간 처리를 했습니다. Python 코드 작성에는 AI의 도움을 받았습니다."
       }
     },
-    "imageKo": "/images/projects/corrective-ir-thumbnail-ko.png"
+    "imageKo": "/images/projects/corrective-ir-thumbnail-ko.png",
+    "highlights": {
+      "en": [
+        "When speakers reproduce another hall’s impulse response, the venue adds its own reflections.",
+        "Aimed to match the target hall’s early reflections with a compensation filter for each speaker.",
+        "Designed six FIR filters in Python from measured speaker paths and built a Max/MSP convolver.",
+        "In live performance, the filters improved the perceived match to the target hall’s acoustics."
+      ],
+      "ko": [
+        "스피커로 다른 홀의 임펄스 응답을 재생하면, 현재 공연장의 반사음이 그 위에 더해집니다.",
+        "스피커마다 보정 필터를 적용해 목표 홀의 초기 반사음에 맞추는 것을 목표로 했습니다.",
+        "측정한 스피커 경로로 Python에서 FIR 필터 6개를 설계하고, Max/MSP 컨볼버를 만들었습니다.",
+        "실제 공연에서 필터를 적용하자 목표 홀의 음향에 더 가깝게 들렸습니다."
+      ]
+    }
   },
   {
     "slug": "room-correction-listening-study",
@@ -142,7 +156,21 @@
         "ko": "P08(H열 18번)에 놓은 측정 마이크."
       }
     ],
-    "galleryPosition": "intro"
+    "galleryPosition": "intro",
+    "highlights": {
+      "en": [
+        "When a filter is tuned at the center seat, its effect varies with the room response at other seats.",
+        "Expected the early-to-late energy ratio (C20) to predict changes in similarity to the target hall.",
+        "In a headphone test, listeners rated each seat’s match to the target hall with and without correction.",
+        "Mean rating changes followed the predicted order. Next, test signed C20 error and early spectra."
+      ],
+      "ko": [
+        "가운데 좌석에 맞춘 필터는 다른 좌석의 룸 응답에 따라 효과가 달라집니다.",
+        "초기·후기 에너지 비(C20)로 목표 홀과의 유사도 변화를 예측할 수 있다고 보았습니다.",
+        "헤드폰 청취 실험에서 참가자들이 보정 전후로 각 좌석이 목표 홀과 얼마나 비슷한지 평가했습니다.",
+        "평균 평가 변화는 예측한 순서를 따랐습니다. 다음에는 부호가 있는 C20 오차와 초기 스펙트럼을 검증합니다."
+      ]
+    }
   },
   {
     "slug": "spatial-renderer-system-identification",
@@ -345,6 +373,20 @@
         "en": "I used Max/MSP and recorded drum audio samples. I used AI to gather information about Max/MSP objects.",
         "ko": "Max/MSP와 녹음된 드럼 오디오 샘플을 사용했습니다. Max/MSP Object 정보 수집에 AI를 사용했습니다."
       }
+    },
+    "highlights": {
+      "en": [
+        "An electronic kit’s response to soft and hard strokes can differ from what a drummer expects.",
+        "Set out to match the kit’s dynamic response to one drummer’s touch.",
+        "Built a Max/MSP module and tuned the snare and ride sounds for different stroke strengths.",
+        "The drummer said it was easier to play each phrase with the dynamics they intended onstage."
+      ],
+      "ko": [
+        "전자드럼은 약하게, 세게 칠 때의 반응이 연주자가 기대한 것과 다를 수 있습니다.",
+        "한 드러머의 터치에 맞게 드럼의 셈여림 반응을 맞추는 것을 목표로 했습니다.",
+        "Max/MSP 모듈을 만들고, 타격 세기에 따라 스네어와 라이드 소리를 조정했습니다.",
+        "드러머는 무대에서 의도한 셈여림으로 각 프레이즈를 연주하기가 더 쉬워졌다고 말했습니다."
+      ]
     }
   },
   {
@@ -627,7 +669,25 @@
         "ko": "단서 비교 — 두 소리를 듣고 차이와 느낀 단서를 표시합니다. 참여자의 응답이 아닌, 응답 전 연습 화면입니다.",
         "en": "Cue comparison — listen to two sounds and describe their differences. This is the unanswered practice screen, not a participant result."
       }
-    ]
+    ],
+    "highlights": {
+      "en": [
+        "In the same song, one cochlear implant user may follow the beat while another follows the melody.",
+        "Aimed to help each listener discover which cues they rely on, such as rhythm, pitch or loudness.",
+        "Built an online ensemble room where listeners solo instruments, compare clips and mark audible cues.",
+        "The “Happy Birthday” prototype gives each listener a cue report. Testing with implant users is planned."
+      ],
+      "ko": [
+        "같은 노래에서도 어떤 인공와우 사용자는 박자를, 다른 사용자는 멜로디를 따라갑니다.",
+        "각자 리듬, 음높이, 크기 중 어떤 단서에 기대는지 스스로 알아가도록 돕는 것을 목표로 했습니다.",
+        "악기를 하나씩 들어 보고, 클립을 비교하고, 들리는 단서를 표시하는 온라인 앙상블 룸을 만들었습니다.",
+        "‘생일 축하합니다’ 시제품은 청취자마다 단서 리포트를 보여 줍니다. 인공와우 사용자 테스트를 준비하고 있습니다."
+      ]
+    },
+    "shortTitle": {
+      "en": "Sound Manna (CI Music App)",
+      "ko": "소리와 만나 (인공와우 음악 앱)"
+    }
   },
   {
     "slug": "ponte",

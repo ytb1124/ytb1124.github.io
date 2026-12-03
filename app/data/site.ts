@@ -28,6 +28,8 @@ export type Project = {
   repository?: string;
   sources?: { label: string; href: string }[];
   ongoing?: boolean;
+  highlights?: Record<Locale, string[]>;
+  shortTitle?: Record<Locale, string>;
   progress?: { label: Record<Locale, string>; state: 'done' | 'in-progress' | 'planned'; detail: Record<Locale, string> }[];
   contribution?: Record<'problem' | 'design' | 'analysis' | 'tools', Record<Locale, string>>;
   status?: 'Listening study' | 'Measured study' | 'Working prototype' | 'Research concept' | 'Field experiment' | 'Technical experiment';

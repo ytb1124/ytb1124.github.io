@@ -14,7 +14,7 @@ export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
   title: `${site.name} / ${site.home.role}`,
-  description: site.home.intro,
+  description: site.home.intro.join(" "),
   alternates: { canonical: 'https://taebin.link/simple' },
 };
 
@@ -61,7 +61,7 @@ export default function SimplePage() {
           <div className="simple-hero-copy">
             <h1 id="hero-heading">{site.name}</h1>
             <p className="simple-role-line">{site.home.role}</p>
-            <p className="simple-intro">{site.home.intro}</p>
+            <p className="simple-intro">{site.home.intro.join(" ")}</p>
             <ul className="simple-links simple-intro-links"><li><a href={site.contact.emailHref}>Email <span aria-hidden="true">↗</span></a></li><li><ResourceLink href="https://github.com/ytb1124">GitHub</ResourceLink></li><li><ResourceLink href={site.socials.cv}>CV (PDF)</ResourceLink></li><li><ResourceLink href="https://taebin.link/">Full website · taebin.link</ResourceLink></li></ul>
           </div>
           <Image className="simple-portrait" src={site.assets.homePortrait} alt={site.name} width={300} height={400} priority data-no-lightbox />

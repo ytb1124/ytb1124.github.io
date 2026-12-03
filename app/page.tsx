@@ -1,6 +1,8 @@
 import Image from 'next/image';
-import { PageShell, ProjectCard } from './components/site';
-import { HeroShader } from './components/hero-shader';
+import { PageShell } from './components/site';
+import { FitToLines } from './components/fit-to-lines';
+import { StrandProject } from './components/strand-project';
+import { WaterShader } from './components/water-shader';
 import { allProjects, Locale, localizedPath, site } from './data/site';
 import narrative from '../content/home-narrative.json';
 import './home.css';
@@ -11,23 +13,28 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
   return (
     <PageShell locale={locale} path="/">
       <section className="home-hero">
-        <HeroShader />
-        <h1>{home.hero.split('\n').map(line => <span key={line}>{line}</span>)}</h1>
-        <p className="hero-caption"><span>{home.role}</span><span aria-hidden="true">·</span><a href={site.socials.cv} target="_blank" rel="noopener noreferrer">{locale === 'ko' ? '이력서 보기 ↗' : 'View CV ↗'}</a></p>
+        <WaterShader />
+        <h1 lang="en">{home.hero.split('\n').map(line => <span key={line}>{line}</span>)}</h1>
         <a className="hero-orb" href="#at-a-glance" aria-label={locale === 'ko' ? '짧은 소개 보기' : 'A little about me'} />
       </section>
       <section className="home-brief" id="at-a-glance" aria-labelledby="home-intro-title">
-        <div>
+        <div className="home-brief-portrait">
+          <Image
+            src={site.assets.homePortrait}
+            alt={locale === 'ko' ? '유태빈' : 'Taebin Yoo'}
+            width={720}
+            height={960}
+            loading="lazy"
+          />
+        </div>
+        <FitToLines className="home-brief-copy">
           <h2 id="home-intro-title">{locale === 'ko' ? '유태빈' : site.name}</h2>
           <p className="home-brief-role">{home.role}</p>
-        </div>
-        <div className="home-brief-copy">
-          <p>{home.intro}</p>
+          <p>{home.intro.map((phrase, index) => <span key={phrase}>{index > 0 && ' '}<span className="home-brief-phrase">{phrase}</span></span>)}</p>
           <div className="home-brief-bottom">
-            <span>{copy.experience}</span>
             <a href={localizedPath(locale, '/profile')}>{copy.aboutLink}</a>
           </div>
-        </div>
+        </FitToLines>
       </section>
 
       <section className="home-inquiry home-research" aria-labelledby="home-projects-title">
@@ -35,7 +42,6 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
           <a href={localizedPath(locale, '/projects')}>{locale === 'ko' ? '모든 프로젝트 보기 →' : 'View All Projects →'}</a>
           <h2 id="home-projects-title">{locale === 'ko' ? '연구와 프로젝트' : 'Research & Projects'}</h2>
         </div>
-        <p className="home-featured-intro">{copy.workIntro}</p>
         <ol className="home-inquiry-path">
           {copy.steps.map((step, index) => (
             <li key={step.title}>
@@ -43,43 +49,19 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
               <p className="home-inquiry-focus">{step.focus}</p>
               <h3>{step.title}</h3>
               <h4>{step.question}</h4>
-              <p className="home-inquiry-body">{step.body}</p>
               <div className="home-strand-projects">
-                {step.links.map(link => allProjects.find(project => project.slug === link.slug)).filter(project => project !== undefined).map(project => <ProjectCard key={project.slug} project={project} locale={locale} compact />)}
+                {step.links.map(link => allProjects.find(project => project.slug === link.slug)).filter(project => project !== undefined).map(project => <StrandProject key={project.slug} project={project} locale={locale} />)}
               </div>
             </li>
           ))}
         </ol>
-        <div className="home-next">
-          <span>{copy.nextLabel}</span>
-          <p>{copy.next}</p>
-          <a href={`${localizedPath(locale, '/profile')}#next`}>{copy.nextLink} <span aria-hidden="true">→</span></a>
-        </div>
-        <p className="research-motto">Unity without Uniformity.</p>
-        <p className="research-motto-copy"><span>Different ways of experiencing and expressing music.</span><span>One shared musical experience.</span></p>
       </section>
 
       <section className="home-closing" aria-labelledby="home-story-title">
         <div className="home-story">
-          <div className="home-story-image">
-            <Image
-              src={site.assets.homePortrait}
-              alt={locale === 'ko' ? '유태빈' : 'Taebin Yoo'}
-              width={720}
-              height={960}
-              loading="eager"
-              fetchPriority="low"
-            />
-          </div>
           <div className="home-story-copy">
             <h2 id="home-story-title">{home.quote.split('\n').filter(Boolean).map((line, index) => <span key={index}>{line}</span>)}</h2>
-            <p>{copy.story}</p>
-            <a className="home-inline-link" href={localizedPath(locale, '/profile')}>{copy.storyLink}</a>
           </div>
-        </div>
-        <div className="home-contact">
-          <div><h3>{copy.contactTitle}</h3><p>{copy.contactCopy}</p></div>
-          <div className="home-contact-links"><a className="home-email" href={site.contact.emailHref}>{site.contact.email}</a><a className="home-inline-link" href={localizedPath(locale, '/contact')}>{copy.contactLink}</a></div>
         </div>
       </section>
     </PageShell>

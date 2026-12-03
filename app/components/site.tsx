@@ -1,19 +1,21 @@
 'use client';
 
 import { PortfolioImage } from './portfolio-image';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { projectSummaries } from '../data/project-summaries';
 import { getProjectImage, getProjectSummary, Locale, localizedPath, Project, site, projectStatusLabel } from '../data/site';
 
-const navigation = [
+type NavItem = { label: string; koreanLabel: string; path: string; shortLabel?: string; footerOnly?: boolean; external?: boolean };
+
+const navigation: NavItem[] = [
   { label: 'About', koreanLabel: '소개', path: '/profile' },
   { label: 'Projects', koreanLabel: '프로젝트', path: '/projects' },
   { label: 'Publications', shortLabel: 'Papers', koreanLabel: '논문·발표', path: '/publications' },
   { label: 'Music', koreanLabel: '음악', path: '/music-production' },
   { label: 'Experience', koreanLabel: '경력', path: '/experience' },
-  // Email already closes the home page and the footer, so Contact stays out of the header.
+  // Email sits in the footer, so Contact stays out of the header.
   { label: 'Contact', koreanLabel: '연락처', path: '/contact', footerOnly: true },
-  { label: 'CV ↗', koreanLabel: 'CV ↗', path: site.socials.cv, external: true },
+  { label: 'CV', koreanLabel: 'CV', path: site.socials.cv, external: true },
 ];
 
 const koreanCategories: Record<string, string> = {
@@ -28,17 +30,35 @@ const koreanCategories: Record<string, string> = {
 
 export function Header({ locale, path = '/' }: { locale: Locale; path?: string }) {
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 40);
+    // --header-fade lets the home header darken gradually instead of switching at 40px.
+    const update = () => {
+      setScrolled(window.scrollY > 40);
+      headerRef.current?.style.setProperty('--header-fade', String(Math.min(1, window.scrollY / (window.innerHeight * .7))));
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
   const englishPath = path || '/';
   const koreanPath = `/ko${englishPath === '/' ? '/' : englishPath}`;
+  // Switching language keeps the reader at the same section.
+  const keepHash = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!window.location.hash) return;
+    event.preventDefault();
+    window.location.assign(event.currentTarget.pathname + window.location.hash);
+  };
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
-      <a className="brand" href={localizedPath(locale, '/')}>{locale==='ko'?'유태빈':site.name}</a>
+    <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="brand-group">
+        <a className="brand" href={localizedPath(locale, '/')}>{locale==='ko'?'유태빈':site.name}</a>
+        <nav className="language-toggle" aria-label={locale === 'ko' ? '언어 선택' : 'Language'}>
+          <a href={englishPath} lang="en" hrefLang="en" aria-current={locale === 'en' ? 'true' : undefined} onClick={keepHash}>EN</a>
+          <span aria-hidden="true">·</span>
+          <a href={koreanPath} lang="ko" hrefLang="ko" aria-current={locale === 'ko' ? 'true' : undefined} onClick={keepHash}>KO</a>
+        </nav>
+      </div>
       <nav className="desktop-nav" aria-label={locale === 'ko' ? '주요 메뉴' : 'Primary navigation'}>
         {navigation.filter(item => !item.external && !item.footerOnly).map(item=>{
           const active = path === item.path || path?.startsWith(`${item.path}/`);
@@ -46,18 +66,7 @@ export function Header({ locale, path = '/' }: { locale: Locale; path?: string }
         })}
       </nav>
       <div className="header-actions">
-        <label className="language-picker">
-          <span className="sr-only">{locale === 'ko' ? '언어 선택' : 'Select language'}</span>
-          <select aria-label={locale === 'ko' ? '언어 선택' : 'Select language'} value={locale} onChange={(event) => {
-            const currentUrl = new URL(document.URL);
-            const destination = new URL(event.target.value === 'ko' ? koreanPath : englishPath, currentUrl);
-            destination.hash = currentUrl.hash;
-            window.location.assign(destination.href);
-          }}>
-            <option value="en">{locale === 'ko' ? '영어' : 'English'}</option>
-            <option value="ko">{locale === 'ko' ? '한국어' : 'Korean'}</option>
-          </select>
-        </label>
+        <a className="header-cv" href={site.socials.cv} target="_blank" rel="noopener noreferrer">CV</a>
       </div>
     </header>
   );
@@ -73,6 +82,7 @@ export function Footer({ locale }: { locale: Locale }) {
         </nav>
         <div className="footer-socials">
           <span className="footer-label">{locale === 'ko' ? '소셜 미디어' : 'Socials'}</span>
+          <a href={site.contact.emailHref}>{locale === 'ko' ? '이메일' : 'Email'}</a>
           <a href={site.socials.instagram}>Instagram</a>
           <a href={site.socials.linkedin}>LinkedIn</a>
         </div>

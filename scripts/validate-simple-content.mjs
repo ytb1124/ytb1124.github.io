@@ -38,7 +38,7 @@ function copied(text, originalRoute) {
 }
 
 copied(site.name, '');
-copied(site.home.intro, '');
+copied(site.home.intro.join(' '), '');
 copied(site.pageContent.en.contact.location, 'contact');
 copied(site.pageContent.en.contact.intro, 'contact');
 copied(site.contact.email, 'contact');

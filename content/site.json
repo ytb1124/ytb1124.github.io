@@ -32,20 +32,20 @@
   ],
   "home": {
     "hero": "Why was I born?\nWho am I?\nWhat will I have to do?",
-    "intro": "I’m Taebin Yoo, a live sound engineer. Mixing shows made me curious about how people at the same performance hear and play differently. I build and test audio tools around those differences.",
+    "intro": ["I design music technology", "that adapts to how each of us", "experiences and expresses music,", "and brings us together."],
     "credentials": "DIMA · Department of Audio Production\nNational Technical Qualification for Theatrical Arts (Audio, Level 3) · Ministry of Culture, Sports and Tourism\nOutstanding Paper Presentation Award · The 5th Electroacoustics & Stage Sound Conference, The Acoustical Society of Korea",
     "role": "Music Technology & Sound Engineer",
     "disciplines": "Immersive Audio · Music Technology",
-    "quote": "That's why I was born.\n\nTo experience whatever I can imagine\n\n—slowly, but steadily.",
+    "quote": "That's why I was born.\n\nTo help us share who we are through music, each in our own way.\n\n— Unity without Uniformity.",
     "quoteEnd": ""
   },
   "koreanHome": {
     "hero": "Why was I born?\nWho am I?\nWhat will I have to do?",
-    "intro": "라이브 사운드 엔지니어 유태빈입니다. 공연을 믹싱하면서 같은 무대에서도 사람마다 다르게 듣고 연주한다는 점에 관심을 갖게 됐습니다. 그 차이에 맞춰 음향 도구를 만들고 시험합니다.",
+    "intro": ["각자 음악을 경험하고 표현하는 방식에 맞춰,", "사람들을 이어 주는 음악 기술을 설계합니다."],
     "credentials": "동아방송예술대학교 음향제작학과\n문화체육관광부 무대예술전문인 무대음향 3급\n한국음향학회 제5회 전기음향&무대음향 학술대회 우수발표상",
     "role": "Music Technology & Sound Engineer",
     "disciplines": "Immersive Audio · Music Technology",
-    "quote": "그래서 제가 태어난 것만 같아요.\n\n제가 상상할 수 있는 \n모든 것을 경험하기 위해서요.\n\n천천히, 그러나 꾸준히요!",
+    "quote": "그래서 제가 태어난 것만 같아요.\n\n음악을 통해, 각자의 방식으로 서로의 모습을 나눌 수 있도록요.\n\n— Unity without Uniformity.",
     "quoteEnd": ""
   },
   "profile": {
@@ -178,8 +178,8 @@
       "number": "01.",
       "title": "Immersive Audio",
       "koreanTitle": "이머시브 오디오",
-      "question": "How can sound change our sense of space?",
-      "koreanQuestion": "소리는 우리가 공간을 느끼는 방식을 어떻게 바꿀 수 있을까?",
+      "question": "How can we experience sound fully?",
+      "koreanQuestion": "소리를 어떻게 온전히 경험할 수 있을까?",
       "projectSlugs": [
         "corrective-impulse-response",
         "room-correction-listening-study"
@@ -187,10 +187,10 @@
     },
     {
       "number": "02.",
-      "title": "Musical Expression",
-      "koreanTitle": "음악적 표현",
-      "question": "How can instruments help musicians express themselves?",
-      "koreanQuestion": "악기는 연주자가 자신의 음악을 표현하는 데 어떤 도움을 줄 수 있을까?",
+      "title": "Adaptive Expression",
+      "koreanTitle": "적응형 표현",
+      "question": "How can we express our individuality?",
+      "koreanQuestion": "각자의 개성을 어떻게 표현할 수 있을까?",
       "projectSlugs": [
         "electronic-drums"
       ]
@@ -199,8 +199,8 @@
       "number": "03.",
       "title": "Musical Participation",
       "koreanTitle": "음악적 참여",
-      "question": "How can we enjoy music together when we hear it differently?",
-      "koreanQuestion": "음악이 저마다 다르게 들려도 어떻게 함께 즐길 수 있을까?",
+      "question": "How can we be different, yet together?",
+      "koreanQuestion": "서로 다르면서도 어떻게 함께할 수 있을까?",
       "projectSlugs": [
         "sound-manna"
       ]
@@ -279,7 +279,7 @@
         "progressionTitle": "How my questions have grown",
         "stages": [
           "Immersive Audio",
-          "Musical Expression",
+          "Adaptive Expression",
           "Musical Participation"
         ]
       },
@@ -369,7 +369,7 @@
         "progressionTitle": "질문은 이렇게 이어졌습니다",
         "stages": [
           "이머시브 오디오",
-          "음악적 표현",
+          "적응형 표현",
           "음악적 참여"
         ]
       },

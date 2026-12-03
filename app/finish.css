@@ -293,8 +293,8 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
    project lists and their dividers line up even when one body runs longer. */
 .site-frame .home-inquiry-marker > span { font-size: 12px; }
 @media (min-width: 761px) {
-  .site-frame .home-research .home-inquiry-path { grid-template-rows: repeat(6, auto); column-gap: 56px; row-gap: 0; }
-  .site-frame .home-research .home-inquiry-path > li { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .site-frame .home-research .home-inquiry-path { grid-template-rows: repeat(5, auto); column-gap: 56px; row-gap: 0; }
+  .site-frame .home-research .home-inquiry-path > li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   .site-frame .home-research .home-inquiry-focus { margin: 24px 0 6px; }
   .site-frame .home-research .home-inquiry-path > li > h3 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 29px); line-height: 1.2; }
   .site-frame .home-research .home-inquiry-path > li > h4 { min-height: 0; margin: 0 0 16px; font-size: 17px; line-height: 1.45; }
@@ -422,3 +422,258 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 @media (max-width: 760px) {
   .site-frame .home-next { grid-template-columns: 1fr; margin-top: 40px; }
 }
+
+/* Home hero: fade into the page colour at the bottom so the next section
+   feels like a continuation and the eye is pulled downward. */
+.site-frame .home-hero:after {
+  background:
+    radial-gradient(ellipse 42% 26% at 50% 52%, rgba(10, 10, 9, .55), rgba(10, 10, 9, .25) 55%, rgba(10, 10, 9, 0) 100%),
+    linear-gradient(180deg,
+    rgba(10, 10, 9, .82) 0%,
+    rgba(10, 10, 9, .5) 10%,
+    rgba(10, 10, 9, 0) 22%,
+    rgba(10, 10, 9, 0) 80%,
+    rgba(10, 10, 9, .7) 93%,
+    #0a0a09 100%);
+}
+
+/* Water hero: dark slate behind the canvas until the first frame draws. */
+.site-frame .home-hero { background: #141b22; }
+
+.site-frame .home-hero h1 { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 24px rgba(0, 0, 0, .45); }
+.site-frame .home-hero .hero-caption { text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+
+/* Role and CV link sit under the name at the top left instead of under the hero questions. */
+.site-frame .home-hero > .hero-caption {
+  top: calc(var(--header-height, 80px) - 18px); bottom: auto; left: 0; width: auto;
+  justify-content: flex-start; padding: 0 var(--gutter);
+  color: rgba(236, 235, 230, .78); font-size: 12px; letter-spacing: 0;
+}
+@media (max-width: 760px) {
+  .site-frame .home-hero > .hero-caption { top: calc(var(--header-height, 100px) + 4px); }
+}
+
+/* Hero questions in the site's heading serif instead of Jersey. */
+.site-frame.site-frame .home-hero :is(h1, h1 span) {
+  font-family: var(--heading-font) !important;
+  font-weight: 700; font-synthesis: none;
+  font-size: clamp(26px, 2.7vw, 42px); line-height: 1.28; letter-spacing: -.01em;
+}
+
+/* Home header: background fades in with scroll distance rather than snapping on. */
+.site-frame.is-home .site-header,
+.site-frame.is-home .site-header:is(.is-scrolled, :not(.is-scrolled)) {
+  background: rgba(8, 8, 8, calc(.88 * var(--header-fade, 0)));
+  backdrop-filter: blur(calc(14px * var(--header-fade, 0)));
+  -webkit-backdrop-filter: blur(calc(14px * var(--header-fade, 0)));
+  transition: none;
+}
+
+.site-frame .home-hero + .home-brief { border-top: 0; }
+
+/* Pinned water: the hero stays put and the page slides over it. The first
+   section is a dark frosted panel, so the water still moves behind it. */
+.site-frame.is-home main > .home-hero { position: sticky; top: 0; z-index: 0; }
+.site-frame.is-home main > section:not(.home-hero) { position: relative; z-index: 1; }
+.site-frame.is-home main > .home-brief {
+  background: rgba(10, 10, 9, .58);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+  backdrop-filter: blur(22px) saturate(1.1);
+  border-top: 1px solid rgba(236, 235, 230, .08);
+}
+/* `hidden` turns html/body into scroll containers and breaks sticky; `clip` still stops sideways scroll. */
+html, body { overflow-x: clip; }
+
+/* Header actions: an outlined CV button and a two-letter language toggle. */
+.site-frame .header-actions { gap: 20px; }
+.site-frame .header-cv {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 14px;
+  border: 1px solid rgba(236, 235, 230, .45); border-radius: 999px;
+  font-family: var(--text-font); font-size: 13px; line-height: 1; color: var(--ink);
+  transition: background-color .2s, border-color .2s;
+}
+.site-frame .header-cv:hover { background: rgba(236, 235, 230, .1); border-color: var(--ink); }
+.site-frame .language-toggle { display: flex; align-items: center; gap: 6px; font-family: var(--text-font); font-size: 12px; }
+.site-frame .language-toggle a { color: var(--muted); }
+.site-frame .language-toggle a[aria-current] { color: var(--ink); }
+.site-frame .language-toggle a:hover { color: var(--ink); }
+.site-frame .language-toggle span { color: rgba(236, 235, 230, .35); }
+@media (max-width: 760px) {
+  .site-frame .header-actions { gap: 14px; }
+  .site-frame .header-cv { min-height: 30px; padding: 0 12px; font-size: 12px; }
+}
+
+/* CV sits beside the name; the brand group takes over the brand's auto margin. */
+.site-frame .brand-group { display: flex; align-items: center; gap: 14px; margin-right: auto; }
+.site-frame .brand-group .brand { margin-right: 0; }
+.site-frame .header-cv { min-height: 28px; padding: 0 12px; font-size: 12px; }
+.site-frame .header-cv { border: 0; padding: 0 4px; }
+.site-frame .header-cv:hover { background: none; text-decoration: underline; text-underline-offset: 4px; }
+/* CV reads as a quiet note on the name's baseline rather than a button. */
+.site-frame .brand-group { align-items: baseline; gap: 16px; }
+.site-frame .brand-group .brand { align-self: baseline; }
+.site-frame .header-cv { min-height: 0; padding: 0; font-size: 13px; letter-spacing: .01em; color: var(--soft); }
+.site-frame .header-cv:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  .site-frame .brand-group { gap: 12px; }
+  .site-frame .header-cv { font-size: 12px; }
+}
+/* Language toggle beside the name, CV at the right end. */
+.site-frame .brand-group .language-toggle { align-self: baseline; font-size: 12px; }
+.site-frame .header-actions .header-cv { font-size: 13px; }
+
+/* Header rhythm: CV matches the menu's size and colour, sits a double gap
+   after the last menu item, and the right edge mirrors the left gutter. */
+.site-frame .site-header .header-actions { padding: 0; margin-left: 32px; }
+.site-frame .site-header .header-actions .header-cv { font-size: 13px; color: var(--ink); }
+.site-frame .site-header .header-actions .header-cv:hover { color: var(--ink); opacity: .72; text-decoration: none; }
+.site-frame .brand-group { gap: 14px; }
+.site-frame .brand-group .language-toggle { gap: 5px; font-size: 12px; }
+@media (max-width: 760px) {
+  .site-frame .site-header .header-actions { margin-left: auto; }
+  .site-frame .site-header .header-actions .header-cv { font-size: 13px; }
+  .site-frame .brand-group { gap: 12px; }
+}
+
+/* Equal spacing across the menu and CV. Short Korean labels were being
+   centred in 44px boxes, which made the gaps uneven. */
+.site-frame { --nav-gap: 28px; }
+@media (min-width: 761px) and (max-width: 1100px) { .site-frame { --nav-gap: 20px; } }
+@media (min-width: 761px) {
+  .site-frame .site-header .desktop-nav { gap: var(--nav-gap); }
+  .site-frame .site-header .desktop-nav a { min-width: 0; justify-content: flex-start; }
+  .site-frame .site-header .header-actions { margin-left: var(--nav-gap); }
+}
+
+/* Intro panel as a profile block: portrait beside name, role and introduction.
+   The closing story below keeps only its words. */
+.site-frame .home-brief { grid-template-columns: 168px minmax(0, 1fr); gap: 44px; align-items: start; }
+.site-frame .home-brief-portrait img { display: block; width: 168px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.site-frame .home-brief-copy h2 { margin: 0 0 6px; }
+.site-frame .home-brief-copy .home-brief-role { margin: 0 0 20px; }
+.site-frame .home-brief-copy > p:not(.home-brief-role) { max-width: 720px; }
+.site-frame .home-story { grid-template-columns: minmax(0, 1fr); }
+.site-frame .home-story-copy { max-width: 760px; }
+@media (max-width: 640px) {
+  .site-frame .home-brief { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
+  .site-frame .home-brief-portrait img { width: 96px; }
+  .site-frame .home-brief-copy { display: contents; }
+  .site-frame .home-brief-portrait { grid-row: 1 / 3; }
+  .site-frame .home-brief-copy h2 { grid-column: 2; align-self: end; }
+  .site-frame .home-brief-copy .home-brief-role { grid-column: 2; margin: 0; }
+  .site-frame .home-brief-copy > p:not(.home-brief-role),
+  .site-frame .home-brief-copy .home-brief-bottom { grid-column: 1 / -1; }
+}
+
+/* Portrait toned for the dark panel: muted colour, the white backdrop pulled
+   down to a soft grey, and a gentle edge falloff so it sits in the panel. */
+.site-frame .home-brief-portrait { position: relative; overflow: hidden; }
+.site-frame .home-brief-portrait img { filter: saturate(.55) brightness(.8) contrast(1.06); }
+.site-frame .home-brief-portrait:after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 85% 75% at 50% 42%, rgba(10, 10, 9, 0) 55%, rgba(10, 10, 9, .45) 100%);
+}
+/* Keep the portrait in colour: only a touch darker and warmer, with a lighter edge falloff. */
+.site-frame .home-brief-portrait img { filter: saturate(.92) brightness(.86) contrast(1.04) sepia(.07); }
+.site-frame .home-brief-portrait:after {
+  background: radial-gradient(ellipse 90% 80% at 50% 42%, rgba(10, 10, 9, 0) 60%, rgba(10, 10, 9, .3) 100%);
+}
+.site-frame .home-research .section-head { margin-bottom: 36px; }
+@media (max-width: 640px) { .site-frame .home-research .section-head { margin-bottom: 24px; } }
+/* "About me" follows the introduction directly, aligned with it. */
+.site-frame .home-brief-copy .home-brief-bottom { justify-content: flex-start; margin-top: 18px; }
+/* Intro sentence: a measured line length and balanced breaks at any width;
+   Korean breaks between words, not inside them. */
+.site-frame .home-brief-copy > p:not(.home-brief-role) {
+  max-width: 54ch; font-size: 16px; line-height: 1.75; text-wrap: balance;
+}
+.locale-ko .home-brief-copy > p:not(.home-brief-role) { max-width: 34em; word-break: keep-all; }
+@media (max-width: 640px) {
+  .site-frame .home-brief-copy > p:not(.home-brief-role) { font-size: 15px; text-wrap: pretty; }
+}
+
+/* Strands without their body copy: the question leads straight into the projects. */
+@media (min-width: 761px) {
+  .site-frame .home-research .home-inquiry-path > li > h4 { margin-bottom: 28px; }
+}
+
+/* Home strand projects: closed, the image, title or + opens the row; open, the
+   title goes to the project page and the image opens in the lightbox. */
+.site-frame .strand-project + .strand-project { margin-top: 16px; }
+.site-frame .strand-project-head { display: grid; grid-template-columns: 92px minmax(0, 1fr) 24px; gap: 0 14px; align-items: center; }
+.site-frame .strand-project-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #161614; cursor: pointer; }
+.site-frame .strand-project.is-open .strand-project-media { cursor: zoom-in; }
+.site-frame .strand-project-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.site-frame .strand-project-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.site-frame .strand-project-year { color: var(--muted); font-size: var(--fs-label); line-height: 1.4; }
+.site-frame .strand-project-title { font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-h3-compact); line-height: 1.35; color: var(--ink); }
+.site-frame .strand-project-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.site-frame .strand-project-toggle {
+  position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; justify-self: end;
+}
+.site-frame .strand-project-toggle:before,
+.site-frame .strand-project-toggle:after {
+  content: ''; position: absolute; left: 5px; right: 5px; top: 50%; height: 1px; background: var(--soft);
+  transition: transform .25s ease, background-color .2s;
+}
+.site-frame .strand-project-toggle:after { transform: rotate(90deg); }
+.site-frame .strand-project.is-open .strand-project-toggle:after { transform: rotate(0deg); }
+.site-frame .strand-project-toggle:hover:before,
+.site-frame .strand-project-toggle:hover:after { background: var(--ink); }
+.site-frame .strand-project-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.site-frame .strand-project-body { display: flex; flex-direction: column; padding: 12px 0 2px 106px; }
+.site-frame .strand-project-body ul { margin: 0; padding: 0 0 0 14px; color: var(--soft); font-size: var(--fs-small); line-height: 1.6; }
+.site-frame .strand-project-body li + li { margin-top: 4px; }
+.site-frame .strand-project-body li::marker { color: var(--muted); }
+.site-frame .strand-project-more {
+  align-self: flex-end; margin-top: 10px; font-size: var(--fs-small); color: var(--ink);
+  text-decoration: underline; text-decoration-color: rgba(236, 235, 230, .35); text-underline-offset: 4px;
+}
+.site-frame .strand-project-more:hover { text-decoration-color: currentColor; }
+.locale-ko .strand-project-body ul { word-break: keep-all; }
+@media (max-width: 640px) {
+  .site-frame .strand-project-body { padding-left: 0; }
+}
+
+/* Research & Projects: tighter vertical rhythm. */
+.site-frame .home-research .section-head { margin-bottom: 28px; }
+.site-frame .home-inquiry-marker { padding-top: 12px; }
+@media (min-width: 761px) {
+  .site-frame .home-research .home-inquiry-focus { margin: 16px 0 4px; }
+  .site-frame .home-research .home-inquiry-path > li > h3 { margin: 0 0 10px; }
+  .site-frame .home-research .home-inquiry-path > li > h4 { margin: 0 0 22px; font-size: 16px; line-height: 1.5; }
+  .site-frame .home-research .home-strand-projects { padding-top: 20px; gap: 0; }
+}
+/* Open rows use the full column width, starting under the thumbnail. */
+.site-frame .strand-project-body { padding: 14px 0 2px; }
+.site-frame .strand-project-body ul { padding-left: 16px; }
+.site-frame button.strand-project-title { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.locale-ko .home-research .home-inquiry-path > li > h4 { word-break: keep-all; }
+/* Year and title sit from the top of the thumbnail in every row, so a
+   one-line title (Sound Manna) lines up with the two- and three-line ones. */
+.site-frame .strand-project-copy { align-self: start; padding-top: 2px; }
+.site-frame .strand-project-media { align-self: start; }
+.site-frame .strand-project-toggle { align-self: start; margin-top: 22px; }
+
+.site-frame .home-story-copy h2 { margin-bottom: 0; }
+.site-frame .strand-project-note { display: block; }
+
+/* Closing statement: the motto folded into the story, centred as one block. */
+.site-frame .home-story { justify-items: center; }
+.site-frame .home-story-copy { max-width: 820px; margin: 0 auto; text-align: center; }
+.site-frame .home-story-copy h2 span + span { margin-top: 6px; }
+.site-frame .home-story-copy h2 span:last-child {
+  margin-top: 22px; color: var(--soft); font-size: .72em; letter-spacing: .01em;
+}
+
+/* Intro panel: same layout (portrait beside the text), the whole block centred. */
+@media (min-width: 641px) {
+  .site-frame .home-brief { grid-template-columns: 168px fit-content(500px); justify-content: center; }
+  .site-frame .home-brief-copy > p:not(.home-brief-role) { max-width: 500px; text-wrap: pretty; }
+}
+
+
+/* Intro sentence: it wraps only between phrases, so lines break at natural
+   pauses at every width. A phrase wider than the column still wraps inside. */
+.site-frame .home-brief-phrase { display: inline-block; }
+.site-frame.locale-ko .home-brief-phrase { word-break: keep-all; }
