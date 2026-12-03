@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ImageLightbox } from './components/image-lightbox';
 import { PortfolioVisitTracker } from './components/portfolio-visit-tracker';
+import './pretendard.css';
 import './globals.css';
 import './reading.css';
 import './finish.css';

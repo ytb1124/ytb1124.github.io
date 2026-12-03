@@ -1,0 +1,373 @@
+{
+  "en": {
+    "storyTitle": "My Story",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "podcast": {
+      "label": "Podcast",
+      "title": "A conversation with Alan JS Han",
+      "copy": "When I heard that Alan JS Han, an audio engineer who has worked on GRAMMY-winning projects, was coming to DIMA for a Dolby Atmos lecture, I volunteered to handle the technical setup. We worked together to fine-tune the studio's sound system, and he later invited me onto his podcast. It was a lovely surprise to be a guest on a show I'd listened to for so many hours.",
+      "link": "Watch on YouTube ↗"
+    }
+  },
+  "ko": {
+    "storyTitle": "My Story",
+    "expandAll": "모두 펼치기",
+    "collapseAll": "모두 접기",
+    "podcast": {
+      "label": "팟캐스트",
+      "title": "한주수 감독님과 나눈 이야기",
+      "copy": "그래미 수상 프로젝트에 참여해 온 오디오 엔지니어 한주수 감독님이 Dolby Atmos 특강을 위해 동아방송예술대학교에 오신다는 소식을 듣고, 기술 세팅을 맡겠다고 자원했습니다. 함께 스튜디오 음향 시스템을 세밀하게 맞췄고, 이후 감독님의 팟캐스트에 초대를 받았습니다. 오랜 시간 즐겨 듣던 방송에 게스트로 나가게 되어 정말 반가운 일이었습니다.",
+      "link": "YouTube에서 보기 ↗"
+    }
+  },
+  "chapters": [
+    {
+      "id": "childhood",
+      "period": {
+        "en": "Childhood",
+        "ko": "어린 시절"
+      },
+      "title": {
+        "en": "Growing up with music",
+        "ko": "음악과 함께 자라다"
+      },
+      "summary": {
+        "en": "My mother is a classical composer, and my father was a mathematics teacher. I started playing drums at seven.",
+        "ko": "어머니는 클래식 작곡가, 아버지는 수학 교사셨습니다. 일곱 살에 드럼을 시작했습니다."
+      },
+      "paragraphs": {
+        "en": [
+          "I spent much of my childhood at church, where my mother played the piano. In kindergarten, I used to draw stage layouts and rearrange instruments and speakers with Lego.",
+          "I sang in the CTS Children's Choir under conductor Hak-won Yoon and performed at Goyang Aram Nuri and the Seoul Arts Center. I kept playing music at church and picked up the bass as I got older.",
+          "By middle school, I was spending much of my free time playing music with friends."
+        ],
+        "ko": [
+          "어린 시절의 많은 시간을 어머니가 피아노를 치시던 교회에서 보냈습니다. 유치원 때는 무대 배치도를 그리고, 레고로 악기와 스피커 위치를 이리저리 바꿔 보곤 했습니다.",
+          "윤학원 지휘자님의 CTS 어린이 합창단에서 노래했고, 고양아람누리와 예술의전당 무대에 섰습니다. 교회에서도 계속 음악을 했고, 조금 커서는 베이스도 치기 시작했습니다.",
+          "중학생이 되었을 때는 쉬는 시간 대부분을 친구들과 음악을 하며 보냈습니다."
+        ]
+      },
+      "images": [
+        {
+          "src": "/framer/profile/01.jpeg",
+          "width": 478,
+          "height": 478,
+          "alt": {
+            "en": "Taebin as a small child singing into a microphone with a toy guitar",
+            "ko": "마이크 앞에서 장난감 기타를 들고 노래하는 어린 시절의 유태빈"
+          }
+        },
+        {
+          "src": "/framer/profile/03.jpg",
+          "width": 1893,
+          "height": 2197,
+          "alt": {
+            "en": "Taebin in the orange uniform of the CTS Children's Choir",
+            "ko": "주황색 단복을 입은 CTS 어린이 합창단 시절의 유태빈"
+          },
+          "caption": {
+            "en": "CTS Children's Choir.",
+            "ko": "CTS 어린이 합창단."
+          }
+        },
+        {
+          "src": "/framer/profile/05.png",
+          "width": 500,
+          "height": 654,
+          "alt": {
+            "en": "Taebin singing and playing acoustic guitar on a stage",
+            "ko": "무대에서 통기타를 치며 노래하는 유태빈"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dima",
+      "period": {
+        "en": "2020",
+        "ko": "2020"
+      },
+      "title": {
+        "en": "Dong-Ah Institute of Media and Arts",
+        "ko": "동아방송예술대학교"
+      },
+      "subtitle": {
+        "en": "Audio Production",
+        "ko": "음향제작과"
+      },
+      "emphasis": true,
+      "summary": {
+        "en": "Top-ranked early applicant, admitted at age 16.",
+        "ko": "수시 수석 합격, 16세에 입학."
+      },
+      "paragraphs": {
+        "en": [
+          "When my middle school discontinued its band club, I started a new band with the help of my music teacher. We used the instruments that had been left in the old rehearsal room, and I taught myself how to use amplifiers and audio equipment while preparing for our school festival.",
+          "By the time I finished middle school, I already knew I wanted to study sound engineering.",
+          "My father suggested taking the high school equivalency exam instead of spending another three years in high school. So I took the exam in 2019 and entered DIMA in 2020."
+        ],
+        "ko": [
+          "중학교 밴드부가 없어지자, 음악 선생님의 도움을 받아 새 밴드를 만들었습니다. 예전 합주실에 남아 있던 악기를 쓰면서, 학교 축제를 준비하는 동안 앰프와 음향 장비 쓰는 법을 혼자 익혔습니다.",
+          "중학교를 마칠 즈음에는 이미 음향을 공부하고 싶다는 마음이 분명했습니다.",
+          "아버지께서 고등학교에서 3년을 더 보내는 대신 검정고시를 보는 건 어떻겠냐고 하셨습니다. 그래서 2019년에 검정고시를 치르고, 2020년에 동아방송예술대학교에 입학했습니다."
+        ]
+      }
+    },
+    {
+      "id": "a-different-path",
+      "period": {
+        "en": "2020 – 2022",
+        "ko": "2020 – 2022"
+      },
+      "title": {
+        "en": "Taking a different path",
+        "ko": "조금 다른 길로"
+      },
+      "summary": {
+        "en": "COVID interrupted my first year at university. I took time off, worked several jobs, ran a small online store, and completed my military service.",
+        "ko": "코로나로 대학 첫해가 멈췄습니다. 휴학하고 여러 일을 하며 작은 온라인 쇼핑몰을 운영했고, 군 복무를 마쳤습니다."
+      },
+      "paragraphs": {
+        "en": [
+          "I had just entered a university where practical training was a big part of the curriculum when COVID arrived. With most practical classes disrupted, I decided to take time off.",
+          "I worked at a fast-food restaurant and a bakery while running a small online store selling phone cases. It was my first experience running a business of my own.",
+          "I then served in the Republic of Korea Army, including an assignment with the Presidential Security Service, and completed my military service in 2022."
+        ],
+        "ko": [
+          "실습이 교육 과정의 큰 부분을 차지하는 대학에 막 입학했을 때 코로나가 시작됐습니다. 실습 수업 대부분이 제대로 열리지 못해 휴학을 결정했습니다.",
+          "패스트푸드점과 베이커리에서 일하면서, 휴대폰 케이스를 파는 작은 온라인 쇼핑몰을 운영했습니다. 제 사업을 직접 꾸려 본 첫 경험이었습니다.",
+          "이후 대통령경호처 파견을 포함해 육군으로 복무했고, 2022년에 군 복무를 마쳤습니다."
+        ]
+      },
+      "images": [
+        {
+          "src": "/framer/profile/13.jpg",
+          "width": 4032,
+          "height": 3024,
+          "alt": {
+            "en": "Taebin in a cap and mask in a fast-food restaurant kitchen",
+            "ko": "패스트푸드점 주방에서 모자와 마스크를 쓴 유태빈"
+          }
+        },
+        {
+          "src": "/framer/profile/12.jpg",
+          "width": 3088,
+          "height": 2316,
+          "alt": {
+            "en": "Taebin in a work apron and mask behind a café counter",
+            "ko": "카페 카운터 안에서 앞치마와 마스크를 한 유태빈"
+          }
+        },
+        {
+          "src": "/framer/profile/10.jpg",
+          "width": 828,
+          "height": 1193,
+          "alt": {
+            "en": "Screenshot of Taebin's online phone case store",
+            "ko": "유태빈이 운영한 휴대폰 케이스 온라인 쇼핑몰 화면"
+          }
+        },
+        {
+          "src": "/framer/profile/09.png",
+          "width": 1325,
+          "height": 1830,
+          "alt": {
+            "en": "Taebin in a navy uniform shirt giving a thumbs-up",
+            "ko": "남색 근무복을 입고 엄지를 든 유태빈"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-wider-world",
+      "period": {
+        "en": "2022 – 2023",
+        "ko": "2022 – 2023"
+      },
+      "title": {
+        "en": "Exploring a wider world",
+        "ko": "더 넓은 세상으로"
+      },
+      "summary": {
+        "en": "After military service, I spent two months in Vancouver and travelled across North America by train and bus before returning to university.",
+        "ko": "전역 후 밴쿠버에서 두 달을 지내고, 복학 전까지 기차와 버스로 북미를 가로질러 여행했습니다."
+      },
+      "paragraphs": {
+        "en": [
+          "With a few months left before returning to university, I went to Vancouver to stay with a friend. From there, I took a train across Canada to Toronto and continued through Niagara Falls and Buffalo to New York by bus.",
+          "I spent four nights on the train in a regular seat and brought instant noodles for the trip. One of the attendants noticed me eating noodles with a spoon and kept bringing me forks at mealtimes.",
+          "In New York, a stranger handed me a ticket to the Metropolitan Museum of Art just as I was about to buy one. By the time I looked up, they were gone.",
+          "I still think about those people.",
+          "Since then, I've also been teaching Korean online through Preply, and I started attending a writing class at The Chora."
+        ],
+        "ko": [
+          "복학까지 몇 달이 남아 친구가 있는 밴쿠버로 갔습니다. 그곳에서 기차를 타고 캐나다를 가로질러 토론토까지 갔고, 버스로 나이아가라 폭포와 버펄로를 지나 뉴욕까지 이어 갔습니다.",
+          "기차에서는 일반석으로 나흘 밤을 보냈고, 먹을 것으로 컵라면을 챙겨 갔습니다. 제가 숟가락으로 라면을 먹는 걸 본 승무원 한 분은 그 뒤로 식사 때마다 포크를 가져다주셨습니다.",
+          "뉴욕에서는 메트로폴리탄 미술관 표를 사려던 참에 모르는 분이 표를 한 장 건네주셨습니다. 고개를 들었을 때는 이미 가고 없었습니다.",
+          "그분들이 지금도 가끔 생각납니다.",
+          "그 뒤로 Preply에서 온라인으로 한국어를 가르치고 있고, 더코라에서 글쓰기 수업도 듣기 시작했습니다."
+        ]
+      },
+      "images": [
+        {
+          "src": "/framer/profile/08.png",
+          "width": 3024,
+          "height": 4032,
+          "alt": {
+            "en": "Taebin taking a selfie in front of a VIA Rail Canada train",
+            "ko": "VIA Rail 캐나다 기차 앞에서 셀카를 찍는 유태빈"
+          },
+          "caption": {
+            "en": "VIA Rail, Canada.",
+            "ko": "캐나다 VIA Rail."
+          }
+        },
+        {
+          "src": "/framer/profile/11.jpg",
+          "width": 4032,
+          "height": 3024,
+          "alt": {
+            "en": "Taebin in Times Square, New York, between two people in costume",
+            "ko": "뉴욕 타임스스퀘어에서 인형 탈을 쓴 사람들 사이에 선 유태빈"
+          },
+          "caption": {
+            "en": "Times Square, New York.",
+            "ko": "뉴욕 타임스스퀘어."
+          }
+        },
+        {
+          "src": "/framer/profile/14.jpg",
+          "width": 3024,
+          "height": 4032,
+          "alt": {
+            "en": "A handwritten thank-you note in English and Korean from one of Taebin's Korean students",
+            "ko": "한국어 수강생이 영어와 한국어로 쓴 감사 편지"
+          },
+          "caption": {
+            "en": "A note from one of my Korean students.",
+            "ko": "한국어 수강생에게 받은 편지."
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-and-audio",
+      "period": {
+        "en": "2023 – 2025",
+        "ko": "2023 – 2025"
+      },
+      "title": {
+        "en": "Music & Audio Industry",
+        "ko": "음악과 음향 현장에서"
+      },
+      "summary": {
+        "en": "Back at university, I played drums in Hongdae's indie music scene, worked as a freelance sound engineer, and began exploring immersive audio.",
+        "ko": "복학 후 홍대 인디 신에서 드럼을 치고, 프리랜서 음향 엔지니어로 일하며, 이머시브 오디오를 탐구하기 시작했습니다."
+      },
+      "paragraphs": {
+        "en": [
+          "After returning to DIMA in 2023, I spent much of my time working on concerts, festivals and church services. I played drums in an indie band in Hongdae and worked on sound from both sides of the stage.",
+          "As head of academic affairs in my university's sound reinforcement club, I organized study sessions on loudspeaker systems, acoustic measurement and system tuning. I wanted to explore some of the topics we didn't have time to cover in class.",
+          "I also joined a volunteer team called Knob Worship. We visited small rural churches, and I would fill my car with keyboards, drums, speakers, microphones and a mixing console. While we were there, we helped repair and tune the churches' sound systems.",
+          "In 2025, I interned at BLS and organized an outdoor immersive concert with six classmates. We built the system on our university lawn and held the concert for around 200 people."
+        ],
+        "ko": [
+          "2023년 동아방송예술대학교에 복학한 뒤로는 공연, 페스티벌, 예배 현장에서 많은 시간을 보냈습니다. 홍대의 인디 밴드에서 드럼을 쳤고, 무대 위와 아래 양쪽에서 소리를 다뤘습니다.",
+          "학교 전기음향 동아리의 학술부장으로서 스피커 시스템, 음향 측정, 시스템 튜닝 스터디를 꾸렸습니다. 수업에서 다룰 시간이 없었던 주제들을 더 파고들고 싶었습니다.",
+          "노브워십이라는 봉사팀에도 함께했습니다. 작은 시골 교회들을 찾아갈 때면 제 차에 키보드, 드럼, 스피커, 마이크, 믹싱 콘솔을 가득 싣고 갔습니다. 간 김에 교회의 음향 시스템을 고치고 튜닝하는 일도 도왔습니다.",
+          "2025년에는 BLS에서 인턴으로 일했고, 동기 여섯 명과 야외 이머시브 공연을 기획했습니다. 학교 잔디밭에 시스템을 직접 꾸리고 200명 정도의 관객 앞에서 공연을 열었습니다."
+        ]
+      },
+      "images": [
+        {
+          "src": "/framer/profile/02.jpg",
+          "width": 2720,
+          "height": 5333,
+          "alt": {
+            "en": "Taebin playing drums on stage under blue light",
+            "ko": "푸른 조명 아래 무대에서 드럼을 치는 유태빈"
+          }
+        },
+        {
+          "src": "/framer/profile/07.jpg",
+          "width": 1040,
+          "height": 1560,
+          "alt": {
+            "en": "Taebin working at a digital mixing console",
+            "ko": "디지털 믹싱 콘솔 앞에서 작업하는 유태빈"
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "/music-production/live-immersive-audio/",
+          "label": {
+            "en": "The outdoor immersive concert",
+            "ko": "야외 이머시브 공연 보기"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hear-express-participate",
+      "period": {
+        "en": "2025 – Now",
+        "ko": "2025 – 현재"
+      },
+      "title": {
+        "en": "How we hear, express and participate",
+        "ko": "우리가 듣고, 표현하고, 참여하는 방식"
+      },
+      "summary": {
+        "en": "Working in live sound made me curious about how differently people experience the same music. I've been exploring that question through music technology.",
+        "ko": "공연 음향을 하면서 같은 음악을 사람마다 얼마나 다르게 경험하는지 궁금해졌습니다. 그 질문을 음악 기술로 풀어 보고 있습니다."
+      },
+      "paragraphs": {
+        "en": [
+          "After working at more than 200 live events, I've heard plenty of conflicting opinions about the very same mix. Some people want more volume; others find it too loud. What's clear to me can be uncomfortable for someone else.",
+          "The church where I work has elevators and step-free access throughout the building. But I've also watched visitors who don't understand Korean sit through services. I could make every word audible, yet I couldn't make the service understandable to them.",
+          "In 2025, I started developing systems for reproducing the acoustics of one concert hall inside another and built an electronic drum module around one drummer's playing style. My acoustics work later received an Outstanding Paper Presentation Award from the Acoustical Society of Korea.",
+          "I've also been developing Sound Manna, a listening tool for cochlear implant users. I'm interested in understanding how people hear music and how technology might help them express themselves through it.",
+          "There's still a lot I need to learn."
+        ],
+        "ko": [
+          "200회가 넘는 공연 현장에서 일하면서, 똑같은 믹스를 두고도 서로 다른 의견을 많이 들었습니다. 누군가는 소리를 더 키워 달라고 하고, 누군가는 너무 크다고 합니다. 제게 또렷한 소리가 다른 사람에게는 불편할 수 있습니다.",
+          "제가 일하는 교회에는 엘리베이터가 있고, 건물 어디든 계단 없이 다닐 수 있습니다. 그런데 한국어를 모르는 방문자들이 예배 내내 앉아만 있다 가는 모습도 보았습니다. 모든 말을 잘 들리게 할 수는 있었지만, 예배를 이해할 수 있게 해 드리지는 못했습니다.",
+          "2025년에는 한 공연장의 음향을 다른 공연장에서 재현하는 시스템을 개발하기 시작했고, 한 드러머의 연주 방식에 맞춘 전자드럼 모듈을 만들었습니다. 이 음향 연구로 이후 한국음향학회에서 우수 논문 발표상을 받았습니다.",
+          "인공와우 사용자를 위한 음악 감상 도구 '소리와 만나'도 개발하고 있습니다. 사람들이 음악을 어떻게 듣는지, 그리고 기술이 그들이 음악으로 자신을 표현하는 데 어떻게 도움이 될 수 있는지 알고 싶습니다.",
+          "아직 배워야 할 것이 많습니다."
+        ]
+      },
+      "images": [
+        {
+          "src": "/framer/projects/electronic-drums/01.jpeg",
+          "width": 4032,
+          "height": 3024,
+          "alt": {
+            "en": "An electronic drum kit set up beside a laptop and audio interface in a church hall",
+            "ko": "교회 홀에 노트북, 오디오 인터페이스와 함께 설치된 전자드럼"
+          }
+        },
+        {
+          "src": "/images/room-correction/microphone-p08.jpg",
+          "width": 840,
+          "height": 1120,
+          "alt": {
+            "en": "A measurement microphone at one of the listening positions in the room correction study",
+            "ko": "룸 보정 청취 연구의 한 청취 위치에 놓인 측정 마이크"
+          }
+        }
+      ],
+      "links": [
+        {
+          "href": "/projects",
+          "label": {
+            "en": "Explore my projects ↗",
+            "ko": "프로젝트 보기 ↗"
+          }
+        }
+      ]
+    }
+  ]
+}

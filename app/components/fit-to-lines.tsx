@@ -33,7 +33,7 @@ export function FitToLines({ className, minWidth = 641, children }: { className?
     const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fit); };
     fit();
     // Fonts can finish loading after the first measure and change line lengths.
-    document.fonts?.ready.then(schedule);
+    void document.fonts?.ready.then(schedule);
     window.addEventListener('resize', schedule);
     query.addEventListener('change', schedule);
     return () => {

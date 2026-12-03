@@ -122,7 +122,7 @@ export function ProjectCard({ project, locale, compact=false, eager=false }: { p
   );
 }
 
-export function YoutubeEmbed({ playlist = false, url, locale = 'en' }: { playlist?: boolean; url?: string; locale?: Locale }) {
+export function YoutubeEmbed({ playlist = false, url, locale = 'en', title }: { playlist?: boolean; url?: string; locale?: Locale; title?: string }) {
   let src = playlist
     ? 'https://www.youtube.com/embed/videoseries?list=PL_kWYUD-HpqlcTCfJSD_4k87kQdzyD4DZ'
     : 'https://www.youtube.com/embed/FkPcCPqDZV0';
@@ -135,5 +135,5 @@ export function YoutubeEmbed({ playlist = false, url, locale = 'en' }: { playlis
       if (!playlist && video) src = `https://www.youtube.com/embed/${encodeURIComponent(video)}`;
     } catch { /* Keep the current embed when the saved link is incomplete. */ }
   }
-  return <div className="video-frame"><iframe src={src} title={locale === 'ko' ? '유태빈 영상' : 'Taebin Yoo video'} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>;
+  return <div className="video-frame"><iframe src={src} title={title ?? (locale === 'ko' ? '유태빈 영상' : 'Taebin Yoo video')} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>;
 }

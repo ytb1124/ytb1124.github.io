@@ -7,8 +7,9 @@
 
 .site-frame {
   --ink: #ecebe6;
-  --muted: #9b9a95;
-  --soft: #c9c8c2;
+  --muted: #a3a29c;
+  --soft: #d6d5cf;
+  --body-text: #d6d5cf;
   --line: rgba(236, 235, 230, .14);
   --accent: #d9583b;
   color: var(--ink);
@@ -32,7 +33,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   font-weight: 400;
   color: var(--muted);
 }
-.site-frame .page-intro .section-eyebrow { font-size: 13px; }
+.site-frame .page-intro .section-eyebrow { font-size: 14px; }
 .site-frame .project-meta { gap: 0; font-size: 12px; }
 .site-frame .project-meta > span + span::before { content: '/'; margin: 0 10px; opacity: .5; }
 
@@ -46,7 +47,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   background: none;
   color: var(--muted);
   font-family:var(--text-font);
-  font-size: 13px;
+  font-size: 14px;
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
@@ -54,10 +55,10 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   white-space: normal;
 }
 /* Older rules shrink the pill to 8–10px at several breakpoints; hold it at reading size. */
-.site-frame :is(.project-copy, .detail-meta) .project-status { font-size: 13px !important; padding: 0 !important; line-height: 1.5 !important; }
+.site-frame :is(.project-copy, .detail-meta) .project-status { font-size: 14px !important; padding: 0 !important; line-height: 1.5 !important; }
 .site-frame .project-copy .project-status { display: block; margin: 2px 0 0; }
 .site-frame .detail-meta { gap: 14px; align-items: baseline; }
-.locale-ko .project-status { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; font-style: normal; }
+.locale-ko .project-status { font-family: 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; font-style: normal; }
 
 /* Links: real underlines instead of bordered boxes and tracked caps. */
 .site-frame :is(.pill-link, .report-links a, .publication-links a, .section-head > a, .text-link, .home-inline-link, .home-brief-bottom > a, .intro-name > a, .intro-role > a) {
@@ -67,7 +68,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   min-height: 0;
   background: none;
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
@@ -172,18 +173,28 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 /* Two typefaces: Maru Buri for headings, Inter Display for everything else.
    Jersey stays only in the opening hero. */
 :root {
-  --heading-font: 'Maru Buri', Georgia, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
-  --text-font: 'Inter Display', Arial, sans-serif;
+  --heading-font: 'Maru Buri', Georgia, 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
+  --text-font: 'Inter', 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
 }
-.site-frame :is(h1, h2, h3, h4, h5, h6, .home-reveal-name, .question-progression .single-line-question):not(.home-hero h1),
+/* The serif is for large headings only (h1, h2 and the home strand titles
+   and questions); smaller headings use the text face so they stay crisp. */
+.site-frame :is(h1, h2, .home-inquiry-path > li > h3, .home-inquiry-path > li > h4, .home-reveal-name, .question-progression .single-line-question):not(.home-hero h1),
 .site-frame .site-header .brand {
   font-family: var(--heading-font) !important;
   font-weight: 700;
   font-synthesis: none;
   font-style: normal;
 }
-.site-frame :is(h1, h2, h3, h4, h5, h6):not(.home-hero h1) :is(a, span, strong) {
+.site-frame :is(h1, h2, .home-inquiry-path > li > h3, .home-inquiry-path > li > h4):not(.home-hero h1) :is(a, span, strong) {
   font-family: var(--heading-font) !important;
+}
+.site-frame :is(h3, h4, h5, h6):not(.home-inquiry-path > li > h3, .home-inquiry-path > li > h4),
+.site-frame :is(h3, h4, h5, h6):not(.home-inquiry-path > li > h3, .home-inquiry-path > li > h4) :is(a, span, strong) {
+  font-family: var(--text-font) !important;
+  font-weight: 600;
+  font-synthesis: none;
+  font-style: normal;
+  letter-spacing: -.01em;
 }
 
 /* ---------- Project cards: small thumbnail beside the title ----------
@@ -239,7 +250,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   font-synthesis: none;
 }
 .site-frame .site-header :is(.desktop-nav a, .language-picker select) { font-family: var(--text-font); font-weight: 400; }
-.locale-ko .site-header :is(.desktop-nav a, .language-picker select) { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+.locale-ko .site-header :is(.desktop-nav a, .language-picker select) { font-family: 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 
 /* Image boxes stay dark while previews load instead of flashing light grey. */
 .site-frame .project-media { background: #161614; }
@@ -249,7 +260,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 .nav-short { display: none; }
 @media (max-width: 760px) {
   .site-frame .desktop-nav { gap: 0; justify-content: space-between; }
-  .site-frame .desktop-nav a { flex: 0 1 auto; padding-inline: 2px; font-size: 13px; white-space: nowrap; }
+  .site-frame .desktop-nav a { flex: 0 1 auto; padding-inline: 2px; font-size: 14px; white-space: nowrap; }
   .site-frame .desktop-nav .nav-full { display: none; }
   .site-frame .desktop-nav .nav-short { display: inline; }
 }
@@ -258,14 +269,14 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 @media (max-width: 480px) {
   .site-frame .catalog-grid .project-status { font-size: 12px !important; color: var(--muted); }
   .site-frame .catalog-grid .project-question { margin-top: 12px !important; font-size: 14px !important; line-height: 1.5 !important; }
-  .site-frame .catalog-grid .project-result { margin-top: 4px !important; font-size: 13px; line-height: 1.65; color: var(--muted); }
+  .site-frame .catalog-grid .project-result { margin-top: 4px !important; font-size: 14px; line-height: 1.65; color: var(--muted); }
 }
 
 /* ---------- Home: each research strand carries its own projects ----------
    Replaces the separate "Selected Projects" grid that repeated the same work. */
 .site-frame .home-research .section-head { align-items: baseline; margin-bottom: 6px; padding-bottom: 0; border: 0; }
 .site-frame .home-research .section-head h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
-.site-frame .home-research .home-featured-intro { margin-bottom: 36px; font-size: 13px; color: var(--muted); }
+.site-frame .home-research .home-featured-intro { margin-bottom: 36px; font-size: 14px; color: var(--muted); }
 .site-frame .home-research .home-inquiry-body { margin-bottom: 22px; }
 .site-frame .home-strand-projects { display: grid; gap: 18px; margin-top: auto; padding-top: 20px; border-top: 1px solid #2a2a27; }
 .site-frame .home-strand-projects .project-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; align-items: start; }
@@ -316,7 +327,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   margin: 0; padding: 0; border: 0; text-align: left;
   font-size: 17px; line-height: 1.4;
 }
-.site-frame .research-catalog .question-progression .research-motto-copy { margin: 6px 0 0; text-align: left; font-size: 13px; line-height: 1.6; text-wrap: balance; }
+.site-frame .research-catalog .question-progression .research-motto-copy { margin: 6px 0 0; text-align: left; font-size: 14px; line-height: 1.6; text-wrap: balance; }
 
 .site-frame .research-catalog .catalog-group { margin-top: 64px; }
 .site-frame .research-catalog .question-progression + .catalog-group { margin-top: 56px; }
@@ -326,14 +337,14 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: baseline;
   margin: 0; padding: 0 0 20px; border: 0; border-bottom: 1px solid var(--ink);
 }
-.site-frame .research-catalog .catalog-group-head > span { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.site-frame .research-catalog .catalog-group-head > span { color: var(--muted); font-size: 14px; line-height: 1.5; }
 .site-frame .research-catalog .catalog-group-head > div { display: contents; }
-.site-frame .research-catalog .catalog-group .catalog-group-head h2 { order: 0; margin: 0; color: var(--muted); font-family: var(--text-font) !important; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: 0; }
+.site-frame .research-catalog .catalog-group .catalog-group-head h2 { order: 0; margin: 0; color: var(--muted); font-family: var(--text-font) !important; font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0; }
 .site-frame .research-catalog .catalog-group-head p {
   grid-column: 1 / -1; margin: 10px 0 0; color: var(--ink);
   font-family: var(--heading-font); font-size: var(--fs-h2); font-weight: 700; line-height: 1.35;
 }
-.locale-ko .research-catalog .catalog-group-head h2 { font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif !important; }
+.locale-ko .research-catalog .catalog-group-head h2 { font-family: 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif !important; }
 
 .site-frame .research-catalog .catalog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .site-frame .research-catalog .catalog-grid .project-card-link + .project-card-link { border-top: 1px solid var(--line); }
@@ -345,7 +356,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 .site-frame .research-catalog .catalog-grid .project-copy { display: block; grid-column: 2; padding: 0; }
 .site-frame .research-catalog .catalog-grid .project-meta { display: flex; font-size: 12px; }
 .site-frame .research-catalog .catalog-grid .project-copy h3 { margin: 6px 0 0; min-height: 0; font-size: 20px; line-height: 1.35; }
-.site-frame .research-catalog .catalog-grid .project-status { display: block; margin: 4px 0 0; padding: 0; font-size: 13px !important; color: var(--muted); }
+.site-frame .research-catalog .catalog-grid .project-status { display: block; margin: 4px 0 0; padding: 0; font-size: 14px !important; color: var(--muted); }
 .site-frame .research-catalog .catalog-grid .project-question { max-width: 64ch; margin: 16px 0 0 !important; color: var(--ink) !important; font-size: 15px !important; font-weight: 500; line-height: 1.55 !important; }
 .site-frame .research-catalog .catalog-grid .project-result { max-width: 64ch; margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 
@@ -356,16 +367,16 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   .site-frame .research-catalog .catalog-grid .project-media { aspect-ratio: 4/3; }
   .site-frame .research-catalog .catalog-grid .project-copy h3 { font-size: 17px; }
   .site-frame .research-catalog .catalog-grid .project-question { font-size: 14px !important; margin-top: 12px !important; }
-  .site-frame .research-catalog .catalog-grid .project-result { font-size: 13px; }
+  .site-frame .research-catalog .catalog-grid .project-result { font-size: 14px; }
 }
 
 /* ---------- One type scale ----------
-   28 page title · 22 section heading · 18 item title · 16 compact item title
-   17 lead / question · 15 body · 13 small · 12 label. Desktop and tablet;
+   34 page title · 26 section heading · 18 item title
+   18 lead / question · 16 body · 14 small · 12 label. Desktop and tablet;
    phones keep their own smaller steps below. */
 :root {
-  --fs-display: 28px; --fs-h2: 22px; --fs-h3: 18px; --fs-h3-compact: 16px;
-  --fs-lead: 17px; --fs-body: 15px; --fs-small: 13px; --fs-label: 12px;
+  --fs-display: 34px; --fs-h2: 26px; --fs-h3: 18px; --fs-h3-compact: 18px;
+  --fs-lead: 18px; --fs-body: 16px; --fs-small: 14px; --fs-label: 12px;
 }
 @media (min-width: 761px) {
   /* Page titles: section pages and project detail pages share one size. */
@@ -489,7 +500,7 @@ html, body { overflow-x: clip; }
 .site-frame .header-cv {
   display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 14px;
   border: 1px solid rgba(236, 235, 230, .45); border-radius: 999px;
-  font-family: var(--text-font); font-size: 13px; line-height: 1; color: var(--ink);
+  font-family: var(--text-font); font-size: 14px; line-height: 1; color: var(--ink);
   transition: background-color .2s, border-color .2s;
 }
 .site-frame .header-cv:hover { background: rgba(236, 235, 230, .1); border-color: var(--ink); }
@@ -512,7 +523,7 @@ html, body { overflow-x: clip; }
 /* CV reads as a quiet note on the name's baseline rather than a button. */
 .site-frame .brand-group { align-items: baseline; gap: 16px; }
 .site-frame .brand-group .brand { align-self: baseline; }
-.site-frame .header-cv { min-height: 0; padding: 0; font-size: 13px; letter-spacing: .01em; color: var(--soft); }
+.site-frame .header-cv { min-height: 0; padding: 0; font-size: 14px; letter-spacing: .01em; color: var(--soft); }
 .site-frame .header-cv:hover { color: var(--ink); }
 @media (max-width: 760px) {
   .site-frame .brand-group { gap: 12px; }
@@ -520,18 +531,18 @@ html, body { overflow-x: clip; }
 }
 /* Language toggle beside the name, CV at the right end. */
 .site-frame .brand-group .language-toggle { align-self: baseline; font-size: 12px; }
-.site-frame .header-actions .header-cv { font-size: 13px; }
+.site-frame .header-actions .header-cv { font-size: 14px; }
 
 /* Header rhythm: CV matches the menu's size and colour, sits a double gap
    after the last menu item, and the right edge mirrors the left gutter. */
 .site-frame .site-header .header-actions { padding: 0; margin-left: 32px; }
-.site-frame .site-header .header-actions .header-cv { font-size: 13px; color: var(--ink); }
+.site-frame .site-header .header-actions .header-cv { font-size: 14px; color: var(--ink); }
 .site-frame .site-header .header-actions .header-cv:hover { color: var(--ink); opacity: .72; text-decoration: none; }
 .site-frame .brand-group { gap: 14px; }
 .site-frame .brand-group .language-toggle { gap: 5px; font-size: 12px; }
 @media (max-width: 760px) {
   .site-frame .site-header .header-actions { margin-left: auto; }
-  .site-frame .site-header .header-actions .header-cv { font-size: 13px; }
+  .site-frame .site-header .header-actions .header-cv { font-size: 14px; }
   .site-frame .brand-group { gap: 12px; }
 }
 
@@ -677,3 +688,24 @@ html, body { overflow-x: clip; }
    pauses at every width. A phrase wider than the column still wraps inside. */
 .site-frame .home-brief-phrase { display: inline-block; }
 .site-frame.locale-ko .home-brief-phrase { word-break: keep-all; }
+
+/* ---------- Type system ----------
+   Following the reference sites: the serif (Maru Buri) only for large
+   headings, everything read at normal size in Inter (Pretendard for Korean),
+   three text tones (--ink emphasis, --body-text reading, --muted meta). */
+body, .site-frame { font-family: var(--text-font); }
+.site-frame main p, .site-frame main li, .site-frame main dd { font-family: var(--text-font); }
+
+/* Item titles that are not headings follow the same rule. */
+.site-frame :is(.strand-project-title, .strand-project-note, .profile-chapter-title) {
+  font-family: var(--text-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+}
+.site-frame :is(.strand-project-title, .profile-chapter-title) { font-size: var(--fs-h3) !important; line-height: 1.4; }
+.site-frame .strand-project-note { font-weight: 400 !important; color: var(--soft); font-size: var(--fs-small); }
+
+/* Reading text: one size and tone. */
+.site-frame main :is(.page-intro-copy > p, .home-brief-copy > p:not(.home-brief-role), .detail-body p, .story-copy p) {
+  color: var(--body-text); font-size: var(--fs-body);
+}

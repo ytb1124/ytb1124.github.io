@@ -1,31 +1,49 @@
-import { PageIntro } from '../components/page-intro';
-import { PageShell, YoutubeEmbed } from '../components/site';
-import { site, localizedPath } from '../data/site';
-import { koreanProfile } from '../data/korean';
 import Image from 'next/image';
-import { PortfolioImage } from '../components/portfolio-image';
+import { PageShell, YoutubeEmbed } from '../components/site';
+import { ProfileTimeline, type TimelineChapter } from '../components/profile-timeline';
+import { site } from '../data/site';
+import story from '../../content/profile-story.json';
+import './profile.css';
 
 export const dynamic = 'force-static';
 
-export default function ProfilePage({locale='en' as const}:{locale?:'en'|'ko'}) {
+const podcastUrl = 'https://youtu.be/FkPcCPqDZV0?si=xatYoRNts6ZmmDDR';
+
+export default function ProfilePage({ locale = 'en' as const }: { locale?: 'en' | 'ko' }) {
   const ko = locale === 'ko';
-  const copy = site.pageContent[locale].profile;
-  const profile = ko ? {...site.profile,...koreanProfile} : site.profile;
-  const storySections = [
-    { title: copy.storySections[0], paragraphs: profile.paragraphs.slice(0, 2) },
-    { title: copy.storySections[1], paragraphs: profile.paragraphs.slice(2) },
-    { title: copy.storySections[2], paragraphs: profile.educationParagraphs },
-    { title: copy.storySections[3], paragraphs: profile.workParagraphs },
-  ];
-  const paragraphs = (text: string) => text.split(/\n\s*\n/).map(paragraph => <p key={paragraph}>{paragraph}</p>);
+  const copy = story[locale];
+  const home = ko ? site.koreanHome : site.home;
   return <PageShell locale={locale} path="/profile">
-    <div className="about-overview overview-page">
-      <PageIntro eyebrow={ko ? '유태빈' : 'TAEBIN YOO'} title={profile.title} description={copy.intro}
-        action={<a className="text-link" href={localizedPath(locale,'/experience')}>{ko ? '학력과 경력 보기 →' : 'Education and experience →'}</a>}
-        aside={<Image src={site.assets.homePortrait} alt={ko ? '유태빈' : 'Taebin Yoo'} width={300} height={400} priority />}
+    <div className="profile-page">
+      <header className="profile-intro">
+        <div className="profile-intro-portrait">
+          <Image src={site.assets.homePortrait} alt={ko ? '유태빈' : 'Taebin Yoo'} width={720} height={960} priority />
+        </div>
+        {/* The same introduction as the home page. */}
+        <div className="profile-intro-copy">
+          <h1>{ko ? '유태빈' : site.name}</h1>
+          <p className="profile-intro-role">{home.role}</p>
+          <p>{home.intro.map((phrase, index) => <span key={phrase}>{index > 0 && ' '}<span className="profile-intro-phrase">{phrase}</span></span>)}</p>
+        </div>
+      </header>
+
+      <ProfileTimeline
+        chapters={story.chapters as TimelineChapter[]}
+        locale={locale}
+        title={copy.storyTitle}
+        expandAll={copy.expandAll}
+        collapseAll={copy.collapseAll}
       />
-      <section className="about-research"><div><h2>{copy.originTitle}</h2>{paragraphs(copy.origin)}</div><div id="next"><h2>{copy.futureTitle}</h2><blockquote className="about-question">{copy.futureQuestion}</blockquote>{paragraphs(copy.future)}</div></section>
-      <section className="profile-story-details"><h2 className="always-visible-heading">{copy.storyTitle}</h2><div className="story-reader">{storySections.map(section => <section className="story-section" key={section.title}><h3>{section.title}</h3><div className="story-copy">{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div></section>)}</div><div className="profile-collage">{site.assets.profileGallery.map(src=><PortfolioImage key={src} src={src} alt="" width={800} height={900} sizes="auto, (max-width: 760px) 45vw, 280px"/>)}</div><section className="profile-media"><YoutubeEmbed locale={locale}/><div><h2>{ko ? '팟캐스트' : 'Podcast'}</h2><a className="text-link" href="https://youtu.be/FkPcCPqDZV0?si=xatYoRNts6ZmmDDR">{ko ? '이야기 들어보기 ↗' : 'Watch the conversation ↗'}</a></div></section></section>
+      {/* Without JavaScript the chapters cannot be opened, so show them in full. */}
+      <noscript><style>{'.profile-chapter-detail{grid-template-rows:1fr!important;opacity:1!important}.life-story-all,.profile-chapter-icon{display:none!important}'}</style></noscript>
+
+      <section className="profile-podcast" aria-labelledby="profile-podcast-title">
+        <p className="profile-podcast-label">{copy.podcast.label}</p>
+        <h2 id="profile-podcast-title">{copy.podcast.title}</h2>
+        <p className="profile-podcast-copy">{copy.podcast.copy}</p>
+        <YoutubeEmbed locale={locale} title={copy.podcast.title} />
+        <a className="profile-podcast-link" href={podcastUrl} target="_blank" rel="noopener noreferrer">{copy.podcast.link}</a>
+      </section>
     </div>
   </PageShell>;
 }
