@@ -29,7 +29,6 @@
   background: #151515;
 }
 #pick-matrix .music-tile-cover { object-fit: contain; background: #e8e5e0; }
-.music-tile .software-icon { object-fit: contain; padding: 9%; background: #141c28; }
 .music-overview .music-tile h3 {
   font-size: clamp(.9rem, 1.8vw, 1.3rem);
   font-weight: 500;
@@ -60,7 +59,6 @@
 .music-project-detail > p { max-width: 75ch; line-height: 1.6; }
 .music-project-detail .video-frame { max-width: 800px; margin-top: 20px; }
 .music-project-detail .production-resource-links { flex-wrap: wrap; }
-.music-software { margin-top: clamp(30px, 5vw, 68px); }
 .credits-filters { display: grid; gap: 12px; margin-block: 20px 12px; }
 .credits-filters fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
 .credits-filters legend { padding: 0; margin-bottom: 5px; color: var(--muted); font-size: .875rem; }

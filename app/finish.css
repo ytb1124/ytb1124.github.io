@@ -304,8 +304,8 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
    project lists and their dividers line up even when one body runs longer. */
 .site-frame .home-inquiry-marker > span { font-size: 12px; }
 @media (min-width: 761px) {
-  .site-frame .home-research .home-inquiry-path { grid-template-rows: repeat(5, auto); column-gap: 56px; row-gap: 0; }
-  .site-frame .home-research .home-inquiry-path > li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .site-frame .home-research .home-inquiry-path { grid-template-rows: repeat(4, auto); column-gap: 56px; row-gap: 0; }
+  .site-frame .home-research .home-inquiry-path > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
   .site-frame .home-research .home-inquiry-focus { margin: 24px 0 6px; }
   .site-frame .home-research .home-inquiry-path > li > h3 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 29px); line-height: 1.2; }
   .site-frame .home-research .home-inquiry-path > li > h4 { min-height: 0; margin: 0 0 16px; font-size: 17px; line-height: 1.45; }
@@ -709,3 +709,8 @@ body, .site-frame { font-family: var(--text-font); }
 .site-frame main :is(.page-intro-copy > p, .home-brief-copy > p:not(.home-brief-role), .detail-body p, .story-copy p) {
   color: var(--body-text); font-size: var(--fs-body);
 }
+
+/* Strand marker: the number and its keyword on one line, the title below. */
+.site-frame .home-research .home-inquiry-marker { justify-content: flex-start; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.site-frame .home-research .home-inquiry-marker > .home-inquiry-number { font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+.site-frame .home-research .home-inquiry-marker > .home-inquiry-focus { margin: 0; font-size: var(--fs-label); line-height: 1; }

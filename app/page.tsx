@@ -45,8 +45,8 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
         <ol className="home-inquiry-path">
           {copy.steps.map((step, index) => (
             <li key={step.title}>
-              <div className="home-inquiry-marker"><span>{String(index + 1).padStart(2, '0')}</span></div>
-              <p className="home-inquiry-focus">{step.focus}</p>
+              {/* Number and keyword share one line. */}
+              <div className="home-inquiry-marker"><span className="home-inquiry-number">{String(index + 1).padStart(2, '0')}</span><span className="home-inquiry-focus">{step.focus}</span></div>
               <h3>{step.title}</h3>
               <h4>{step.question}</h4>
               <div className="home-strand-projects">

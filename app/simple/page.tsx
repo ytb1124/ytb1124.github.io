@@ -110,7 +110,7 @@ export default function SimplePage() {
               <ul className="simple-links"><li><ResourceLink href={musicProduction.studio.playlistUrl}>{musicProduction.studio.listenLabel.en.replace(/\s*→$/, '')}</ResourceLink></li></ul>
             </article>
           </div>
-          <h3>Software</h3>
+          <h3>Production Tools Developed</h3>
           <ul className="simple-links">{musicProduction.software.map(tool =>
             <li key={tool.name}><ResourceLink href={softwareHref(tool, 'en')}>{tool.name}</ResourceLink></li>
           )}</ul>

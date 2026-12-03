@@ -45,10 +45,11 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
       </figure> : <div className="gallery-frame" key={src}><PortfolioImage src={src} alt={`${title} ${i+1}`} width={1800} height={1200} sizes="auto, (max-width: 760px) 92vw, 1100px"/></div>;
     })}</div>
   </section>;
-  return <PageShell locale={locale} path={software ? musicProjectPath(project.slug) : `/projects/${project.slug}`}>
+  // The production tools keep their /music-production/ URLs but are listed on Projects.
+  return <PageShell locale={locale} path={software ? musicProjectPath(project.slug) : `/projects/${project.slug}`} section={software ? '/projects' : undefined}>
     <article className={`project-detail detail-review project-${project.slug} locale-${locale}`}>
       <header className="detail-title">
-        <a className="detail-back" href={localizedPath(locale, software ? '/music-production/#software' : '/projects')}>{software ? (ko ? '← 음악 제작' : '← Music production') : (ko ? '← 전체 프로젝트' : '← All projects')}</a>
+        <a className="detail-back" href={localizedPath(locale, software ? '/projects/#production-tools' : '/projects')}>{ko ? '← 전체 프로젝트' : '← All projects'}</a>
         <div className="detail-meta"><span>{project.year}{project.ongoing && (ko ? '–현재' : '–Present')}</span><span className="project-status">{projectStatusLabel(project.status,locale)}</span></div>
         <h1>{title}</h1>
         <p className="detail-question">{summary?.question ?? project.question}</p>

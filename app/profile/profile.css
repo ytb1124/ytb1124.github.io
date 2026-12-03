@@ -170,3 +170,37 @@
   .site-frame .profile-chapter-icon::before,
   .site-frame .profile-chapter-icon::after { transition: none; }
 }
+
+/* ---------- Wide screens: two columns ----------
+   Left half: the introduction with the podcast under it.
+   Right half: My Story, tighter so the page needs less scrolling. */
+@media (min-width: 1024px) {
+  .site-frame .profile-page {
+    --profile-period: 84px; --profile-rail: 16px;
+    max-width: 1240px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "intro story" "podcast story";
+    column-gap: 80px; align-items: start;
+  }
+  .site-frame .profile-intro { grid-area: intro; grid-template-columns: 140px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 0; }
+  .site-frame .profile-intro-portrait img { width: 140px; }
+  .site-frame .profile-intro p { font-size: var(--fs-body); }
+  .site-frame .life-story { grid-area: story; }
+  .site-frame .profile-podcast { grid-area: podcast; margin-top: 40px; padding-top: 32px; }
+  .site-frame .profile-podcast h2 { font-size: var(--fs-h3); }
+  .site-frame .profile-podcast-copy { font-size: var(--fs-small); margin-bottom: 20px; }
+
+  /* Tighter chapters: less padding, slightly smaller text. */
+  .site-frame .life-story-head { padding-bottom: 14px; }
+  .site-frame .life-story-head h2 { font-size: 22px; }
+  .site-frame .profile-chapter { padding: 20px 0; }
+  .site-frame .profile-chapter::after { top: 27px; }
+  .site-frame .profile-chapter:first-child::before { top: 30px; }
+  .site-frame .profile-chapter:last-child::before { height: 30px; }
+  .site-frame .profile-chapter-period { font-size: var(--fs-label); padding-top: 4px; }
+  .site-frame .profile-chapter-title { font-size: 16px; }
+  .site-frame .profile-chapter-summary { margin: 4px 32px 0 0; font-size: var(--fs-small); line-height: 1.65; }
+  .site-frame .profile-chapter-detail-inner > p { font-size: var(--fs-small); line-height: 1.75; padding-right: 32px; }
+  .site-frame .profile-chapter-detail-inner > p:first-child { padding-top: 12px; }
+  .site-frame .profile-chapter-photos img { height: 150px; }
+}

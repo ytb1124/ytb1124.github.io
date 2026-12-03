@@ -275,7 +275,8 @@
       "projects": {
         "eyebrow": "SELECTED WORK / 2025—2026",
         "title": "Projects",
-        "intro": "My questions began with live performance and have grown to include musicians’ expression and participation in music.",
+        "intro": [["My questions grew from live sound", "to expression and participation."]],
+        "tools": {"focus": "Applying", "title": "Production Tools Developed", "question": "Does it hold up in real production?"},
         "progressionTitle": "How my questions have grown",
         "stages": [
           "Immersive Audio",
@@ -365,7 +366,8 @@
       "projects": {
         "eyebrow": "주요 작업 / 2025—2026",
         "title": "프로젝트",
-        "intro": "공연에서 출발해, 연주자의 표현과 음악 참여로 질문을 넓혀 왔습니다.",
+        "intro": [["질문은 공연에서 시작해", "표현과 참여로 넓어졌습니다."]],
+        "tools": {"focus": "적용", "title": "개발한 제작 도구", "question": "실제 제작 현장에서도 통할까?"},
         "progressionTitle": "질문은 이렇게 이어졌습니다",
         "stages": [
           "이머시브 오디오",

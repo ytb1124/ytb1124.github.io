@@ -10,8 +10,8 @@ type NavItem = { label: string; koreanLabel: string; path: string; shortLabel?: 
 const navigation: NavItem[] = [
   { label: 'About', koreanLabel: '소개', path: '/profile' },
   { label: 'Projects', koreanLabel: '프로젝트', path: '/projects' },
-  { label: 'Publications', shortLabel: 'Papers', koreanLabel: '논문·발표', path: '/publications' },
   { label: 'Music', koreanLabel: '음악', path: '/music-production' },
+  { label: 'Publications', shortLabel: 'Papers', koreanLabel: '논문·발표', path: '/publications' },
   { label: 'Experience', koreanLabel: '경력', path: '/experience' },
   // Email sits in the footer, so Contact stays out of the header.
   { label: 'Contact', koreanLabel: '연락처', path: '/contact', footerOnly: true },
@@ -28,7 +28,8 @@ const koreanCategories: Record<string, string> = {
   'ACCESSIBLE MUSIC TECHNOLOGY': '접근 가능한 음악 기술',
 };
 
-export function Header({ locale, path = '/' }: { locale: Locale; path?: string }) {
+/** `section` marks the menu item for a page whose URL sits under another one. */
+export function Header({ locale, path = '/', section }: { locale: Locale; path?: string; section?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -61,7 +62,8 @@ export function Header({ locale, path = '/' }: { locale: Locale; path?: string }
       </div>
       <nav className="desktop-nav" aria-label={locale === 'ko' ? '주요 메뉴' : 'Primary navigation'}>
         {navigation.filter(item => !item.external && !item.footerOnly).map(item=>{
-          const active = path === item.path || path?.startsWith(`${item.path}/`);
+          const current = section ?? path;
+          const active = current === item.path || current?.startsWith(`${item.path}/`);
           return <a className={active?'is-active':''} aria-current={active?'page':undefined} key={item.label} href={localizedPath(locale,item.path)}>{locale === 'ko' || !item.shortLabel ? (locale === 'ko' ? item.koreanLabel : item.label) : <><span className="nav-full">{item.label}</span><span className="nav-short">{item.shortLabel}</span></>}</a>;
         })}
       </nav>
@@ -91,8 +93,8 @@ export function Footer({ locale }: { locale: Locale }) {
   );
 }
 
-export function PageShell({ children, locale, path }: { children: React.ReactNode; locale: Locale; path?: string }) {
-  return <div lang={locale} className={`site-frame locale-${locale}${path==='/'?' is-home':''}`}><Header locale={locale} path={path} /><main>{children}</main><Footer locale={locale} /></div>;
+export function PageShell({ children, locale, path, section }: { children: React.ReactNode; locale: Locale; path?: string; section?: string }) {
+  return <div lang={locale} className={`site-frame locale-${locale}${path==='/'?' is-home':''}`}><Header locale={locale} path={path} section={section} /><main>{children}</main><Footer locale={locale} /></div>;
 }
 
 export function HeroTitle({ children, className = '', locale = 'en' }: { children: React.ReactNode; className?: string; locale?: Locale }) {

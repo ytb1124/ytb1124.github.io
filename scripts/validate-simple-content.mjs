@@ -55,8 +55,14 @@ const publicBySlug = new Map(projects.filter(project => !project.hidden).map(pro
 const catalog = [...new Set(site.sections.flatMap(section => section.projectSlugs))].map(slug => publicBySlug.get(slug)).filter(Boolean);
 assert.deepEqual(simple.projectSlugs, catalog.map(project => project.slug), 'Catalog order, additions, removals, and hidden projects must match the main catalog');
 for (const project of catalog) {
-  copied(project.title, 'projects');
-  copied(project.summary?.en ?? project.description, 'projects');
+  // /projects shows "Name (Subtitle)" as a name with a subtitle under it.
+  copied(project.title);
+  const projectsText = readPage('projects').text;
+  for (const part of project.title.match(/^(.*?)\s*\((.+)\)$/)?.slice(1) ?? [project.title]) {
+    assert.ok(projectsText.includes(normalize(part)), `Original /projects is missing shared copy: ${part}`);
+  }
+  // The board on /projects shows titles only; the summary lives on the detail page.
+  copied(project.summary?.en ?? project.description, `projects/${project.slug}`);
   const story = summaries[project.slug];
   copied(story?.en?.action, `projects/${project.slug}`);
   for (const locale of ['en','ko']) {
@@ -84,14 +90,17 @@ for (const project of production.selectedProjects.projects) {
 for (const prefix of ['', 'ko/']) {
   const musicPath = `/${prefix}music-production`;
   const overview = readPage(prefix + 'music-production');
-  const works = production.selectedProjects.projects.map(work => [work.slug ?? work.id, 'production-projects']);
-  const tools = production.software.filter(tool => tool.projectSlug).map(tool => [tool.projectSlug, 'software']);
-  for (const [slug, section] of [...works, ...tools]) {
+  // Production tools are listed on Projects but keep their /music-production/ URLs.
+  const projectsPath = `/${prefix}projects`;
+  const projectsOverview = readPage(prefix + 'projects');
+  const works = production.selectedProjects.projects.map(work => [work.slug ?? work.id, overview, `${musicPath}/#production-projects`, musicPath]);
+  const tools = production.software.filter(tool => tool.projectSlug).map(tool => [tool.projectSlug, projectsOverview, `${projectsPath}/#production-tools`, projectsPath]);
+  for (const [slug, listing, back, menu] of [...works, ...tools]) {
     const path = `${musicPath}/${slug}/`;
-    assert.ok(overview.links.includes(path), `Missing card link to ${path}`);
+    assert.ok(listing.links.includes(path), `Missing card link to ${path}`);
     const page = readPage(`${prefix}music-production/${slug}`);
-    assert.ok(page.links.includes(`${musicPath}/#${section}`), `Missing return link on ${path}`);
-    assert.ok(page.html.includes(`aria-current="page" href="${musicPath}"`), `Music menu must be active on ${path}`);
+    assert.ok(page.links.includes(back), `Missing return link on ${path}`);
+    assert.ok(page.html.includes(`aria-current="page" href="${menu}"`), `${menu} menu must be active on ${path}`);
     assert.ok(existsSync(join(root, path, 'index.html')));
     const legacy = readPage(`${prefix}projects/${slug}`);
     assert.ok(legacy.links.includes(path), `Legacy project URL must open ${path}`);
