@@ -1,5 +1,5 @@
 import goLinks from '../../content/go-links.json';
-import { isSchool, portfolioRef, schoolFromRef, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, portfolioRef, schoolFromRef, VISITS_VISIBLE_SINCE, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -69,28 +69,57 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
 
 type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 
+async function readSchoolSummaries(db: D1Database) {
+  const { results } = await db.prepare(`
+    WITH visible AS (
+      SELECT id, school, started_at, entry_path FROM portfolio_visits
+      WHERE started_at >= ? AND school <> ''
+    ), events AS (
+      SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label FROM visible
+      UNION ALL
+      SELECT v.school, v.id, a.at, a.number, a.kind, a.label
+      FROM visible v JOIN portfolio_actions a ON a.visit_id = v.id AND a.at >= ?
+    ), ranked AS (
+      SELECT school, at, kind, label,
+        SUM(kind = 'visit') OVER (PARTITION BY school) AS visits,
+        SUM(kind = 'click') OVER (PARTITION BY school) AS clicks,
+        ROW_NUMBER() OVER (PARTITION BY school ORDER BY at DESC, id DESC, number DESC) AS position
+      FROM events
+    )
+    SELECT school, visits, clicks, at AS latestAt, kind AS latestKind, label AS latestLabel
+    FROM ranked WHERE position = 1
+  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<SchoolVisitSummary>();
+  return results;
+}
+
 export async function readPortfolioVisits(db: D1Database, url: URL): Promise<VisitPage> {
   const before = Number(url.searchParams.get('before'));
   const school = url.searchParams.get('school');
-  const { results } = await db.prepare(`
+  const history = db.prepare(`
     WITH recent AS (
       SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
         COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref
       FROM portfolio_visits
-      WHERE id < ? AND (? IS NULL OR school = ?)
+      WHERE id < ? AND started_at >= ? AND (? IS NULL OR school = ?)
       ORDER BY id DESC
       LIMIT ?
     )
     SELECT recent.*, action.number, action.kind, action.at, action.path, action.label, action.target
     FROM recent
-    LEFT JOIN portfolio_actions action ON action.visit_id = recent.id
+    LEFT JOIN portfolio_actions action ON action.visit_id = recent.id AND action.at >= ?
     ORDER BY recent.id DESC, action.number
   `).bind(
     Number.isSafeInteger(before) && before > 0 ? before : Number.MAX_SAFE_INTEGER,
+    VISITS_VISIBLE_SINCE,
     isSchool(school) ? school : null,
     isSchool(school) ? school : null,
     batchSize + 1,
+    VISITS_VISIBLE_SINCE,
   ).all<VisitRow>();
+  const [{ results }, schoolSummaries] = await Promise.all([
+    history,
+    url.searchParams.get('summary') === '1' ? readSchoolSummaries(db) : undefined,
+  ]);
 
   const visits = new Map<number, Visit>();
   for (const row of results) {
@@ -107,5 +136,5 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   }
 
   const page = [...visits.values()].slice(0, batchSize);
-  return { visits: page, nextBefore: visits.size > batchSize ? page[page.length - 1].id : null };
+  return { visits: page, nextBefore: visits.size > batchSize ? page[page.length - 1].id : null, schoolSummaries };
 }

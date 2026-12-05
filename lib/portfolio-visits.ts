@@ -1,6 +1,7 @@
 import schoolLinks from '../content/school-links.json';
 
 export const PORTFOLIO_API = 'https://admin-api.taebin.link';
+export const VISITS_VISIBLE_SINCE = Date.parse('2026-12-04T00:00:00+09:00');
 export const schools = Object.fromEntries(schoolLinks.map(({ slug, name }) => [slug, name]));
 export type School = (typeof schoolLinks)[number]['slug'];
 
@@ -37,4 +38,17 @@ export type Visit = {
   actions: VisitAction[];
 };
 
-export type VisitPage = { visits: Visit[]; nextBefore: number | null };
+export type SchoolVisitSummary = {
+  school: School;
+  visits: number;
+  clicks: number;
+  latestAt: number;
+  latestKind: 'visit' | VisitAction['kind'];
+  latestLabel: string | null;
+};
+
+export type VisitPage = {
+  visits: Visit[];
+  nextBefore: number | null;
+  schoolSummaries?: SchoolVisitSummary[];
+};

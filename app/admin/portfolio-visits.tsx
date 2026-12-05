@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO_API, schools, type School, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+import { PORTFOLIO_API, schools, VISITS_VISIBLE_SINCE, type School, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
 
 const time = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -15,10 +15,16 @@ function visitName(visit: Visit) {
   return visit.entryPath?.startsWith('/go/') ? 'CV 링크' : '태그 링크';
 }
 
-async function fetchVisits(school: School | '', before?: number, signal?: AbortSignal): Promise<VisitPage> {
+function latestSchoolActivity(summary: SchoolVisitSummary) {
+  if (summary.latestKind === 'visit') return summary.latestLabel || '포트폴리오 방문';
+  return `${summary.latestLabel} ${summary.latestKind === 'click' ? '클릭' : '열람'}`;
+}
+
+async function fetchVisits(school: School | '', before?: number, signal?: AbortSignal, includeSummary = false): Promise<VisitPage> {
   const url = new URL('/portfolio-visits', PORTFOLIO_API);
   if (school) url.searchParams.set('school', school);
   if (before) url.searchParams.set('before', String(before));
+  if (includeSummary) url.searchParams.set('summary', '1');
   const response = await fetch(url, { credentials: 'include', signal });
   if (!response.ok) throw new Error('방문 기록을 불러오지 못했습니다.');
   return response.json();
@@ -27,6 +33,7 @@ async function fetchVisits(school: School | '', before?: number, signal?: AbortS
 export function PortfolioVisits({ active, open }: { active: boolean; open: () => void }) {
   const latestId = useRef<number | null>(null);
   const [school, setSchool] = useState<School | ''>('');
+  const [schoolSummaries, setSchoolSummaries] = useState<SchoolVisitSummary[] | null>(null);
   const [recent, setRecent] = useState<VisitPage | null>(null);
   const [older, setOlder] = useState<VisitPage | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
@@ -46,8 +53,9 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
 
     async function refresh() {
       try {
-        const all = await fetchVisits('', undefined, controller.signal);
+        const all = await fetchVisits('', undefined, controller.signal, active);
         if (controller.signal.aborted) return;
+        if (all.schoolSummaries) setSchoolSummaries(all.schoolSummaries);
         const newest = all.visits[0];
         const previousId = latestId.current;
         if (newest && previousId !== null && newest.id > previousId) {
@@ -78,7 +86,14 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
 
     void refresh();
     return () => { controller.abort(); window.clearTimeout(timer); };
-  }, [school]);
+  }, [active, school]);
+
+  function selectSchool(next: School | '') {
+    if (next === school) return;
+    setSchool(next);
+    setRecent(null);
+    setOlder(null);
+  }
 
   const visibleVisits = new Map<number, Visit>();
   for (const visit of [...(recent?.visits ?? []), ...(older?.visits ?? [])]) {
@@ -112,23 +127,39 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       <div className="admin-title-row admin-visit-toolbar">
         <h2>포트폴리오 방문 기록</h2>
         <label className="admin-field"><span id="visit-school-label">학교</span>
-          <select aria-labelledby="visit-school-label" value={school} disabled={loadingOlder} onChange={event => {
-            setSchool(event.target.value as School | '');
-            setRecent(null);
-            setOlder(null);
-          }}>
+          <select aria-labelledby="visit-school-label" value={school} disabled={loadingOlder} onChange={event => selectSchool(event.target.value)}>
             <option value="">전체 방문</option>
             {Object.entries(schools).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
           </select>
         </label>
       </div>
       <div className="admin-visit-settings">
-        <span>한국시간 · 15초마다 갱신</span>
+        <span>{date.format(VISITS_VISIBLE_SINCE)}부터 · 한국시간 · 15초마다 갱신</span>
         {permission === 'default' && <button type="button" className="secondary" onClick={async () => {
           try { setPermission(await Notification.requestPermission()); } catch { setPermission('unavailable'); }
         }}>브라우저 알림 켜기</button>}
         {permission === 'granted' && <span>관리자 페이지를 열어두면 브라우저 알림이 와요.</span>}
       </div>
+      {schoolSummaries && <section className="admin-school-overview" aria-labelledby="school-overview-heading">
+        <h3 id="school-overview-heading">학교별 요약</h3>
+        <div className="admin-school-grid">
+          {Object.entries(schools).map(([key, name]) => {
+            const summary = schoolSummaries.find(item => item.school === key);
+            return <button key={key} type="button" className="admin-school-card" aria-pressed={school === key}
+              disabled={loadingOlder} onClick={() => selectSchool(school === key ? '' : key)}>
+              <strong>{name}</strong>
+              <span className="admin-school-counts">
+                <span>방문 <b>{summary?.visits ?? 0}</b></span>
+                <span>클릭 <b>{summary?.clicks ?? 0}</b></span>
+              </span>
+              {summary ? <span className="admin-school-latest">
+                <time dateTime={new Date(summary.latestAt).toISOString()}>{date.format(summary.latestAt)} {time.format(summary.latestAt)}</time>
+                <span>{latestSchoolActivity(summary)}</span>
+              </span> : <span className="admin-school-latest">기록 없음</span>}
+            </button>;
+          })}
+        </div>
+      </section>}
       {error && <p role="status">{error}</p>}
       {!error && !recent && <p role="status">방문 기록을 불러오는 중입니다.</p>}
       {recent && !visibleVisits.size && <p>기록된 방문이 없습니다.</p>}
