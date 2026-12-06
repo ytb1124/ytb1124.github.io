@@ -15,6 +15,11 @@ const time = new Intl.DateTimeFormat('ko-KR', {
 const date = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', year: 'numeric', month: 'short', day: 'numeric',
 });
+const countryNames = new Intl.DisplayNames('ko', { type: 'region' });
+
+function visitLocation(country: string | null, region: string | null) {
+  return [country && (countryNames.of(country) ?? country), region].filter(Boolean).join(' · ');
+}
 
 function visitName(visit: Visit) {
   if (visit.school) return schools[visit.school] ?? visit.school;
@@ -161,6 +166,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
           {schoolOptions.map(({ key, name, school: group }) => {
             const summary = schoolSummaries.find(item => item.school === group);
             const links = summary?.links ?? [];
+            const location = summary && visitLocation(summary.latestCountry, summary.latestRegion);
             return <article key={key} className="admin-school-card" data-selected={school === key}>
               <button type="button" className="admin-school-filter" aria-pressed={school === key}
                 disabled={loadingOlder} onClick={() => selectSchool(school === key ? '' : key)}>
@@ -172,6 +178,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
                 {summary ? <span className="admin-school-latest">
                   <time dateTime={new Date(summary.latestAt).toISOString()}>{date.format(summary.latestAt)} {time.format(summary.latestAt)}</time>
                   <span>{latestSchoolActivity(summary)}</span>
+                  {location && <span>{location}</span>}
                 </span> : <span className="admin-school-latest">기록 없음</span>}
               </button>
               {links.length > 0 && <div className="admin-school-links">
@@ -195,6 +202,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
             {visitName(visit)}
             {visit.entryPath?.startsWith('/go/') && <small>{visit.entryPath}</small>}
             {visit.ref && <small>ref={visit.ref}</small>}
+            <small>{visitLocation(visit.country, visit.region) || '위치 미기록'}</small>
           </strong>
           <span>{date.format(visit.startedAt)} {time.format(visit.startedAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
         </summary>

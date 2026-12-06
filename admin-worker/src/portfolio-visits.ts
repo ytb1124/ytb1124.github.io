@@ -43,10 +43,15 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
 
   const now = Date.now();
   const start = Math.min(now, Math.max(now - 86_400_000, startedAt));
+  const edgeCountry = request.cf?.country;
+  const edgeRegion = request.cf?.region;
+  const country = typeof edgeCountry === 'string' && /^[A-Z]{2}$/.test(edgeCountry) && edgeCountry !== 'XX'
+    ? edgeCountry : null;
+  const region = typeof edgeRegion === 'string' ? edgeRegion.trim().slice(0, 80) || null : null;
   const insertVisit = db.prepare(`
-    INSERT INTO portfolio_visits (visit_key, school, started_at, entry_path, ref)
-    VALUES (?, ?, ?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
-  `).bind(key, school, start, entryPath, ref);
+    INSERT INTO portfolio_visits (visit_key, school, started_at, entry_path, ref, country, region)
+    VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
+  `).bind(key, school, start, entryPath, ref, country, region);
 
   if (kind === 'visit' && number === 1 && path === entryPath) {
     await insertVisit.run();
@@ -72,22 +77,23 @@ type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 async function readSchoolSummaries(db: D1Database) {
   const activity = db.prepare(`
     WITH visible AS (
-      SELECT id, school, started_at, entry_path FROM portfolio_visits
+      SELECT id, school, started_at, entry_path, country, region FROM portfolio_visits
       WHERE started_at >= ?
     ), events AS (
-      SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label FROM visible
+      SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label, country, region
+      FROM visible
       UNION ALL
-      SELECT v.school, v.id, a.at, a.number, a.kind, a.label
+      SELECT v.school, v.id, a.at, a.number, a.kind, a.label, v.country, v.region
       FROM visible v JOIN portfolio_actions a ON a.visit_id = v.id AND a.at >= ?
     ), ranked AS (
-      SELECT school, at, kind, label,
+      SELECT school, at, kind, label, country, region,
         SUM(kind = 'visit') OVER (PARTITION BY school) AS visits,
         SUM(kind = 'click') OVER (PARTITION BY school) AS clicks,
         ROW_NUMBER() OVER (PARTITION BY school ORDER BY at DESC, id DESC, number DESC) AS position
       FROM events
     )
     SELECT NULLIF(school, '') AS school, visits, clicks,
-      at AS latestAt, kind AS latestKind, label AS latestLabel
+      at AS latestAt, kind AS latestKind, label AS latestLabel, country AS latestCountry, region AS latestRegion
     FROM ranked WHERE position = 1
   `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<Omit<SchoolVisitSummary, 'links'>>();
 
@@ -124,7 +130,7 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   const history = db.prepare(`
     WITH recent AS (
       SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
-        COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref
+        COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref, country, region
       FROM portfolio_visits
       WHERE id < ? AND started_at >= ? AND (? IS NULL OR school = ?)
       ORDER BY id DESC
@@ -151,8 +157,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   for (const row of results) {
     let visit = visits.get(row.id);
     if (!visit) {
-      const { id, school, startedAt, entryPath, ref } = row;
-      visit = { id, school, startedAt, entryPath, ref, actions: [] };
+      const { id, school, startedAt, entryPath, ref, country, region } = row;
+      visit = { id, school, startedAt, entryPath, ref, country, region, actions: [] };
       visits.set(row.id, visit);
     }
     if (row.number !== null) {

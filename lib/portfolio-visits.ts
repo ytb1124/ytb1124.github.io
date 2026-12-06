@@ -36,6 +36,8 @@ export type Visit = {
   ref: string | null;
   entryPath: string | null;
   startedAt: number;
+  country: string | null;
+  region: string | null;
   actions: VisitAction[];
 };
 
@@ -48,6 +50,8 @@ export type SchoolVisitSummary = {
   latestAt: number;
   latestKind: 'visit' | VisitAction['kind'];
   latestLabel: string | null;
+  latestCountry: string | null;
+  latestRegion: string | null;
   links: SchoolLinkClicks[];
 };
 

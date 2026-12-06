@@ -48,6 +48,8 @@ School links and portfolio pages opened with a `?ref=` tag start an anonymous, t
 
 The visit tables are managed by the admin Worker's D1 migrations. Apply new migrations before deploying changes to that Worker.
 
+For new visits, the Worker records Cloudflare's estimated country and first-level region when available. The visit history shows these estimates and stores no raw IP addresses.
+
 ## Permanent CV links
 
 CV links use `https://taebin.link/go/<slug>` with or without a trailing slash. Edit the destination in `content/go-links.json` and deploy GitHub Pages to update an existing link. The 13 initial slugs are permanent because submitted CVs can keep using them. Never delete or rename a permanent slug. The build fails if one is missing.
