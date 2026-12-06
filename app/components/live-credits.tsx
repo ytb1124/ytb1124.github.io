@@ -52,25 +52,30 @@ function getFormats(item: Activity): Format[] {
 }
 const credits = activities.map(item => ({ ...item, formats: getFormats(item) }));
 const availableRoles = (Object.keys(roles) as Activity['role'][]).filter(role => credits.some(item => item.role === role));
+const pageSize = 12;
+const initialFilters = { format: null, role: null, limit: pageSize };
 
 export function LiveCredits({locale}:{locale:Locale}) {
   const ko = locale === 'ko';
-  const [format, setFormat] = useState<Format | null>(null);
-  const [role, setRole] = useState<Activity['role'] | null>(null);
-  const visible = credits.filter(item => (!format || item.formats.includes(format)) && (!role || item.role === role));
+  const [{ format, role, limit }, setFilters] = useState<{ format: Format | null; role: Activity['role'] | null; limit: number }>(initialFilters);
+  const matching = credits.filter(item => (!format || item.formats.includes(format)) && (!role || item.role === role));
+  const visible = matching.slice(0, limit);
+  const remaining = matching.length - visible.length;
   return <>
     <div className="credits-filters">
       <fieldset><legend>{ko ? '공연 종류' : 'Event type'}</legend>
-        <div><button type="button" aria-pressed={!format} onClick={() => setFormat(null)}>{ko ? '전체' : 'All'}</button>
-        {(Object.keys(formats) as Format[]).map(key => <button type="button" key={key} aria-pressed={format === key} onClick={() => setFormat(format === key ? null : key)}>{formats[key][locale]}</button>)}</div>
+        <div><button type="button" aria-pressed={!format} onClick={() => setFilters({ format: null, role, limit: pageSize })}>{ko ? '전체' : 'All'}</button>
+        {(Object.keys(formats) as Format[]).map(key => <button type="button" key={key} aria-pressed={format === key} onClick={() => setFilters({ format: format === key ? null : key, role, limit: pageSize })}>{formats[key][locale]}</button>)}</div>
       </fieldset>
       <fieldset><legend>{ko ? '맡은 역할' : 'Role'}</legend>
-        <div><button type="button" aria-pressed={!role} onClick={() => setRole(null)}>{ko ? '전체' : 'All'}</button>
-        {availableRoles.map(key => <button type="button" key={key} aria-pressed={role === key} onClick={() => setRole(role === key ? null : key)}>{roles[key][locale]}</button>)}</div>
+        <div><button type="button" aria-pressed={!role} onClick={() => setFilters({ format, role: null, limit: pageSize })}>{ko ? '전체' : 'All'}</button>
+        {availableRoles.map(key => <button type="button" key={key} aria-pressed={role === key} onClick={() => setFilters({ format, role: role === key ? null : key, limit: pageSize })}>{roles[key][locale]}</button>)}</div>
       </fieldset>
     </div>
-    <p className="credit-result-count" role="status">{ko ? `${visible.length}건` : `${visible.length} ${visible.length === 1 ? 'credit' : 'credits'}`}</p>
-    {!visible.length && <button className="credit-reset" type="button" onClick={() => { setRole(null); setFormat(null); }}>{ko ? '필터 초기화' : 'Clear filters'}</button>}
+    <p className="credit-result-count" role="status">{remaining > 0
+      ? ko ? `총 ${matching.length}건 중 ${visible.length}건 표시` : `Showing ${visible.length} of ${matching.length} credits`
+      : ko ? `${matching.length}건` : `${matching.length} ${matching.length === 1 ? 'credit' : 'credits'}`}</p>
+    {!visible.length && <button className="credit-reset" type="button" onClick={() => setFilters(initialFilters)}>{ko ? '필터 초기화' : 'Clear filters'}</button>}
     <div className="activity-gallery credits-gallery" aria-label={ko ? '공연 참여 기록' : 'Live sound credits'}>
     {visible.map(item => <article className="activity-card" key={item.id}>
       <div className="activity-media">{item.image ? <PortfolioImage src={item.image} alt="" width={600} height={450} sizes="auto, (max-width: 760px) 30vw, 360px"/> : <div className="activity-placeholder" aria-hidden="true">♪</div>}</div>
@@ -83,5 +88,8 @@ export function LiveCredits({locale}:{locale:Locale}) {
       <ul className="credit-tags">{item.formats.map(key => <li key={key}>{formats[key][locale]}</li>)}<li>{roles[item.role]?.[locale] ?? item.role}</li></ul>
     </article>)}
     </div>
+    {remaining > 0 && <button className="credits-more" type="button" onClick={() => setFilters({ format, role, limit: limit + pageSize })}>
+      {ko ? `공연 기록 ${Math.min(remaining, pageSize)}건 더 보기` : `Show ${Math.min(remaining, pageSize)} more credits`}
+    </button>}
   </>;
 }

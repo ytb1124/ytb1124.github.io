@@ -53,27 +53,38 @@ for (const [, role, organization] of experience.highlights) {
 }
 const publicBySlug = new Map(projects.filter(project => !project.hidden).map(project => [project.slug, project]));
 const catalog = [...new Set(site.sections.flatMap(section => section.projectSlugs))].map(slug => publicBySlug.get(slug)).filter(Boolean);
+const catalogPages = { en: readPage('projects'), ko: readPage('ko/projects') };
 assert.deepEqual(simple.projectSlugs, catalog.map(project => project.slug), 'Catalog order, additions, removals, and hidden projects must match the main catalog');
 for (const project of catalog) {
-  // /projects shows "Name (Subtitle)" as a name with a subtitle under it.
   copied(project.title);
-  const projectsText = readPage('projects').text;
-  for (const part of project.title.match(/^(.*?)\s*\((.+)\)$/)?.slice(1) ?? [project.title]) {
-    assert.ok(projectsText.includes(normalize(part)), `Original /projects is missing shared copy: ${part}`);
-  }
-  // The board on /projects shows titles only; the summary lives on the detail page.
   copied(project.summary?.en ?? project.description, `projects/${project.slug}`);
   const story = summaries[project.slug];
   copied(story?.en?.action, `projects/${project.slug}`);
   for (const locale of ['en','ko']) {
     const route = `${locale === 'ko' ? 'ko/' : ''}projects/${project.slug}`;
     const page = readPage(route);
+    const title = locale === 'ko' ? project.titleKo ?? project.title : project.title;
+    const parts = title.match(/^(.*?)\s*\((.+)\)$/);
+    const description = project.catalogDescription?.[locale] ?? parts?.[2] ?? project.summary?.[locale] ?? (locale === 'en' ? project.description : undefined);
+    assert.ok(catalogPages[locale].text.includes(normalize(title)), `Missing project title for /${route}`);
+    if (description) {
+      assert.ok(catalogPages[locale].text.includes(normalize(description)), `Missing catalog description for /${route}`);
+      assert.ok(page.text.includes(normalize(description)), `Missing matching introduction in /${route}`);
+    }
     for (const stage of ['situation','task','action','result']) {
       const value = story?.[locale]?.[stage];
       if (value?.trim()) assert.ok(page.text.includes(normalize(value)), `Missing ${stage} in /${route}`);
     }
   }
-  if (project.plannedSubmission) copied(project.plannedSubmission.description.en, `projects/${project.slug}`);
+  if (project.plannedSubmission) {
+    const submission = project.plannedSubmission;
+    copied(submission.citation, 'publications');
+    for (const locale of ['en', 'ko']) {
+      const route = `${locale === 'ko' ? 'ko/' : ''}projects/${project.slug}`;
+      const note = submission.projectNote[locale];
+      assert.ok(readPage(route).text.includes(normalize(note)), `Missing submission note in /${route}`);
+    }
+  }
   for (const resource of project.resources ?? []) assert.ok(simple.links.includes(resource.href), `Missing project resource: ${resource.href}`);
 }
 const ir = catalog.find(project => project.slug === 'corrective-impulse-response');
@@ -95,6 +106,11 @@ for (const prefix of ['', 'ko/']) {
   const projectsOverview = readPage(prefix + 'projects');
   const works = production.selectedProjects.projects.map(work => [work.slug ?? work.id, overview, `${musicPath}/#production-projects`, musicPath]);
   const tools = production.software.filter(tool => tool.projectSlug).map(tool => [tool.projectSlug, projectsOverview, `${projectsPath}/#production-tools`, projectsPath]);
+  for (const [slug] of tools) {
+    const project = publicBySlug.get(slug);
+    const title = prefix ? project.titleKo ?? project.title : project.title;
+    assert.ok(projectsOverview.text.includes(normalize(title)), `Missing tool title for ${prefix}music-production/${slug}`);
+  }
   for (const [slug, listing, back, menu] of [...works, ...tools]) {
     const path = `${musicPath}/${slug}/`;
     assert.ok(listing.links.includes(path), `Missing card link to ${path}`);

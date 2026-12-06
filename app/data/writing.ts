@@ -7,6 +7,8 @@ export function getSelectedWriting(locale: Locale) {
   const copy = site.pageContent[locale].experience;
   const project = allProjects.find(item => item.slug === writingProjectSlug);
   const resources = project ? getProjectResources(project, locale) : [];
+  const paper = resources.find(resource => resource.kind === 'paper');
+  const article = resources.find(resource => resource.kind === 'article');
   return [
     {
       id: 'conference-paper',
@@ -17,7 +19,8 @@ export function getSelectedWriting(locale: Locale) {
       citation: copy.paperCitation,
       award: copy.writingAward,
       lang: locale,
-      href: resources.find(resource => resource.kind === 'paper')?.href,
+      href: paper?.href,
+      linkLabel: paper?.label[locale],
     },
     {
       id: 'magazine-article',
@@ -27,7 +30,8 @@ export function getSelectedWriting(locale: Locale) {
       title: copy.magazineTitle.replace(/\s*↗$/, ''),
       citation: copy.magazineCitation,
       lang: locale,
-      href: resources.find(resource => resource.kind === 'article')?.href,
+      href: article?.href,
+      linkLabel: article?.label[locale],
     },
   ].filter(item => project && item.title);
 }

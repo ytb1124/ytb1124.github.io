@@ -389,7 +389,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   .site-frame main :is(
     .career-highlights > h2, .experience-extra > h2, .compact-section-head h2,
     .about-research h2, .profile-story-details > h2, .profile-media h2,
-    .contribution-box h2, .project-depth > h2, .home-research .section-head h2,
+    .contribution-box h2, .home-research .section-head h2,
     .home-contact h3
   ) { font-size: var(--fs-h2) !important; line-height: 1.35 !important; }
 

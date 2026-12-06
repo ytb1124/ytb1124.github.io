@@ -4,32 +4,54 @@
     "year": "2025",
     "category": "Acoustics system",
     "title": "Compensation Filter for Live Venues",
-    "description": "A live six-channel hybrid system combining per-channel FIR compensation filters for the initial response with a separately applied target-hall reverberation tail.",
-    "question": "Can the acoustic character of another venue be reproduced in the current space?",
+    "description": "A six-channel live system that corrects the initial response with path-specific FIR filters and adds the target hall’s late reverberation separately.",
+    "catalogDescription": {
+      "en": "Built a six-channel live sound system to bring another hall’s early reflections and reverberation into the venue.",
+      "ko": "다른 홀의 초기 반사음과 잔향을 공연장에 구현하기 위해 6채널 라이브 음향 시스템을 만들었습니다."
+    },
+    "question": "Can a live venue approximate another hall’s initial response and reverberation?",
     "image": "/images/projects/corrective-ir-thumbnail-en.png",
     "gallery": [
       "/framer/projects/corrective-impulse-response/04.jpg",
       "/framer/projects/corrective-impulse-response/05.jpg",
       "/framer/projects/corrective-impulse-response/01.png",
       "/framer/projects/corrective-impulse-response/02.jpeg",
-      "/framer/projects/corrective-impulse-response/03.png"
+      "/images/projects/corrective-ir-speaker-layout.png"
     ],
-    "video": "https://www.youtube.com/embed/yETAUxZCYX4?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=1&mute=1",
+    "galleryCaptions": [
+      {"en": "DIMA Jiseong Hall during system setup, seen from the audience.", "ko": "시스템 설치 중 객석에서 바라본 지성홀."},
+      {"en": "Generating FIR files and operating the system at front of house.", "ko": "공연장 믹싱 자리(FOH)에서 필터를 생성하고 시스템을 운용하는 화면."},
+      {"en": "The Max/MSP patch for six-channel convolution and separate reverberation processing.", "ko": "6채널 보정과 잔향 처리를 위한 Max/MSP 패치."},
+      {"en": "Rigging the AB microphone pair above the stage.", "ko": "무대 위에 AB 마이크를 설치하는 모습."},
+      {"en": "Layout of the six surround loudspeakers, each with its own FIR filter.", "ko": "스피커마다 FIR 필터를 하나씩 적용한 6채널 서라운드 배치도."}
+    ],
+    "processSteps": [
+      {
+        "heading": {"en": "Measure the hall and design the filters", "ko": "공연장 측정과 필터 설계"},
+        "image": "/images/projects/corrective-ir-speaker-layout.png"
+      },
+      {
+        "heading": {"en": "Apply the filters during playback", "ko": "공연 재생에 필터 적용"},
+        "image": "/framer/projects/corrective-impulse-response/05.jpg"
+      }
+    ],
+    "video": "https://www.youtube.com/embed/yETAUxZCYX4?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1",
     "resources": [
+      {
+        "href": "/go/corrective-ir-technical-report",
+        "primary": true,
+        "label": {
+          "en": "Technical report ↗",
+          "ko": "기술 보고서 (영문) ↗"
+        }
+      },
       {
         "href": "/go/corrective-ir-paper",
         "hrefKo": "/go/corrective-ir-paper-ko",
         "kind": "paper",
         "label": {
-          "en": "Conference paper ↗",
-          "ko": "발표 논문 ↗"
-        }
-      },
-      {
-        "href": "/go/corrective-ir-technical-report",
-        "label": {
-          "en": "Technical report ↗",
-          "ko": "기술 보고서 (영문) ↗"
+          "en": "Acoustical Society of Korea conference paper ↗",
+          "ko": "한국음향학회 발표논문 ↗"
         }
       },
       {
@@ -37,42 +59,34 @@
         "hrefKo": "/go/stage-sound-article-ko",
         "kind": "article",
         "label": {
-          "en": "Magazine article ↗",
-          "ko": "관련 기고문 ↗"
-        }
-      },
-      {
-        "href": "/projects/room-correction-listening-study",
-        "localized": true,
-        "label": {
-          "en": "Related study on energy-based correction",
-          "ko": "관련 연구 · 좌석별 에너지 보정"
+          "en": "Stage Sound Magazine article ↗",
+          "ko": "무대음향협회 기고문 ↗"
         }
       }
     ],
     "repository": "https://github.com/ytb1124/drama-space-max",
     "body": [
-      "I measured each surround speaker at the center of the fourth row in DIMA Concert Hall. For each speaker, I aligned its impulse response with the one from Sir Jack Lyons Concert Hall and designed a filter for the difference between their early reflections.",
-      "I limited the correction to 125 Hz–4 kHz and capped the gain where the venue’s response was weak. During playback, the main speakers carried the direct sound. The surround speakers reproduced the corrected early reflections, and I added the target hall’s reverberation from about 200 ms onward."
+      "At DIMA Jiseong Hall, I used the center of the fourth row as the system-alignment reference. For filter design, I played a test signal through each of the six surround loudspeakers in turn and recorded it with an AB microphone pair above the stage. I aligned each path’s direct arrival with the Sir Jack Lyons Concert Hall impulse response and designed a gain-limited FIR for 125 Hz–4 kHz, focusing on the first 40 ms.",
+      "The main PA carried the direct sound and primary mix. I sent the same stage microphone input to six surround channels, applied the channel-specific FIRs in Max/MSP, and used Convology XT to add the target hall’s reverberation from about 200 ms onward."
     ],
     "status": "Working prototype",
     "titleKo": "라이브 공연장을 위한 보정 필터",
     "summary": {
-      "en": "In live performance, the filters improved the perceived match to the target hall’s acoustics.",
-      "ko": "라이브 공연에서 필터를 적용하자 공연장의 울림이 목표 홀에 더 가깝게 들렸습니다."
+      "en": "My impression during the live performance was that the venue’s reverberation sounded closer to the target hall’s.",
+      "ko": "공연에서 시스템을 적용했을 때, 제 귀에는 공연장의 잔향이 목표 홀의 잔향에 더 가깝게 들렸습니다."
     },
     "contribution": {
       "problem": {
-        "en": "I asked how to reduce the current venue’s effect when playing a target hall IR through its speakers.",
-        "ko": "공연장에서 다른 공연장의 IR을 컨볼루션할 때 현재 공연장의 IR이 다시 더해지는 문제를 다뤘습니다."
+        "en": "I asked how to compensate for the effect of the current venue and its loudspeakers when using a target hall IR.",
+        "ko": "다른 홀의 임펄스 응답을 재생할 때 현재 공연장과 스피커가 소리에 미치는 영향을 보정하고자 했습니다."
       },
       "design": {
-        "en": "I captured six surround-speaker responses and built a live system that corrects the early response and adds the target reverberation separately.",
-        "ko": "여섯 개의 서라운드 스피커 경로를 캡처하고 초기 응답 보정과 목표 잔향을 따로 처리하는 실시간 시스템을 만들었습니다."
+        "en": "I measured six surround-to-stage paths and built a live system that corrects the initial response and adds the target reverberation separately.",
+        "ko": "서라운드 스피커 여섯 대에서 무대 마이크까지의 경로를 측정하고, 초기 응답 보정과 목표 잔향을 따로 처리하는 실시간 시스템을 만들었습니다."
       },
       "analysis": {
-        "en": "I compared the first 40 ms in the 125 Hz–4 kHz band at fourth-row center. Mean error fell from 2.69 to 2.24 dB using the data used to create the filters.",
-        "ko": "객석 4열 중앙에서 초기 40 ms·125 Hz–4 kHz 구간을 비교했습니다. 결과적으로 필터 생성에 사용한 자료에서 평균 오차가 2.69→2.24 dB로 줄었습니다."
+        "en": "I applied the saved FIRs offline to the stage recordings used to design them. Early decay time in the 500 Hz octave band lengthened on five of the six paths.",
+        "ko": "필터 설계에 사용한 무대 녹음에 각 FIR 필터를 오프라인으로 적용했습니다. 500 Hz 옥타브 대역의 초기 감쇠 시간은 여섯 경로 중 다섯 경로에서 길어졌습니다."
       },
       "tools": {
         "en": "I used Python for IR alignment and filter generation, and Max/MSP and Convology XT for playback. AI helped me write the Python code.",
@@ -82,16 +96,16 @@
     "imageKo": "/images/projects/corrective-ir-thumbnail-ko.png",
     "highlights": {
       "en": [
-        "When speakers reproduce another hall’s impulse response, the venue adds its own reflections.",
-        "Aimed to match the target hall’s early reflections with a compensation filter for each speaker.",
-        "Designed six FIR filters in Python from measured speaker paths and built a Max/MSP convolver.",
-        "In live performance, the filters improved the perceived match to the target hall’s acoustics."
+        "The playback loudspeakers and room still shape the sound after a target hall impulse response is applied.",
+        "Correct the initial response with channel-specific filters and add the target hall’s late reverberation separately.",
+        "Measured six loudspeaker-to-stage paths, designed FIRs in Python, and applied them in Max/MSP.",
+        "Offline filtering lengthened 500 Hz early decay time on five of the six measured paths."
       ],
       "ko": [
-        "스피커로 다른 홀의 임펄스 응답을 재생하면, 현재 공연장의 반사음이 그 위에 더해집니다.",
-        "스피커마다 보정 필터를 적용해 목표 홀의 초기 반사음에 맞추는 것을 목표로 했습니다.",
-        "측정한 스피커 경로로 Python에서 FIR 필터 6개를 설계하고, Max/MSP 컨볼버를 만들었습니다.",
-        "실제 공연에서 필터를 적용하자 목표 홀의 음향에 더 가깝게 들렸습니다."
+        "다른 홀의 임펄스 응답을 적용해도 재생 공연장의 스피커와 공간이 소리를 다시 바꿉니다.",
+        "채널별 필터로 초기 응답을 보정하고 목표 홀의 후기 잔향은 별도로 더했습니다.",
+        "서라운드에서 무대까지의 경로 여섯 개를 측정해 Python으로 FIR 필터를 설계하고, Max/MSP에서 적용했습니다.",
+        "오프라인 비교에서 여섯 경로 중 다섯 경로의 500 Hz 대역 초기 감쇠 시간이 길어졌습니다."
       ]
     }
   },
@@ -102,73 +116,81 @@
     "title": "Predicting Room Correction Across Listening Positions",
     "titleKo": "청취 위치별 룸 보정 효과 예측",
     "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
-    "description": "A headphone listening study of perceived similarity to a target concert hall at four seats, with and without a correction designed at the center.",
+    "description": "A headphone listening study comparing four seats with and without energy-based compensation designed at the center position.",
+    "catalogDescription": {
+      "en": "Tested how a correction designed at the center seat changes what listeners hear at four seats.",
+      "ko": "중앙 좌석에 맞춘 보정이 네 좌석에서 어떻게 들리는지 비교했습니다."
+    },
     "summary": {
-      "en": "Mean rating changes followed the predicted order. Next, test signed C20 error and early spectra.",
-      "ko": "좌석별 평균 유사도 점수의 변화는 예측한 순서와 일치했습니다. 다음에는 부호를 고려한 C20 오차와 초기음 스펙트럼을 검토할 예정입니다."
+      "en": "The model correctly ranked the three seats away from the center by how much the correction would help. In the listening test, the center and one other seat sounded closer to the target hall on average. Ratings fell at the other two seats.",
+      "ko": "중앙을 제외한 세 좌석의 보정 효과 순위는 예측과 같았습니다. 청취 평가에서는 중앙과 다른 한 좌석의 소리가 평균적으로 목표 홀에 더 가까워졌습니다. 나머지 두 좌석의 점수는 내려갔습니다."
     },
     "image": "/images/room-correction/jiseong-hall-stage.jpg",
     "gallery": [
       "/images/room-correction/jiseong-hall-stage.jpg",
-      "/images/room-correction/microphone-p08.jpg"
+      "/images/room-correction/measurement-positions.png"
     ],
     "body": [
-      "Average similarity ratings on a 0–100 scale for speech, bongos, and orchestra. The analysis includes the 10 of 21 listeners who met the screening criteria. C marks the center seat where the filter was designed."
+      "The results use ratings from 10 listening-test participants who compared the sound to the target hall, Konzerthaus Berlin’s Small Hall.",
+      "The table averages the change in 0–100 ratings before and after correction across three audio clips. A plus means a closer match."
     ],
     "status": "Listening study",
     "resources": [
       {
         "href": "/go/room-correction-paper",
         "label": {
-          "en": "Read paper",
-          "ko": "영문 논문 읽기"
+          "en": "Read manuscript ↗",
+          "ko": "영문 원고 읽기 ↗"
         },
-        "kind": "paper"
-      },
-      {
-        "href": "/projects/corrective-impulse-response",
-        "localized": true,
-        "label": {
-          "en": "Earlier project on inverse filtering",
-          "ko": "이전 연구 · 공연장 역필터 설계"
-        }
+        "kind": "paper",
+        "primary": true
       }
     ],
     "plannedSubmission": {
       "venue": "IEEE VR 2027 SA4ME Workshop",
       "href": "https://sites.google.com/view/sa4me/home",
       "label": {
-        "en": "Preparing submission",
-        "ko": "논문 제출 준비 중"
+        "en": "Under review",
+        "ko": "원고 심사 중"
       },
-      "description": {
-        "en": "Taebin Yoo and Inmo Yeon (corresponding author, ETRI). We are revising the manuscript for submission.",
-        "ko": "유태빈 · 연인모(한국전자통신연구원, 교신저자). 워크숍 제출을 목표로 원고를 수정하고 있습니다."
+      "citation": "Yoo, T., & Yeon, I. (under review). Predicting the position-dependent effect of energy-based compensation in loudspeaker-based acoustic matching.",
+      "projectNote": {
+        "en": "We submitted this study of how room correction changes from seat to seat.",
+        "ko": "좌석에 따라 음향 보정 효과가 어떻게 달라지는지 다룬 연구를 제출했습니다."
       }
     },
     "galleryCaptions": [
       {
-        "en": "The fixed sound source onstage at Jiseong Concert Hall.",
-        "ko": "지성관 콘서트홀 무대 중앙에 고정한 측정용 스피커."
+        "en": "Fixed loudspeaker at center stage in DIMA Jiseong Hall.",
+        "ko": "동아방송예술대학교 지성홀 무대 중앙에 고정한 측정용 스피커."
       },
       {
-        "en": "Measurement microphone at P08, seat H18.",
-        "ko": "P08(H열 18번)에 놓은 측정 마이크."
+        "en": "All 12 measurement positions. The four filled markers (PR, P04, P05, P08) were used in the headphone test (Fig. 2).",
+        "ko": "전체 측정 위치 12곳. 녹색으로 표시한 PR, P04, P05, P08은 헤드폰 실험에 사용했습니다(원고 그림 2)."
       }
     ],
     "galleryPosition": "intro",
+    "overviewFigure": {
+      "src": "/images/room-correction/study-overview.png",
+      "width": 2800,
+      "height": 980,
+      "caption": {
+        "en": "One correction tuned at the center, applied across seats. The right panel compares the predictions with what listeners heard.",
+        "ko": "중앙 좌석에 맞춘 보정을 여러 자리에 적용했습니다. 오른쪽은 좌석별 예측과 실제 청취 평가 결과입니다."
+      }
+    },
     "highlights": {
       "en": [
-        "When a filter is tuned at the center seat, its effect varies with the room response at other seats.",
-        "Expected the early-to-late energy ratio (C20) to predict changes in similarity to the target hall.",
-        "In a headphone test, listeners rated each seat’s match to the target hall with and without correction.",
-        "Mean rating changes followed the predicted order. Next, test signed C20 error and early spectra."
+        "Earlier work tuned the correction for a single seat, leaving its effect elsewhere in the hall unclear.",
+        "Used the early-to-late energy ratio (C20) to predict which seats would benefit from the same center-seat correction.",
+        "Measured 12 seats and tested four in headphones with one center-seat correction.",
+        "The three off-center seats ranked as predicted. Scores rose at the center and one other seat and fell at the remaining two."
       ],
       "ko": [
-        "가운데 좌석에 맞춘 필터는 다른 좌석의 룸 응답에 따라 효과가 달라집니다.",
-        "초기·후기 에너지 비(C20)로 목표 홀과의 유사도 변화를 예측할 수 있다고 보았습니다.",
-        "헤드폰 청취 실험에서 참가자들이 보정 전후로 각 좌석이 목표 홀과 얼마나 비슷한지 평가했습니다.",
-        "평균 평가 변화는 예측한 순서를 따랐습니다. 다음에는 부호가 있는 C20 오차와 초기 스펙트럼을 검증합니다."
+        "기존 연구가 한 좌석에 맞춰 설계한 보정이 다른 자리에서 어떻게 들리는지 확인하고자 했습니다.",
+        "초기 음향 에너지와 후기 음향 에너지의 비(C20)로 중앙에 맞춘 보정의 좌석별 효과를 예측했습니다.",
+        "객석 12곳을 측정한 뒤 중앙 좌석에 맞춘 하나의 보정을 4곳에서 헤드폰으로 평가했습니다.",
+        "중앙을 제외한 세 좌석의 순위는 예측과 같았습니다. 중앙과 다른 한 좌석의 점수는 올랐고, 나머지 두 곳은 내려갔습니다."
       ]
     }
   },
@@ -182,42 +204,48 @@
     "image": "/images/projects/tutti-soundscape.jpg",
     "gallery": [
       "/framer/projects/spatial-renderer-system-identification/01.jpeg",
-      "/framer/projects/spatial-renderer-system-identification/02.jpeg",
       "/images/projects/l-isa-studio-soundscape.png"
     ],
     "resources": [
       {
         "href": "https://taebin.link/tutti/",
+        "primary": true,
         "label": {
           "en": "Open Tutti ↗",
           "ko": "Tutti 실행하기 ↗"
         }
       },
       {
-        "href": "/go/sound-xr-report-ko",
+        "href": "/go/sound-xr-report",
+        "hrefKo": "/go/sound-xr-report-ko",
         "label": {
-          "en": "Sound xR report (Korean) ↗",
-          "ko": "Sound xR 보고서 · 한국어 ↗"
+          "en": "Sound xR Image report ↗",
+          "ko": "Sound xR Image 보고서 ↗"
         }
       },
       {
-        "href": "/go/sound-xr-report",
+        "href": "/go/sound-xr-report-ko",
+        "hrefKo": "/go/sound-xr-report",
+        "alternateLanguage": true,
         "label": {
-          "en": "Sound xR report (English) ↗",
+          "en": "Sound xR report (Korean) ↗",
           "ko": "Sound xR 보고서 · 영어 ↗"
         }
       },
       {
-        "href": "/go/l-isa-report-ko",
+        "href": "/go/l-isa-report",
+        "hrefKo": "/go/l-isa-report-ko",
         "label": {
-          "en": "L-ISA Studio report (Korean) ↗",
-          "ko": "L-ISA Studio 보고서 · 한국어 ↗"
+          "en": "L-ISA Studio report ↗",
+          "ko": "L-ISA Studio 보고서 ↗"
         }
       },
       {
-        "href": "/go/l-isa-report",
+        "href": "/go/l-isa-report-ko",
+        "hrefKo": "/go/l-isa-report",
+        "alternateLanguage": true,
         "label": {
-          "en": "L-ISA Studio report (English) ↗",
+          "en": "L-ISA Studio report (Korean) ↗",
           "ko": "L-ISA Studio 보고서 · 영어 ↗"
         }
       },
@@ -236,8 +264,8 @@
     "status": "Measured study",
     "titleKo": "Tutti (이머시브 오디오 프로세서)",
     "summary": {
-      "en": "Models panning in L-ISA and Sound xR Image.",
-      "ko": "L-ISA와 Sound xR Image의 패닝을 모델링합니다."
+      "en": "Built Tutti around the panning behavior observed in the two studies.",
+      "ko": "두 시스템을 측정해 확인한 동작을 바탕으로 Tutti를 만들었습니다."
     },
     "contribution": {
       "problem": {
@@ -263,12 +291,8 @@
         "ko": "Sound xR Image 연구의 측정 환경."
       },
       {
-        "en": "Sound xR Image signal routing in the DME7 configuration.",
-        "ko": "DME7 구성에서의 Sound xR Image 신호 라우팅."
-      },
-      {
-        "en": "L-ISA Studio: the Soundscape view in L-ISA Controller v3.2.2.12429, showing the speaker layout and source position.",
-        "ko": "L-ISA Studio의 Soundscape 화면. L-ISA Controller v3.2.2.12429에서 스피커 배치와 음원 위치를 보여줍니다."
+        "en": "Speaker layout and source position in L-ISA Studio.",
+        "ko": "L-ISA Studio에서 설정한 스피커 배치와 음원 위치."
       }
     ]
   },
@@ -337,6 +361,10 @@
     "category": "Instrument",
     "title": "Personalized Electronic Drums",
     "description": "A Max/MSP drum module with velocity zones and sample layers shaped around an individual performer’s dynamic range.",
+    "catalogDescription": {
+      "en": "Built a Max/MSP module that adjusts an electronic drum kit’s response to one drummer’s touch.",
+      "ko": "한 드러머의 터치에 맞춰 전자드럼의 반응을 조절하는 Max/MSP 모듈을 만들었습니다."
+    },
     "question": "Can an electronic drum kit be tuned to match one drummer’s touch?",
     "image": "/framer/projects/electronic-drums/cover.png",
     "gallery": [
@@ -344,11 +372,42 @@
       "/framer/projects/electronic-drums/01.jpeg",
       "/framer/projects/electronic-drums/02.jpeg"
     ],
+    "galleryCaptions": [
+      {"en": "The Max/MSP patch that maps strikes to samples.", "ko": "타격을 샘플에 연결하는 Max/MSP 패치."},
+      {"en": "A commercial electronic kit’s pads sent MIDI to my Max/MSP sound module.", "ko": "상용 전자드럼 패드의 MIDI 신호를 직접 만든 Max/MSP 모듈로 받아 소리를 냈습니다."},
+      {"en": "The Max/MSP module running on the laptop beside the drummer.", "ko": "드러머 옆 노트북에서 실행 중인 Max/MSP 모듈."}
+    ],
+    "processSteps": [
+      {
+        "heading": {"en": "Tune how the kit responds to each hit", "ko": "타격 세기에 따른 드럼 세트의 반응 조정"},
+        "image": "/framer/projects/electronic-drums/cover.png"
+      },
+      {
+        "heading": {"en": "Give the hi-hat its own pedal control", "ko": "하이햇 페달에 열림 정도 연결"},
+        "image": "/framer/projects/electronic-drums/01.jpeg"
+      },
+      {
+        "heading": {"en": "Use the module in a hybrid kit", "ko": "하이브리드 드럼 세트에 모듈 적용"},
+        "image": "/framer/projects/electronic-drums/02.jpeg"
+      }
+    ],
+    "resources": [
+      {
+        "href": "/reports/electronic-drums-en.pdf",
+        "hrefKo": "/reports/electronic-drums-ko.pdf",
+        "primary": true,
+        "label": {
+          "en": "Technical report ↗",
+          "ko": "기술 보고서 ↗"
+        }
+      }
+    ],
     "repository": "https://github.com/ytb1124/performer-tailored-electronic-drums",
     "video": "https://www.youtube.com/embed/8SJBnzdwtaA?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3",
     "body": [
-      "For the snare and ride, I adjusted two things separately. The strength of a stroke determines which recorded sample plays and how loud it is. I set the switching points by hand for each instrument so the drummer could reach its softer and harder sounds.",
-      "The hi-hat needed a different control. I used the pedal position (MIDI CC4) to set how open the hi-hat sounds while the stick controlled the level of each hit."
+      "I adjusted how each drum responded to the player’s touch. On the kick and toms, MIDI velocity shaped how loud each hit sounded. On the snare and ride, I also set the velocity ranges that switch between samples of softer and harder hits.",
+      "For the hi-hat, the pedal position (MIDI CC4) selected samples from open to closed. How hard the drummer struck the pad controlled the level of each hit.",
+      "In this hybrid setup, my Max/MSP module provided the drum sounds and the hi-hat and cymbals stayed acoustic."
     ],
     "status": "Working prototype",
     "titleKo": "연주자 맞춤 전자드럼",
@@ -362,8 +421,8 @@
         "ko": "전자드럼의 소리 반응을 한 연주자의 연주 다이나믹에 맞추고 싶었습니다."
       },
       "design": {
-        "en": "I built a Max/MSP module with adjustable snare and ride sample ranges, hi-hat control, and separate mixing settings for each drum.",
-        "ko": "스네어·라이드 샘플 선택 구간과 하이햇 반응, 드럼별 믹싱을 조절하는 Max/MSP 모듈을 만들었습니다."
+        "en": "I built a Max/MSP module to tune the kit’s response to MIDI velocity, switch snare and ride samples by strike strength, and switch hi-hat samples by pedal position.",
+        "ko": "드럼 세트의 벨로시티 반응을 조정하고, 스네어·라이드는 타격 세기, 하이햇은 페달 위치에 따라 샘플을 바꾸는 Max/MSP 모듈을 만들었습니다."
       },
       "analysis": {
         "en": "I adjusted the mapping manually for one player. Velocity distributions and a before/after comparison are still needed.",
@@ -378,13 +437,13 @@
       "en": [
         "An electronic kit’s response to soft and hard strokes can differ from what a drummer expects.",
         "Set out to match the kit’s dynamic response to one drummer’s touch.",
-        "Built a Max/MSP module and tuned the snare and ride sounds for different stroke strengths.",
+        "Built a Max/MSP module and tuned how the kit responds to the drummer’s touch.",
         "The drummer said it was easier to play each phrase with the dynamics they intended onstage."
       ],
       "ko": [
         "전자드럼은 약하게, 세게 칠 때의 반응이 연주자가 기대한 것과 다를 수 있습니다.",
         "한 드러머의 터치에 맞게 드럼의 셈여림 반응을 맞추는 것을 목표로 했습니다.",
-        "Max/MSP 모듈을 만들고, 타격 세기에 따라 스네어와 라이드 소리를 조정했습니다.",
+        "Max/MSP 모듈을 만들고 드럼 세트의 타격 반응을 연주자의 터치에 맞췄습니다.",
         "드러머는 무대에서 의도한 셈여림으로 각 프레이즈를 연주하기가 더 쉬워졌다고 말했습니다."
       ]
     }
@@ -395,19 +454,38 @@
     "category": "Technology",
     "title": "Passaggio (Audio-to-MIDI Editor)",
     "ongoing": true,
-    "description": "An audio-to-MIDI workspace exploring model adaptation, held-out evaluation, and the gap between rendered music and real recordings.",
+    "description": "A Mac app for separating band recordings, turning instrumental parts into MIDI, and editing them in a piano roll.",
     "question": "Can audio-to-MIDI transcription preserve a performer’s phrasing and dynamics in a concert video shot on a phone?",
-    "image": "/images/passaggio/piano-editor.png",
+    "image": "/images/passaggio/midi-editor.jpg",
+    "imageKo": "/images/passaggio/midi-editor-ko.jpg",
     "gallery": [
-      "/images/passaggio/piano-editor.png",
-      "/images/passaggio/start.png",
-      "/images/passaggio/piano-transcription.png",
-      "/images/passaggio/drum-editor.png"
+      "/images/passaggio/stem-mixer.jpg",
+      "/images/passaggio/midi-editor.jpg",
+      "/images/passaggio/import.jpg",
+      "/images/passaggio/studio-preview.jpg"
+    ],
+    "galleryKo": {
+      "/images/passaggio/stem-mixer.jpg": "/images/passaggio/stem-mixer-ko.jpg",
+      "/images/passaggio/midi-editor.jpg": "/images/passaggio/midi-editor-ko.jpg",
+      "/images/passaggio/import.jpg": "/images/passaggio/import-ko.jpg",
+      "/images/passaggio/studio-preview.jpg": "/images/passaggio/studio-preview-ko.jpg"
+    },
+    "processSteps": [
+      {
+        "heading": {"en": "Split and listen to the parts", "ko": "합주를 파트별로 나눠 듣기"},
+        "image": "/images/passaggio/stem-mixer.jpg"
+      },
+      {
+        "heading": {"en": "Correct notes and export MIDI", "ko": "음표를 다듬고 MIDI로 내보내기"},
+        "image": "/images/passaggio/midi-editor.jpg"
+      }
     ],
     "repository": "https://github.com/ytb1124/passaggio",
+    "video": "https://www.youtube-nocookie.com/embed/6WiqEygASok?rel=0&playsinline=1",
+    "videoKo": "https://www.youtube-nocookie.com/embed/PsU7oFiptLc?rel=0&playsinline=1",
     "body": [
-      "In the bass demo, Basic Pitch turns a recording into a first draft of the part. A musician can play those notes back in the piano roll, move a misplaced note or shorten one that rings too long, then listen again before exporting the MIDI.",
-      "For drums, HT-Demucs isolates the kit and ADTOF identifies the hits. The evaluation compares the original model with a fine-tuned version on 23 real drum recordings."
+      "Drop in a rehearsal recording or phone video. Passaggio separates vocals, drums, bass, and the remaining instruments so you can listen to each part on its own before turning it into MIDI.",
+      "In the piano roll, the bar lines follow the beat of the recording. Listen back, correct a note’s pitch, timing, length, or velocity, then export the edited MIDI to a DAW."
     ],
     "status": "Working prototype",
     "titleKo": "Passaggio (오디오-MIDI 편집기)",
@@ -463,6 +541,18 @@
     ],
     "resources": [
       {
+        "href": "https://github.com/ytb1124/passaggio/releases/download/v0.4.4/Passaggio_0.4.4_aarch64.dmg",
+        "primary": true,
+        "macDownload": {
+          "repository": "ytb1124/passaggio",
+          "assetSuffix": "_aarch64.dmg"
+        },
+        "label": {
+          "en": "Download for Apple Silicon Macs ↓",
+          "ko": "Apple Silicon Mac용 다운로드 ↓"
+        }
+      },
+      {
         "href": "https://github.com/ytb1124/passaggio/blob/main/eval/BEST_RESULTS.md",
         "label": {
           "en": "Experiment report ↗",
@@ -504,40 +594,32 @@
     },
     "galleryCaptions": [
       {
-        "en": "Piano roll: inspect generated notes and adjust timing, pitch, length, and velocity. Captured from the Passaggio macOS app.",
-        "ko": "피아노 롤: 생성된 음표를 확인하고 타이밍·음높이·길이·벨로시티를 수정하는 화면입니다. Passaggio macOS 앱에서 캡처했습니다."
+        "en": "The stem mixer displays waveforms and playback controls for the separated parts.",
+        "ko": "스템 믹서에서 분리된 파트의 파형을 보고 각 파트를 재생합니다."
       },
       {
-        "en": "Start a session: upload a full song for stem separation, or choose an instrument workspace for MIDI conversion.",
-        "ko": "시작 화면: 전체 곡의 스템 분리를 시작하거나, 악기별 MIDI 변환 작업 공간을 선택합니다."
+        "en": "The MIDI editor shows the transcribed notes on the song’s beat grid.",
+        "ko": "MIDI 편집기에 전사된 음표가 곡의 박자에 맞춘 그리드 위에 표시됩니다."
       },
       {
-        "en": "Piano transcription: a 30-second audio fixture was converted in the app, producing 514 MIDI events. This screenshot predates the conversion update shown in the demo.",
-        "ko": "피아노 전사: 앱에서 30초 오디오를 변환해 514개 MIDI 이벤트를 생성한 화면입니다. 사진은 데모 영상의 변환 업데이트 이전에 촬영했습니다."
+        "en": "Start from a song or video, or choose a mode for a single instrument recording.",
+        "ko": "곡이나 영상을 올리거나, 악기 하나만 녹음한 파일에 맞는 변환 모드를 고릅니다."
       },
       {
-        "en": "Drum editing: a saved ADTOF result for MDB MusicDelta_FunkJazz opened as MIDI in the app. The screenshot shows an imported evaluation artifact.",
-        "ko": "드럼 편집: MDB MusicDelta_FunkJazz의 저장된 ADTOF 결과를 앱에서 MIDI로 연 화면입니다. 평가 산출물을 불러온 장면입니다."
+        "en": "Compare the studio preview with the original and change the instrument assigned to each track.",
+        "ko": "원본과 스튜디오 미리 듣기를 비교하고 트랙마다 재생할 악기를 바꿉니다."
       }
-    ],
-    "demo": {
-      "src": "/videos/passaggio-bass-demo.mp4",
-      "poster": "/images/passaggio/demo-poster.jpg",
-      "captions": {
-        "en": "/videos/passaggio-demo-en.vtt",
-        "ko": "/videos/passaggio-demo-ko.vtt"
-      },
-      "description": {
-        "en": "Recorded in the updated macOS app on 25 October 2026: a 20-second bass recording is converted, inspected, edited, and previewed. Silent demo; file selection and processing waits are shortened.",
-        "ko": "2026년 10월 25일 업데이트된 macOS 앱에서 촬영했습니다. 20초 베이스 오디오의 변환·결과 확인·편집·미리 듣기 과정입니다. 무음 영상이며 파일 선택과 처리 대기 구간을 단축했습니다."
-      }
-    }
+    ]
   },
   {
     "slug": "sound-manna",
     "year": "2026",
     "category": "Music accessibility",
-    "title": "Sound Manna (Music Exploration App for Cochlear Implant Users)",
+    "title": "Sound Manna (Music App for CI Users)",
+    "catalogDescription": {
+      "en": "Built an online ensemble room where cochlear implant users can hear individual instruments and note what they hear.",
+      "ko": "인공와우 사용자가 악기별로 듣고 들린 특징을 기록할 수 있는 온라인 합주실을 만들었습니다."
+    },
     "ongoing": true,
     "description": "An interactive web prototype where listeners with cochlear implants explore instrument parts and describe the musical cues they hear.",
     "question": "How can listeners with cochlear implants discover what helps them take part in music?",
@@ -548,6 +630,16 @@
       "/images/sound-manna/stem-mixing-en.jpg",
       "/images/sound-manna/cue-comparison-en.jpg"
     ],
+    "processSteps": [
+      {
+        "heading": {"en": "Listen to one instrument at a time", "ko": "악기 파트 하나씩 들어보기"},
+        "image": "/images/sound-manna/stem-mixing-en.jpg"
+      },
+      {
+        "heading": {"en": "Compare sounds and describe what you hear", "ko": "소리를 비교하고 들린 차이 기록하기"},
+        "image": "/images/sound-manna/cue-comparison-en.jpg"
+      }
+    ],
     "galleryKo": {
       "/images/sound-manna/ensemble-room-en.jpg": "/images/sound-manna/ensemble-room.jpg",
       "/images/sound-manna/stem-mixing-en.jpg": "/images/sound-manna/stem-mixing.jpg",
@@ -555,7 +647,7 @@
     },
     "body": [
       "Listeners first set a comfortable volume and adjust the left–right balance. In the ensemble room they can loop a phrase of “Happy Birthday to You,” listen to the piano alone, then bring in the bass while the same phrase repeats.",
-      "The cue questions ask listeners to describe the difference they hear between two sounds. They can revisit their descriptions in a personal listening report. These comparison clips currently use pink noise."
+      "The cue questions ask listeners to describe the difference they hear between two sounds. They can revisit their descriptions in a personal listening report. The comparison clips currently use temporary audio made from pink noise."
     ],
     "status": "Working prototype",
     "titleKo": "소리와 만나 (인공와우 사용자를 위한 음악 탐색 앱)",
@@ -610,17 +702,6 @@
       },
       {
         "label": {
-          "en": "Real-device checks",
-          "ko": "실기기 검증"
-        },
-        "state": "planned",
-        "detail": {
-          "en": "Check playback, decoding, latency, and screen-reader use on phones, Bluetooth, and CI streaming.",
-          "ko": "휴대전화·블루투스·CI 스트리밍의 재생·디코딩·지연과 화면 낭독기 사용을 확인할 예정입니다."
-        }
-      },
-      {
-        "label": {
           "en": "Interviews & usability",
           "ko": "인터뷰·사용성 평가"
         },
@@ -635,6 +716,7 @@
     "resources": [
       {
         "href": "https://soundmanna.site/en/",
+        "primary": true,
         "label": {
           "en": "Try the prototype ↗",
           "ko": "프로토타입 체험 ↗"
@@ -658,16 +740,16 @@
     ],
     "galleryCaptions": [
       {
-        "en": "Manna Ensemble Room. Select a player to hear their part in “Happy Birthday to You,” or bring all four instruments back in.",
-        "ko": "만나 합주실에서 연주자를 누르면 「생일 축하합니다」의 해당 악기를 따로 들을 수 있습니다. ‘모두 함께 듣기’를 누르면 네 악기가 함께 연주합니다."
+        "en": "The Manna Ensemble Room pairs the four players onstage with a view of which notes each instrument plays.",
+        "ko": "만나 합주실은 무대 위 연주자 네 명과 악기별로 소리가 나는 순간을 나란히 보여 줍니다."
       },
       {
-        "en": "Mixing the first song. Each player has a volume control, so listeners can choose how much of each part to hear.",
-        "ko": "첫 곡의 악기별 음량 조절. 각 연주자 아래에서 악기 크기를 바꿔 원하는 소리를 따라갈 수 있습니다."
+        "en": "Piano solo with separate volume controls for all four instruments below the stage.",
+        "ko": "피아노만 골라 듣는 화면입니다. 무대 아래에서 네 악기의 소리 크기를 각각 조절할 수 있습니다."
       },
       {
-        "ko": "단서 비교 — 두 소리를 듣고 차이와 느낀 단서를 표시합니다. 참여자의 응답이 아닌, 응답 전 연습 화면입니다.",
-        "en": "Cue comparison — listen to two sounds and describe their differences. This is the unanswered practice screen, not a participant result."
+        "ko": "응답 전 연습 화면에서 두 소리를 듣고 얼마나 다르게 느껴지는지 표시할 수 있습니다.",
+        "en": "The practice screen lets listeners compare two sounds and mark how different they feel."
       }
     ],
     "highlights": {
@@ -685,7 +767,7 @@
       ]
     },
     "shortTitle": {
-      "en": "Sound Manna (Music App for CI users)",
+      "en": "Sound Manna (Music App for CI Users)",
       "ko": "소리와 만나 (인공와우 음악 앱)"
     }
   },
@@ -698,23 +780,28 @@
     "titleKo": "Ponte (AES67 가상 사운드 카드)",
     "description": "Record a microphone from an AES67-enabled Dante receiver directly into recording software on a Mac.",
     "question": "How can I record a Dante wireless microphone directly on a Mac?",
-    "image": "/images/music-production/ponte.svg",
+    "image": "/images/music-production/ponte-patch.jpg",
     "gallery": [],
     "body": [],
     "video": "https://www.youtube-nocookie.com/embed/wPMCeYiGYQM",
     "resources": [
       {
+        "href": "https://github.com/ytb1124/ponte/releases/download/v0.1.2/Ponte-0.1.2.pkg",
+        "primary": true,
+        "macDownload": {
+          "repository": "ytb1124/ponte",
+          "assetSuffix": ".pkg"
+        },
+        "label": {
+          "en": "Download for macOS ↓",
+          "ko": "macOS용 다운로드 ↓"
+        }
+      },
+      {
         "href": "https://youtu.be/wPMCeYiGYQM",
         "label": {
           "en": "Watch demo",
           "ko": "데모 영상 보기"
-        }
-      },
-      {
-        "href": "https://github.com/ytb1124/ponte/releases/latest",
-        "label": {
-          "en": "Download for macOS",
-          "ko": "macOS용 다운로드"
         }
       },
       {

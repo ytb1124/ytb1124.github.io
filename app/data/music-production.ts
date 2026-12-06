@@ -11,11 +11,12 @@ export type MusicProductionContent = {
       id: string;
       slug?: string;
       situation?: LocalizedText;
-      galleryCaption?: LocalizedText;
+      galleryCaptions?: LocalizedText[];
       year: string;
       category: LocalizedText;
       title: string;
       titleKo?: string;
+      description: LocalizedText;
       question: LocalizedText;
       image: string;
       gallery: string[];

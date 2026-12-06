@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { PortfolioImage } from '../components/portfolio-image';
-import { WritingCitation } from '../components/writing-citation';
+import { SubmissionCitation, WritingCitation } from '../components/writing-citation';
 import { musicProduction, productionPath, softwareHref } from '../data/music-production';
 import { projectSummaries } from '../data/project-summaries';
 import { catalogProjects, getProjectResources, getProjectSummary, type Project, site } from '../data/site';
@@ -130,9 +130,7 @@ export default function SimplePage() {
               const submission = project.plannedSubmission!;
               return <article className="simple-publication simple-planned" key={project.slug}>
                 <p className="simple-eyebrow">{submission.label.en}</p>
-                <h3>{submission.venue}</h3>
-                <p>{submission.description.en}</p>
-                <ul className="simple-links"><li><ResourceLink href={submission.href}>Workshop Website</ResourceLink></li></ul>
+                <SubmissionCitation project={project} locale="en" />
               </article>;
             })}
           </div>

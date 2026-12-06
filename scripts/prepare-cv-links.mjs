@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const { socials } = JSON.parse(readFileSync('content/site.json', 'utf8'));
 
@@ -13,4 +13,8 @@ const links = {
   cvWord: versionedUrl(socials.cvWord, 'content/taebin-yoo-cv.docx'),
 };
 
-writeFileSync('app/data/generated-cv-links.json', `${JSON.stringify(links, null, 2)}\n`);
+const path = 'app/data/generated-cv-links.json';
+const contents = `${JSON.stringify(links, null, 2)}\n`;
+if (!existsSync(path) || readFileSync(path, 'utf8') !== contents) {
+  writeFileSync(path, contents);
+}

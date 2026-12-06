@@ -5,6 +5,7 @@ import sharp from 'sharp';
 
 const publicRoot = resolve('public');
 const outputRoot = join(publicRoot, 'image-previews');
+const manifestPath = 'app/data/generated-image-previews.json';
 const sources = new Set([
   '/images/projects/tutti-demo-en.jpg',
   '/images/projects/tutti-demo-ko.jpg',
@@ -24,15 +25,22 @@ for (const name of await readdir('content')) {
 
 const manifest = {};
 const pending = [...sources].sort();
-await rm(outputRoot, { recursive: true, force: true });
+const existingPreviews = await readdir(outputRoot, { recursive: true, withFileTypes: true }).catch(error => {
+  if (error.code === 'ENOENT') return [];
+  throw error;
+});
+
+function readIfExists(path) {
+  return readFile(path).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+}
 
 async function prepare(source) {
   const path = resolve(publicRoot, `.${source}`);
   if (!path.startsWith(publicRoot + sep) || path.startsWith(outputRoot + sep)) return;
-  const input = await readFile(path).catch(error => {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  });
+  const input = await readIfExists(path);
   if (!input || input.length < 48 * 1024) return;
 
   const metadata = await sharp(input).metadata();
@@ -57,8 +65,11 @@ async function prepare(source) {
     const digest = createHash('sha256').update(buffer).digest('hex').slice(0, 10);
     const preview = `/image-previews${source}.${outputWidth}.${digest}.webp`;
     const destination = join(publicRoot, preview);
-    await mkdir(dirname(destination), { recursive: true });
-    await writeFile(destination, buffer);
+    // Adding or removing public files reloads Vinext's route modules in dev.
+    if (!(await readIfExists(destination))?.equals(buffer)) {
+      await mkdir(dirname(destination), { recursive: true });
+      await writeFile(destination, buffer);
+    }
     versions.push({ src: preview, width: outputWidth });
   }
 
@@ -70,5 +81,17 @@ await Promise.all(Array.from({ length: 4 }, async () => {
 }));
 
 const ordered = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
-await writeFile('app/data/generated-image-previews.json', JSON.stringify(ordered) + '\n');
+const nextManifest = Buffer.from(JSON.stringify(ordered) + '\n');
+if (!(await readIfExists(manifestPath))?.equals(nextManifest)) {
+  await writeFile(manifestPath, nextManifest);
+}
+
+const usedPreviews = new Set(
+  Object.values(ordered).flatMap(versions => versions.map(({ src }) => join(publicRoot, src))),
+);
+for (const entry of existingPreviews) {
+  if (!entry.isFile()) continue;
+  const path = join(entry.parentPath, entry.name);
+  if (!usedPreviews.has(path)) await rm(path, { force: true });
+}
 console.log(`Prepared responsive previews for ${Object.keys(manifest).length} images.`);

@@ -9,18 +9,57 @@ import './music-production.css';
 
 export function MusicProduction({ locale }: { locale: Locale }) {
   const ko = locale === 'ko';
+  const { selectedProjects, studio, mixing, credits } = musicProduction;
+  const recordingTitle = ko ? '녹음과 믹싱' : 'Recording & mixing';
+  const creditsTitle = ko ? '공연 참여 기록' : `${credits.title} Credits`;
   return <PageShell locale={locale} path="/music-production"><div className="music-overview overview-page">
-    <PageIntro eyebrow={ko?'공연 · 녹음 · 믹싱':'LIVE SOUND · RECORDING · MIXING'} title={ko?'음악 제작':'Music Production'} description={site.pageContent[locale].music.intro} />
-    <nav className="section-jumps" aria-label={ko?'음악 제작 분야':'Music production sections'}><a href="#production-projects">{ko?'주요 작업':'Selected projects'} ↓</a><a href="#recording-mixing">{ko?'녹음과 믹싱':'Recording & mixing'} ↓</a><a href="#live-credits">{ko?'공연 기록':'Live sound credits'} ↓</a></nav>
-    <section id="production-projects" className="production-picks">
-      <div className="compact-section-head"><h2>{musicProduction.selectedProjects.title[locale]}</h2></div>
-      <ProductionGallery tiles={musicProduction.selectedProjects.projects.map(project => ({
+    <PageIntro title={ko ? '음악 제작' : 'Music Production'} description={site.pageContent[locale].music.intro}
+      action={<nav className="music-section-links" aria-label={ko ? '음악 제작 분야' : 'Music production sections'}>
+        <a className="text-link" href="#production-projects">{selectedProjects.title[locale]} ↓</a>
+        <a className="text-link" href="#recording-mixing">{recordingTitle} ↓</a>
+        <a className="text-link" href="#live-credits">{creditsTitle} ↓</a>
+      </nav>}
+    />
+    <section id="production-projects" className="production-picks" aria-labelledby="music-projects-title">
+      <div className="compact-section-head"><h2 id="music-projects-title">{selectedProjects.title[locale]}</h2></div>
+      <ProductionGallery tiles={selectedProjects.projects.map((project, index) => ({
           id: project.id, year: project.year, title: ko ? project.titleKo ?? project.title : project.title,
-          cover: <PortfolioImage className="music-tile-cover" src={project.image} alt="" width={600} height={400} sizes="(max-width: 1000px) 30vw, 360px" loading="eager"/>,
+          description: project.description[locale],
+          cover: <PortfolioImage className="music-tile-cover" src={project.image} alt="" width={640} height={360}
+            sizes="(max-width: 760px) clamp(84px, 28vw, 152px), (max-width: 1200px) 30vw, 360px"
+            loading={index === 0 ? 'eager' : 'lazy'}/>,
           href: localizedPath(locale, productionPath(project)),
       }))}/>
     </section>
-    <section id="recording-mixing" className="recording-mixing"><div className="compact-section-head"><h2>{ko?'녹음과 믹싱':'Recording & mixing'}</h2></div><div className="recording-mixing-grid"><article className="recording-compact"><a href={musicProduction.studio.playlistUrl} target="_blank" rel="noopener noreferrer"><PortfolioImage src={musicProduction.studio.cover} alt="Merry Night" width={200} height={200} sizes="110px"/></a><div><span className="section-eyebrow">{ko?'스튜디오 녹음 · 2026':'STUDIO RECORDING · 2026'}</span><h3>{musicProduction.studio.albumTitle}</h3><p>{musicProduction.studio.note[locale]}</p><a className="text-link" href={musicProduction.studio.playlistUrl} target="_blank" rel="noopener noreferrer">{ko?'앨범 듣기 ↗':'Listen to the album ↗'}</a><section className="album-track-details"><h4 className="always-visible-heading">{ko?'곡 목록':'Track list'}</h4><ol>{musicProduction.studio.tracks.map(track=><li key={track.title}><span>{track.title}</span><time>{track.duration}</time></li>)}</ol></section></div></article><article className="mixing-compact"><span className="section-eyebrow">{ko?'라이브 믹싱':'LIVE MIXING'}</span><h3>{musicProduction.mixing.title[locale]}</h3><p>{musicProduction.mixing.description[locale]}</p><a className="text-link" href={musicProduction.mixing.playlistUrl} target="_blank" rel="noopener noreferrer">{ko?'YouTube에서 듣기 ↗':'Listen on YouTube ↗'}</a></article></div></section>
-    <section id="live-credits" className="live-credits-section"><div className="compact-section-head"><h2>{ko ? '공연 참여 기록' : musicProduction.credits.title}</h2></div><LiveCredits locale={locale}/></section>
+    <section id="recording-mixing" className="recording-mixing" aria-labelledby="recording-mixing-title">
+      <div className="compact-section-head"><h2 id="recording-mixing-title">{recordingTitle}</h2></div>
+      <div className="recording-mixing-grid">
+        <article className="recording-compact">
+          <a href={studio.playlistUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={ko ? `${studio.albumTitle} 듣기` : `Listen to ${studio.albumTitle}`}>
+            <PortfolioImage src={studio.cover} alt="" width={200} height={200} sizes="(max-width: 540px) 90px, 110px"/>
+          </a>
+          <div>
+            <span className="section-eyebrow">{ko ? '스튜디오 녹음 · 2026' : 'Studio recording · 2026'}</span>
+            <h3>{studio.albumTitle}</h3>
+            <p>{studio.note[locale]}</p>
+            <a className="text-link" href={studio.playlistUrl} target="_blank" rel="noopener noreferrer">{ko ? '앨범 듣기 ↗' : 'Listen to the album ↗'}</a>
+            <details className="album-track-details">
+              <summary>{ko ? '곡 목록' : 'Track list'}</summary>
+              <ol>{studio.tracks.map(track => <li key={track.title}><span>{track.title}</span><time>{track.duration}</time></li>)}</ol>
+            </details>
+          </div>
+        </article>
+        <article className="mixing-compact">
+          <h3>{mixing.title[locale]}</h3>
+          <p>{mixing.description[locale]}</p>
+          <a className="text-link" href={mixing.playlistUrl} target="_blank" rel="noopener noreferrer">{ko ? 'YouTube에서 듣기 ↗' : 'Listen on YouTube ↗'}</a>
+        </article>
+      </div>
+    </section>
+    <section id="live-credits" className="live-credits-section" aria-labelledby="live-credits-title">
+      <div className="compact-section-head"><h2 id="live-credits-title">{creditsTitle}</h2></div>
+      <LiveCredits locale={locale}/>
+    </section>
   </div></PageShell>;
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { ProjectSummary } from '../data/project-summaries';
 import type { Locale } from '../data/site';
 
@@ -8,19 +9,24 @@ const stages = [
   { key: 'result', en: 'Result', ko: '결과' },
 ] as const;
 
-export function ProjectStory({ summary, locale, tools }: { summary: ProjectSummary; locale: Locale; tools?: string }) {
+export function ProjectStory({ summary, locale, media }: {
+  summary?: ProjectSummary;
+  locale: Locale;
+  media?: ReactNode;
+}) {
+  if (!summary) return media ?? null;
   const entries = stages.filter(stage => summary[stage.key]?.trim());
-  if (!entries.length) return null;
-  return <section className="project-story" aria-labelledby="story-heading">
+  if (!entries.length) return media ?? null;
+  const story = <section className="project-story" aria-labelledby="story-heading">
     <h2 id="story-heading">{locale === 'ko' ? '프로젝트 개요' : 'Project overview'}</h2>
     <dl>{entries.map(stage => <div key={stage.key}>
       <dt>{stage[locale]}</dt>
-      <dd>{summary[stage.key]}
-        {stage.key === 'action' && tools && <details>
-          <summary>{locale === 'ko' ? '사용 도구와 AI 활용' : 'Tools and AI assistance'}</summary>
-          <p>{tools}</p>
-        </details>}
-      </dd>
+      <dd>{summary[stage.key]}</dd>
     </div>)}</dl>
   </section>;
+
+  return media ? <div className="project-overview">
+    <div className="project-overview-media">{media}</div>
+    {story}
+  </div> : story;
 }

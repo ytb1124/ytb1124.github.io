@@ -1,4 +1,5 @@
-import { type Locale, type ProjectResource } from '../data/site';
+import { type Locale } from '../data/site';
+import { ProjectFigure, type ProjectImage } from './project-figures';
 
 const demoVideoId = 'GkepjVnSrog';
 
@@ -6,106 +7,78 @@ const copy = {
   en: {
     outcomeTitle: 'Tutti in use',
     outcomeWorkflow: 'The browser-based Session Editor works without installation; live audio on a Mac requires the Tutti Bridge app.',
-    outcomeLink: 'Open Tutti ↗',
-    outcomeVideo: 'Watch the Tutti demo on YouTube',
     studies: [
       {
         name: 'Sound xR Image',
-        title: 'How does Sound xR Image work?',
-        method: 'The agent-run tests varied sound position, speaker layout, and renderer settings on a Yamaha DME7. Output levels were measured with Smaart.',
-        finding: 'A model based on distance explained selected measurements well. Changing the layout and speaker IDs exposed behavior the model could not yet predict.',
+        method: 'On a Yamaha DME7, I changed the source position, speaker layout, and Size setting. I used Smaart to measure how much signal each speaker channel received.',
       },
       {
         name: 'L-ISA Studio',
-        title: 'What changes when a sound gets wider?',
-        method: 'Digital loopback sweeps measured output levels, frequency responses, and delays as the position, distance, height, and width settings changed.',
-        finding: 'The measurements showed how sound is shared between neighboring speaker directions, with different processing across frequencies. Widening a sound also introduced a short delayed component; its full distribution remains unresolved.',
+        method: 'In L-ISA Studio, I moved the source and changed its width. I recorded the speaker outputs directly from the software and compared their levels and timing.',
       },
     ],
-    comparisonTitle: 'What the two studies revealed',
+    comparisonTitle: 'What changed at the speaker outputs?',
     comparisonLabel: 'Aspect',
     comparisonRows: [
-      ['Panning model', 'DBAP · distance-based', 'VBAP · direction-based'],
-      ['Speaker distribution', 'Distance-weighted levels across multiple speakers', 'Up to 2 speakers in 2D / 3 in 3D, with Width = 0'],
-      ['Size / width', 'Size changes the level distribution', 'Width adds angular spread and a short delayed component'],
+      ['Source position', 'In some tests, distance from the source helped explain the level sent to each speaker.', 'As the source moved, the levels sent to nearby speakers shifted.'],
+      ['Source size or width', 'Changing Size altered the levels sent to the speakers.', 'Increasing Width added a short, delayed signal.'],
     ],
-    comparisonNote: 'Summary of the tested conditions. DBAP = Distance-Based Amplitude Panning; VBAP = Vector Base Amplitude Panning.',
-    detailsTitle: 'Measurement details and limits',
-    details: [
-      'Sound xR: a distance-based model matched selected normal-output measurements within about 0.005 dB. Two new five-speaker tests had maximum prediction errors of 9.29 and 8.67 dB. A later fit explained one test, but did not establish a general rule.',
-      'L-ISA Studio: Controller 3.2.2 / Processor Desktop 3.2.2, 48 kHz: the model predicted selected new layouts and random settings with Width = 0 within 0.03 dB, measured in a one-third-octave band around 1 kHz.',
-      'An initial L-ISA Studio height prediction failed by up to 54.4 dB. Follow-up tests supported a speaker-UUID-dependent triangulation rule in the tested layouts. One mirrored-layout exception and larger coplanar faces remain unresolved.',
-      'L-ISA Studio width was only partly identified. Delay behavior applies to the tested Desktop configuration. These electrical measurements do not establish listening quality or performance across audience seats.',
-      'Sound xR was studied mainly through static output levels. Its frequency and delay behavior was not independently remeasured for this comparison, so the study cannot establish that these forms of processing are absent.',
-    ],
-    reportsTitle: 'Reports & data',
-    reportsNote: 'Methods, equations, prediction results, and unresolved questions. Both studies have reports in Korean and English.',
-    nextTitle: 'Next questions',
-    next: 'How does L-ISA Studio distribute a wide sound in less regular speaker layouts? How do both systems respond while a sound is moving?',
+    comparisonNote: 'These findings apply to the speaker layouts and settings tested.',
   },
   ko: {
     outcomeTitle: 'Tutti 사용 데모',
     outcomeWorkflow: '브라우저의 Session Editor는 설치 없이 사용할 수 있고, Mac에서 실제 오디오를 출력하려면 Tutti Bridge 앱이 필요합니다.',
-    outcomeLink: 'Tutti 실행하기 ↗',
-    outcomeVideo: 'YouTube에서 Tutti 데모 보기',
     studies: [
       {
         name: 'Sound xR Image',
-        title: 'Sound xR Image는 어떤 원리로 동작할까?',
-        method: 'Yamaha DME7에서 소리의 위치, 스피커 배치, 렌더러 설정을 바꾸고 Smaart로 각 출력의 레벨을 측정했습니다.',
-        finding: '거리 기반 모델이 일부 조건의 측정값을 잘 설명했습니다. 하지만 배치와 스피커 ID를 바꾸자 모델이 예측하지 못하는 동작이 나타났습니다.',
+        method: 'Yamaha DME7에서 음원 위치, 스피커 배치, Size 설정을 바꿨습니다. 각 스피커 채널에 신호가 얼마나 들어오는지 Smaart로 측정했습니다.',
       },
       {
         name: 'L-ISA Studio',
-        title: '소리의 폭을 넓히면 무엇이 달라질까?',
-        method: '디지털 루프백 스윕으로 위치·거리·높이·폭을 바꾸며 출력 레벨, 주파수 응답, 지연을 측정했습니다.',
-        finding: '이웃한 스피커 방향 사이에 소리를 나누는 규칙과 주파수에 따른 처리를 확인했습니다. 폭을 넓히면 짧은 지연 성분도 더해졌으며, 전체 분배 규칙은 아직 풀지 못했습니다.',
+        method: 'L-ISA Studio에서 음원 위치와 폭을 바꿨습니다. 스피커로 보내는 신호를 소프트웨어에서 직접 녹음해 크기와 타이밍을 비교했습니다.',
       },
     ],
-    comparisonTitle: '두 연구에서 알게 된 점',
+    comparisonTitle: '스피커로 보내는 신호는 어떻게 달라졌을까?',
     comparisonLabel: '비교 항목',
     comparisonRows: [
-      ['패닝 모델', 'DBAP · 거리 기반', 'VBAP · 방향 기반'],
-      ['스피커에 소리 분배', '여러 스피커에 거리별 가중치 적용', 'Width = 0에서 2D는 최대 2개, 3D는 최대 3개'],
-      ['크기 / 폭 조절', 'Size로 레벨 분포 변경', 'Width로 각도 퍼짐과 짧은 지연 성분 추가'],
+      ['음원 위치', '일부 조건에서는 음원과 스피커 사이의 거리로 스피커별 신호 크기를 설명할 수 있었습니다.', '음원을 옮기면 주변 스피커로 보내는 신호 크기가 달라졌습니다.'],
+      ['음원 크기 또는 폭', 'Size를 바꾸면 스피커별 신호 크기가 달라졌습니다.', 'Width를 늘리면 짧게 지연된 신호가 더해졌습니다.'],
     ],
-    comparisonNote: '측정한 조건의 요약입니다. DBAP는 거리 기반 진폭 패닝, VBAP는 방향 벡터 기반 진폭 패닝을 뜻합니다.',
-    detailsTitle: '측정 수치와 검증 범위 자세히 보기',
-    details: [
-      'Sound xR: 정상 출력 조건의 일부 측정값은 거리 기반 모델과 약 0.005 dB 이내로 맞았습니다. 새로운 5스피커 시험 두 조건에서는 최대 예측 오차가 9.29 dB와 8.67 dB였습니다. 이후 한 조건에 맞춘 설명으로도 일반적인 규칙은 확정하지 못했습니다.',
-      'L-ISA Studio: Controller 3.2.2 / Processor Desktop 3.2.2, 48 kHz: Width = 0의 일부 새 배치와 무작위 설정에서, 1 kHz 중심 1/3옥타브 출력 레벨을 0.03 dB 이내로 사전 예측했습니다.',
-      'L-ISA Studio의 초기 높이 예측은 한 배치에서 최대 54.4 dB로 실패했습니다. 후속 시험은 스피커 UUID에 따른 삼각분할 규칙을 시험한 배치에서 지지했습니다. 거울상 배치의 예외 한 건과 더 많은 꼭짓점이 같은 평면에 있는 경우는 미해결입니다.',
-      'L-ISA Studio의 폭 조절은 일부 구조만 식별했습니다. 딜레이 동작에 관한 결과는 시험한 Desktop 구성에 한정됩니다. 전기적 출력 측정으로 청감이나 실제 객석에서의 성능을 검증한 것은 아닙니다.',
-      'Sound xR은 주로 정적 출력 레벨을 분석했습니다. 이번 비교에서 주파수·지연 특성을 독립적으로 다시 측정하지 않았으므로, 해당 처리가 전혀 없다고 일반화할 수는 없습니다.',
-    ],
-    reportsTitle: '보고서와 측정 자료',
-    reportsNote: '실험 방법, 수식, 예측 결과와 미해결 내용을 담았습니다. 두 연구의 보고서를 한국어와 영어로 제공합니다.',
-    nextTitle: '다음에 확인할 질문',
-    next: '스피커가 불규칙하게 놓여 있을 때 L-ISA Studio는 넓은 소리를 어떻게 분배할까? 두 시스템은 소리가 움직이는 동안 어떻게 반응할까?',
+    comparisonNote: '시험한 스피커 배치와 설정에서 확인한 결과입니다.',
   },
 };
 
-export function RendererStudy({ locale, resources }: { locale: Locale; resources: ProjectResource[] }) {
+export function RendererDemo({ locale }: { locale: Locale }) {
+  const text = copy[locale];
+  return <section className="renderer-outcome" aria-labelledby="renderer-outcome-title">
+    <h2 id="renderer-outcome-title">{text.outcomeTitle}</h2>
+    <iframe src={`https://www.youtube.com/embed/${demoVideoId}?playsinline=1&rel=0`}
+      title={text.outcomeTitle} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+    <p>{text.outcomeWorkflow}</p>
+  </section>;
+}
+
+export function RendererStudy({ locale, images }: {
+  locale: Locale;
+  images: ProjectImage[];
+}) {
   const text = copy[locale];
   return <div className="renderer-study">
-    <section className="renderer-outcome" aria-labelledby="renderer-outcome-title">
-      <h2 id="renderer-outcome-title">{text.outcomeTitle}</h2>
-      <figure>
-        <iframe src={`https://www.youtube.com/embed/${demoVideoId}?playsinline=1&rel=0`}
-          title={text.outcomeTitle} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
-        <figcaption><a className="text-link" href={`https://youtu.be/${demoVideoId}`} target="_blank" rel="noopener noreferrer">{text.outcomeVideo}</a></figcaption>
-      </figure>
-      <p>{text.outcomeWorkflow}</p>
-      <div className="report-links"><a href="https://taebin.link/tutti/" target="_blank" rel="noopener noreferrer">{text.outcomeLink}</a></div>
+    <section className="project-depth project-process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">{locale === 'ko' ? '측정 과정' : 'Measurement process'}</h2>
+      <div className="project-process-steps">
+        {text.studies.map((study, index) => {
+          const image = images[index];
+          return <section className="project-process-step" key={study.name}>
+            <div className="project-process-copy">
+              <h3>{study.name}</h3>
+              <p>{study.method}</p>
+            </div>
+            {image && <ProjectFigure image={image} sizes="(min-width: 1200px) 534px, (min-width: 900px) 44.5vw, (min-width: 667px) 94vw, calc(100vw - 40px)"/>}
+          </section>;
+        })}
+      </div>
     </section>
-    <div className="renderer-studies">
-      {text.studies.map(study => <section className="renderer-study-item" key={study.name}>
-        <p className="renderer-study-name">{study.name}</p>
-        <h2>{study.title}</h2>
-        <p>{study.method}</p>
-        <p>{study.finding}</p>
-      </section>)}
-    </div>
     <section className="renderer-explanation">
       <h2 id="renderer-comparison-title">{text.comparisonTitle}</h2>
       <table className="renderer-comparison" aria-labelledby="renderer-comparison-title">
@@ -113,19 +86,6 @@ export function RendererStudy({ locale, resources }: { locale: Locale; resources
         <tbody>{text.comparisonRows.map(([label,soundxr,lisa])=><tr key={label}><th scope="row">{label}</th><td>{soundxr}</td><td>{lisa}</td></tr>)}</tbody>
       </table>
       <p className="renderer-comparison-note">{text.comparisonNote}</p>
-      <details className="renderer-details">
-        <summary>{text.detailsTitle}</summary>
-        <div>{text.details.map(detail => <p key={detail}>{detail}</p>)}</div>
-      </details>
     </section>
-    <section className="renderer-reports" id="research-reports">
-      <h2>{text.reportsTitle}</h2><p>{text.reportsNote}</p>
-      <div className="report-links">{resources.map(resource => <a
-        key={resource.href}
-        href={resource.href}
-        {...(!resource.localized ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      >{resource.label[locale]}</a>)}</div>
-    </section>
-    <section className="renderer-next"><h2>{text.nextTitle}</h2><p>{text.next}</p></section>
   </div>;
 }

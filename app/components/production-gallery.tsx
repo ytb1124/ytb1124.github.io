@@ -5,6 +5,7 @@ import { useEffect, type ReactNode } from 'react';
 type ProductionTile = {
   id: string;
   title: string;
+  description: string;
   year: string;
   cover: ReactNode;
   href: string;
@@ -26,8 +27,11 @@ export function ProductionGallery({ tiles }: { tiles: ProductionTile[] }) {
     {tiles.map(tile => <article key={tile.id} className="music-tile">
       <a id={`pick-${tile.id}`} href={tile.href}>
         {tile.cover}
-        <h3>{tile.title}</h3>
-        <span className="music-tile-year">{tile.year}</span>
+        <div className="music-tile-copy">
+          <span className="music-tile-year">{tile.year}</span>
+          <h3>{tile.title}</h3>
+          <p>{tile.description}</p>
+        </div>
       </a>
     </article>)}
   </div>;

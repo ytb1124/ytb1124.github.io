@@ -1,10 +1,21 @@
+.music-section-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  font-size: var(--fs-small);
+}
+.music-section-links a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+}
 .music-overview .music-tile-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(8px, 2vw, 24px);
 }
 .music-tile { min-width: 0; }
-.music-tile a, .music-tile button {
+.music-tile a {
   display: block;
   width: 100%;
   padding: 0;
@@ -23,42 +34,33 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   margin-bottom: clamp(8px, 1vw, 14px);
   background: #151515;
 }
 #pick-matrix .music-tile-cover { object-fit: contain; background: #e8e5e0; }
 .music-overview .music-tile h3 {
-  font-size: clamp(.9rem, 1.8vw, 1.3rem);
+  font-size: clamp(15px, 1.65vw, 20px);
   font-weight: 500;
   line-height: 1.35;
   margin: 0;
   overflow-wrap: anywhere;
 }
-.music-tile-label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
-.music-tile-label > :last-child { flex-shrink: 0; color: var(--muted); }
-.music-tile :is(a,button):hover :is(h3,.music-tile-label > :first-child),
-.music-tile button[aria-expanded="true"] .music-tile-label > :first-child {
+.music-tile a:hover h3 {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.music-tile-year { color: var(--muted); font-size: .8rem; }
+.music-tile-year { display: block; color: var(--muted); font-size: var(--fs-label); margin-bottom: 3px; }
 .music-overview .music-tile p {
   margin: .45rem 0 0;
   color: var(--soft);
-  font-size: clamp(.81rem, 1.2vw, 1rem);
+  font-size: var(--fs-small);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.music-project-detail:not([hidden]) {
-  border-block: 1px solid var(--line);
-  padding-block: 18px;
-  margin-top: 20px;
-}
-.music-project-detail > p { max-width: 75ch; line-height: 1.6; }
-.music-project-detail .video-frame { max-width: 800px; margin-top: 20px; }
-.music-project-detail .production-resource-links { flex-wrap: wrap; }
+.music-overview .recording-compact { align-items: start; }
+.music-overview .mixing-compact h3 { margin-top: 0; }
 .credits-filters { display: grid; gap: 12px; margin-block: 20px 12px; }
 .credits-filters fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
 .credits-filters legend { padding: 0; margin-bottom: 5px; color: var(--muted); font-size: .875rem; }
@@ -74,10 +76,22 @@
 }
 .credits-filters button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 .credit-result-count { margin: 12px 0 16px; color: var(--muted); font-size: .875rem; }
+.credits-more { padding: 8px 14px; border: 1px solid var(--muted); border-radius: 4px; font: inherit; font-size: var(--fs-small); }
 .credit-tags { padding: 0; margin: 8px 0 0; list-style: none; }
 .credit-tags li { color: var(--soft); background: #222220; padding: 2px 6px; border-radius: 3px; line-height: 1.4; font-size: .75rem; overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-  .music-overview .music-tile-label { display: block; }
-  .music-overview .music-tile-label > :last-child { margin-inline-start: 4px; }
+@media (max-width: 760px) {
+  .music-section-links a { min-height: 44px; }
+  .music-overview .music-tile-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .music-tile a {
+    display: grid;
+    grid-template-columns: clamp(84px, 28vw, 152px) minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .music-tile:last-child a { border-bottom: 0; padding-bottom: 0; }
+  .music-tile .music-tile-cover { margin-bottom: 0; }
+  .music-overview .recording-mixing-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .music-overview .mixing-compact { padding: 18px 0 0; border: 0; border-top: 1px solid var(--line); }
   .credit-tags { gap: 4px; }
 }

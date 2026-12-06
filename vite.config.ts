@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
 import { defineConfig } from 'vite';
 import hostingConfig from './.openai/hosting.json';
+import goLinks from './content/go-links.json';
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   '00000000-0000-4000-8000-000000000000';
@@ -50,6 +51,21 @@ export default defineConfig(async () => {
       ? { watch: { useFsEvents: false, usePolling: true } }
       : undefined,
     plugins: [
+      {
+        name: 'local-go-links',
+        apply: 'serve',
+        configureServer(server) {
+          // Production generates these pages after export. Use direct redirects for local previews.
+          const destinations: Record<string, string> = goLinks;
+          server.middlewares.use((request, response, next) => {
+            const path = request.url?.split('?', 1)[0];
+            const slug = path?.match(/^\/go\/([a-z0-9-]+)\/?$/)?.[1];
+            if (!slug || !Object.hasOwn(destinations, slug)) return next();
+            response.writeHead(302, { Location: destinations[slug] });
+            response.end();
+          });
+        },
+      },
       vinext(),
       sites(),
       cloudflare({

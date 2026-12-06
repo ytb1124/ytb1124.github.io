@@ -3,7 +3,17 @@ import siteDocument from '../../content/site.json';
 import cvLinks from './generated-cv-links.json';
 
 export type Locale = 'en' | 'ko';
-export type ProjectResource = { href: string; hrefKo?: string; label: { en: string; ko: string }; localized?: boolean; kind?: 'paper' | 'article' };
+export type MacDownload = { repository: string; assetSuffix: '.pkg' | '_aarch64.dmg' };
+export type ProjectResource = {
+  href: string;
+  hrefKo?: string;
+  label: Record<Locale, string>;
+  localized?: boolean;
+  alternateLanguage?: boolean;
+  kind?: 'paper' | 'article';
+  primary?: boolean;
+  macDownload?: MacDownload;
+};
 export type Project = {
   slug: string;
   hidden?: boolean;
@@ -12,6 +22,7 @@ export type Project = {
   title: string;
   titleKo?: string;
   summary?: { en: string; ko: string };
+  catalogDescription?: Record<Locale, string>;
   description: string;
   question: string;
   image: string;
@@ -20,8 +31,11 @@ export type Project = {
   galleryPosition?: 'intro';
   galleryKo?: Record<string, string>;
   galleryCaptions?: Record<Locale, string>[];
+  overviewFigure?: { src: string; width: number; height: number; caption: Record<Locale, string> };
+  processSteps?: { heading: Record<Locale, string>; image: string }[];
   body: string[];
   video?: string;
+  videoKo?: string;
   demo?: { src: string; poster: string; captions: Record<Locale, string>; description: Record<Locale, string> };
   reports?: { ko: string; en: string };
   resources?: ProjectResource[];
@@ -37,7 +51,8 @@ export type Project = {
     venue: string;
     href: string;
     label: Record<Locale, string>;
-    description: Record<Locale, string>;
+    citation: string;
+    projectNote: Record<Locale, string>;
   };
 };
 
@@ -69,6 +84,15 @@ export function getProjectSummary(project: Project, locale: Locale) {
   return project.summary?.[locale] ?? (locale === 'en' ? project.description : undefined);
 }
 
+export function getProjectCardCopy(project: Project, locale: Locale) {
+  const title = locale === 'ko' ? project.titleKo ?? project.title : project.title;
+  const match = /^(.*?)\s*\((.+)\)$/.exec(title);
+  return {
+    title,
+    description: project.catalogDescription?.[locale] ?? match?.[2] ?? getProjectSummary(project, locale),
+  };
+}
+
 export function getProjectImage(project: Project, locale: Locale) {
   return locale === 'ko' ? project.imageKo ?? project.image : project.image;
 }
@@ -79,8 +103,8 @@ export function getProjectResources(project: Project, locale: Locale = 'en'): Pr
     href: resource.localized ? localizedPath(locale, resource.href) : (locale === 'ko' ? resource.hrefKo ?? resource.href : resource.href),
   }));
   return project.reports ? [
-    { href: project.reports.ko, label: { en: 'Report (KO) ↗', ko: '한글 보고서 ↗' } },
-    { href: project.reports.en, label: { en: 'Report (EN) ↗', ko: '영문 보고서 ↗' } },
+    { href: project.reports.ko, label: { en: 'Report (KO) ↗', ko: '한글 보고서 ↗' }, primary: locale === 'ko' },
+    { href: project.reports.en, label: { en: 'Report (EN) ↗', ko: '영문 보고서 ↗' }, primary: locale === 'en' },
   ] : [];
 }
 
