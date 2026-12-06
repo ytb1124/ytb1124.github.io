@@ -1,4 +1,4 @@
-import { readPortfolioVisits, recordPortfolioEvent } from './portfolio-visits';
+import { readPortfolioLinkClicks, readPortfolioVisits, recordPortfolioEvent } from './portfolio-visits';
 
 interface Env {
   ADMIN_USERNAME: string;
@@ -215,6 +215,7 @@ export default {
       if (!session) return json(request, { error: '로그인이 필요합니다.' }, 401);
       if (pathname === '/session' && request.method === 'GET') return json(request, { authenticated: true, csrf: session.csrf });
       if (pathname === '/portfolio-visits' && request.method === 'GET') return json(request, await readPortfolioVisits(env.PORTFOLIO_VISITS, url));
+      if (pathname === '/portfolio-clicks' && request.method === 'GET') return json(request, await readPortfolioLinkClicks(env.PORTFOLIO_VISITS, url));
       if (request.method !== 'GET' && request.headers.get('X-Admin-CSRF') !== session.csrf) return json(request, { error: '잘못된 요청입니다.' }, 403);
 
       if (pathname === '/content' && request.method === 'GET') return json(request, await loadDocuments(env));

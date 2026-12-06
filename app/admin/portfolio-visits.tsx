@@ -2,12 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_API, schools, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type School, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+import { PortfolioClickTimeline } from './portfolio-click-timeline';
+import { visitLocation } from './visit-location';
 
 const schoolOptions = [
   ...Object.entries(schools).map(([key, name]) => ({ key, name, school: key })),
   { key: UNATTRIBUTED_SCHOOL_FILTER, name: '학교 미상', school: null },
 ];
 const visibleLinkCount = 3;
+const views = [
+  { key: 'clicks', name: '클릭 내역' },
+  { key: 'summary', name: '학교별 요약' },
+  { key: 'visits', name: '방문별 상세' },
+] as const;
 
 const time = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -15,12 +22,6 @@ const time = new Intl.DateTimeFormat('ko-KR', {
 const date = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', year: 'numeric', month: 'short', day: 'numeric',
 });
-const countryNames = new Intl.DisplayNames('ko', { type: 'region' });
-
-function visitLocation(country: string | null, region: string | null) {
-  return [country && (countryNames.of(country) ?? country), region].filter(Boolean).join(' · ');
-}
-
 function visitName(visit: Visit) {
   if (visit.school) return schools[visit.school] ?? visit.school;
   return visit.entryPath?.startsWith('/go/') ? 'CV 링크' : '태그 링크';
@@ -51,6 +52,7 @@ async function fetchVisits(school: School | '', before?: number, signal?: AbortS
 
 export function PortfolioVisits({ active, open }: { active: boolean; open: () => void }) {
   const latestId = useRef<number | null>(null);
+  const [view, setView] = useState<(typeof views)[number]['key']>('clicks');
   const [school, setSchool] = useState<School | ''>('');
   const [schoolSummaries, setSchoolSummaries] = useState<SchoolVisitSummary[] | null>(null);
   const [recent, setRecent] = useState<VisitPage | null>(null);
@@ -72,7 +74,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
 
     async function refresh() {
       try {
-        const all = await fetchVisits('', undefined, controller.signal, active);
+        const all = await fetchVisits('', undefined, controller.signal, active && view === 'summary');
         if (controller.signal.aborted) return;
         if (all.schoolSummaries) setSchoolSummaries(all.schoolSummaries);
         const newest = all.visits[0];
@@ -91,7 +93,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
           }
         }
         latestId.current = Math.max(previousId ?? 0, newest?.id ?? 0);
-        const page = school ? await fetchVisits(school, undefined, controller.signal) : all;
+        const page = active && view === 'visits' && school ? await fetchVisits(school, undefined, controller.signal) : all;
         if (!controller.signal.aborted) {
           setRecent(page);
           setError('');
@@ -105,7 +107,14 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
 
     void refresh();
     return () => { controller.abort(); window.clearTimeout(timer); };
-  }, [active, school]);
+  }, [active, school, view]);
+
+  function selectView(next: (typeof views)[number]['key']) {
+    if (next === view) return;
+    setRecent(null);
+    setOlder(null);
+    setView(next);
+  }
 
   function selectSchool(next: School | '') {
     if (next === school) return;
@@ -160,7 +169,14 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         }}>브라우저 알림 켜기</button>}
         {permission === 'granted' && <span>관리자 페이지를 열어두면 브라우저 알림이 와요.</span>}
       </div>
-      {schoolSummaries && <section className="admin-school-overview" aria-labelledby="school-overview-heading">
+      <nav className="admin-visit-views" aria-label="방문 기록 보기">
+        {views.map(({ key, name }) => <button key={key} type="button" className="secondary"
+          aria-pressed={view === key} disabled={loadingOlder} onClick={() => selectView(key)}>{name}</button>)}
+      </nav>
+      {view === 'clicks' && <PortfolioClickTimeline school={school} />}
+      {view === 'summary' && error && <p role="status">{error}</p>}
+      {view === 'summary' && !error && !schoolSummaries && <p role="status">학교별 요약을 불러오는 중입니다.</p>}
+      {view === 'summary' && schoolSummaries && <section className="admin-school-overview" aria-labelledby="school-overview-heading">
         <h3 id="school-overview-heading">학교별 요약</h3>
         <div className="admin-school-grid">
           {schoolOptions.map(({ key, name, school: group }) => {
@@ -169,7 +185,10 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
             const location = summary && visitLocation(summary.latestCountry, summary.latestRegion);
             return <article key={key} className="admin-school-card" data-selected={school === key}>
               <button type="button" className="admin-school-filter" aria-pressed={school === key}
-                disabled={loadingOlder} onClick={() => selectSchool(school === key ? '' : key)}>
+                disabled={loadingOlder} onClick={() => {
+                  selectSchool(key);
+                  selectView('clicks');
+                }}>
                 <strong>{name}</strong>
                 <span className="admin-school-counts">
                   <span>방문 <b>{summary?.visits ?? 0}</b></span>
@@ -193,6 +212,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
           })}
         </div>
       </section>}
+      {view === 'visits' && <>
       {error && <p role="status">{error}</p>}
       {!error && !recent && <p role="status">방문 기록을 불러오는 중입니다.</p>}
       {recent && !visibleVisits.size && <p>기록된 방문이 없습니다.</p>}
@@ -220,6 +240,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         </ol>
       </details>)}
       {nextBefore && <button type="button" className="secondary" disabled={loadingOlder} onClick={loadOlder}>이전 방문 보기</button>}
+      </>}
     </section>}
   </>;
 }

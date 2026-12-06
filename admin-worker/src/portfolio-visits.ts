@@ -1,5 +1,5 @@
 import goLinks from '../../content/go-links.json';
-import { isSchool, portfolioRef, schoolFromRef, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, portfolioRef, schoolFromRef, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -74,6 +74,38 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
 
 type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 
+function readSchoolFilter(url: URL) {
+  const school = url.searchParams.get('school');
+  return school === UNATTRIBUTED_SCHOOL_FILTER ? '' : isSchool(school) ? school : null;
+}
+
+export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise<LinkClickPage> {
+  const school = readSchoolFilter(url);
+  const descending = url.searchParams.get('order') === 'desc';
+  const direction = descending ? 'DESC' : 'ASC';
+  const boundary = descending ? '<' : '>';
+  const parts = url.searchParams.get('cursor')?.split('.').map(Number) ?? [];
+  const [at, visitId, number] = parts.length === 3 && parts.every(value => Number.isSafeInteger(value) && value > 0)
+    ? parts : [null, null, null];
+  const { results } = await db.prepare(`
+    SELECT a.visit_id AS visitId, a.number, a.at, a.path, a.label, a.target,
+      NULLIF(v.school, '') AS school, v.country, v.region
+    FROM portfolio_actions a JOIN portfolio_visits v ON v.id = a.visit_id
+    WHERE a.kind = 'click' AND a.target <> '' AND v.started_at >= ? AND a.at >= ?
+      AND (? IS NULL OR v.school = ?)
+      AND (? IS NULL OR (a.at, a.visit_id, a.number) ${boundary} (?, ?, ?))
+    ORDER BY a.at ${direction}, a.visit_id ${direction}, a.number ${direction}
+    LIMIT ?
+  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE, school, school, at, at, visitId, number, batchSize + 1).all<LinkClick>();
+
+  const clicks = results.slice(0, batchSize);
+  const last = clicks.at(-1);
+  return {
+    clicks,
+    nextCursor: last && results.length > batchSize ? `${last.at}.${last.visitId}.${last.number}` : null,
+  };
+}
+
 async function readSchoolSummaries(db: D1Database) {
   const activity = db.prepare(`
     WITH visible AS (
@@ -125,8 +157,7 @@ async function readSchoolSummaries(db: D1Database) {
 
 export async function readPortfolioVisits(db: D1Database, url: URL): Promise<VisitPage> {
   const before = Number(url.searchParams.get('before'));
-  const school = url.searchParams.get('school');
-  const schoolFilter = school === UNATTRIBUTED_SCHOOL_FILTER ? '' : isSchool(school) ? school : null;
+  const schoolFilter = readSchoolFilter(url);
   const history = db.prepare(`
     WITH recent AS (
       SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,

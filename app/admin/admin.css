@@ -35,6 +35,26 @@ button { cursor: pointer; }
 .admin-visit-toolbar h2 { margin: 0; }
 .admin-visit-notice > div { flex-shrink: 0; }
 .admin-visit-settings { color: #c4c4c4; margin: 12px 0 22px; }
+.admin-visit-views, .admin-click-pages { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.admin-visit-views [aria-pressed="true"] { color: #111; background: #f1eee6; }
+.admin-click-sort { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 8px; color: #b7b7b7; font-size: .875rem; }
+.admin-click-sort select { color: #f5f3ed; background: #171717; border: 1px solid #353535; border-radius: 8px; padding: 7px; }
+.admin-click-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9375rem; }
+.admin-click-table :is(th, td) { padding: 13px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid #333; }
+.admin-click-table th:nth-child(1) { width: 12%; min-width: 50px; }
+.admin-click-table th:nth-child(2) { width: 18%; min-width: 72px; }
+.admin-click-table th:nth-child(4) { width: 23%; }
+.admin-click-table time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.admin-click-table td:nth-child(n+3) { overflow-wrap: anywhere; }
+.admin-click-table small, .admin-click-muted { color: #b7b7b7; }
+.admin-click-table small { display: block; margin-top: 3px; }
+.admin-click-pages { margin: 16px 0 0; }
+.admin-click-pages button:disabled { opacity: .45; cursor: default; }
+@media (max-width: 520px) {
+  .admin-click-table :is(th, td) { padding: 11px 4px; }
+  .admin-click-table th:nth-child(1) { width: 47px; }
+  .admin-click-table th:nth-child(2) { width: 75px; }
+}
 .admin-school-overview { margin: 0 0 28px; }
 .admin-school-overview h3 { margin: 0 0 12px; font-size: 1.1rem; }
 .admin-school-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 10px; }

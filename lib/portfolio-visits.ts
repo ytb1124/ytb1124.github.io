@@ -60,3 +60,8 @@ export type VisitPage = {
   nextBefore: number | null;
   schoolSummaries?: SchoolVisitSummary[];
 };
+
+export type LinkClick = Pick<VisitAction, 'number' | 'at' | 'path' | 'label' | 'target'> &
+  Pick<Visit, 'school' | 'country' | 'region'> & { visitId: number };
+
+export type LinkClickPage = { clicks: LinkClick[]; nextCursor: string | null };
