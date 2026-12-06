@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO_API, schools, VISITS_VISIBLE_SINCE, type School, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+import { PORTFOLIO_API, schools, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type School, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+
+const schoolOptions = [
+  ...Object.entries(schools).map(([key, name]) => ({ key, name, school: key })),
+  { key: UNATTRIBUTED_SCHOOL_FILTER, name: '학교 미상', school: null },
+];
+const visibleLinkCount = 3;
 
 const time = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -18,6 +24,14 @@ function visitName(visit: Visit) {
 function latestSchoolActivity(summary: SchoolVisitSummary) {
   if (summary.latestKind === 'visit') return summary.latestLabel || '포트폴리오 방문';
   return `${summary.latestLabel} ${summary.latestKind === 'click' ? '클릭' : '열람'}`;
+}
+
+function LinkClickList({ links }: { links: SchoolLinkClicks[] }) {
+  return <ul className="admin-school-link-list">
+    {links.map(link => <li key={JSON.stringify([link.target, link.label])}>
+      <span title={link.target}>{link.label}</span><b>{link.clicks}회</b>
+    </li>)}
+  </ul>;
 }
 
 async function fetchVisits(school: School | '', before?: number, signal?: AbortSignal, includeSummary = false): Promise<VisitPage> {
@@ -96,8 +110,9 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
   }
 
   const visibleVisits = new Map<number, Visit>();
+  const selectedSchool = school === UNATTRIBUTED_SCHOOL_FILTER ? null : school;
   for (const visit of [...(recent?.visits ?? []), ...(older?.visits ?? [])]) {
-    if (!visibleVisits.has(visit.id) && (!school || visit.school === school)) visibleVisits.set(visit.id, visit);
+    if (!visibleVisits.has(visit.id) && (!school || visit.school === selectedSchool)) visibleVisits.set(visit.id, visit);
   }
   const nextBefore = older ? older.nextBefore : recent?.nextBefore;
 
@@ -129,7 +144,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         <label className="admin-field"><span id="visit-school-label">학교</span>
           <select aria-labelledby="visit-school-label" value={school} disabled={loadingOlder} onChange={event => selectSchool(event.target.value)}>
             <option value="">전체 방문</option>
-            {Object.entries(schools).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+            {schoolOptions.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
           </select>
         </label>
       </div>
@@ -143,20 +158,31 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       {schoolSummaries && <section className="admin-school-overview" aria-labelledby="school-overview-heading">
         <h3 id="school-overview-heading">학교별 요약</h3>
         <div className="admin-school-grid">
-          {Object.entries(schools).map(([key, name]) => {
-            const summary = schoolSummaries.find(item => item.school === key);
-            return <button key={key} type="button" className="admin-school-card" aria-pressed={school === key}
-              disabled={loadingOlder} onClick={() => selectSchool(school === key ? '' : key)}>
-              <strong>{name}</strong>
-              <span className="admin-school-counts">
-                <span>방문 <b>{summary?.visits ?? 0}</b></span>
-                <span>클릭 <b>{summary?.clicks ?? 0}</b></span>
-              </span>
-              {summary ? <span className="admin-school-latest">
-                <time dateTime={new Date(summary.latestAt).toISOString()}>{date.format(summary.latestAt)} {time.format(summary.latestAt)}</time>
-                <span>{latestSchoolActivity(summary)}</span>
-              </span> : <span className="admin-school-latest">기록 없음</span>}
-            </button>;
+          {schoolOptions.map(({ key, name, school: group }) => {
+            const summary = schoolSummaries.find(item => item.school === group);
+            const links = summary?.links ?? [];
+            return <article key={key} className="admin-school-card" data-selected={school === key}>
+              <button type="button" className="admin-school-filter" aria-pressed={school === key}
+                disabled={loadingOlder} onClick={() => selectSchool(school === key ? '' : key)}>
+                <strong>{name}</strong>
+                <span className="admin-school-counts">
+                  <span>방문 <b>{summary?.visits ?? 0}</b></span>
+                  <span>클릭 <b>{summary?.clicks ?? 0}</b></span>
+                </span>
+                {summary ? <span className="admin-school-latest">
+                  <time dateTime={new Date(summary.latestAt).toISOString()}>{date.format(summary.latestAt)} {time.format(summary.latestAt)}</time>
+                  <span>{latestSchoolActivity(summary)}</span>
+                </span> : <span className="admin-school-latest">기록 없음</span>}
+              </button>
+              {links.length > 0 && <div className="admin-school-links">
+                <h4>링크별 클릭</h4>
+                <LinkClickList links={links.slice(0, visibleLinkCount)} />
+                {links.length > visibleLinkCount && <details>
+                  <summary>링크 {links.length - visibleLinkCount}개 더 보기</summary>
+                  <LinkClickList links={links.slice(visibleLinkCount)} />
+                </details>}
+              </div>}
+            </article>;
           })}
         </div>
       </section>}

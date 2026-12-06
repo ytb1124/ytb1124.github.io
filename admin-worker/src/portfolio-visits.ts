@@ -1,5 +1,5 @@
 import goLinks from '../../content/go-links.json';
-import { isSchool, portfolioRef, schoolFromRef, VISITS_VISIBLE_SINCE, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, portfolioRef, schoolFromRef, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -70,10 +70,10 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
 type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 
 async function readSchoolSummaries(db: D1Database) {
-  const { results } = await db.prepare(`
+  const activity = db.prepare(`
     WITH visible AS (
       SELECT id, school, started_at, entry_path FROM portfolio_visits
-      WHERE started_at >= ? AND school <> ''
+      WHERE started_at >= ?
     ), events AS (
       SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label FROM visible
       UNION ALL
@@ -86,15 +86,41 @@ async function readSchoolSummaries(db: D1Database) {
         ROW_NUMBER() OVER (PARTITION BY school ORDER BY at DESC, id DESC, number DESC) AS position
       FROM events
     )
-    SELECT school, visits, clicks, at AS latestAt, kind AS latestKind, label AS latestLabel
+    SELECT NULLIF(school, '') AS school, visits, clicks,
+      at AS latestAt, kind AS latestKind, label AS latestLabel
     FROM ranked WHERE position = 1
-  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<SchoolVisitSummary>();
-  return results;
+  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<Omit<SchoolVisitSummary, 'links'>>();
+
+  // Keep CV short links stable across destination changes. Older YouTube events
+  // can share the same path because their query strings were not recorded.
+  const linkCounts = db.prepare(`
+    WITH link_clicks AS (
+      SELECT NULLIF(v.school, '') AS school, a.label, a.at,
+        CASE WHEN a.path = v.entry_path AND a.path GLOB '/go/*' THEN a.path ELSE a.target END AS target,
+        CASE WHEN a.target GLOB '*youtube.com/watch' OR a.target GLOB '*youtube.com/playlist'
+          THEN a.label ELSE '' END AS label_key
+      FROM portfolio_visits v JOIN portfolio_actions a ON a.visit_id = v.id
+      WHERE v.started_at >= ? AND a.at >= ? AND a.kind = 'click' AND a.target <> ''
+    )
+    SELECT school, target, MIN(label) AS label, COUNT(*) AS clicks
+    FROM link_clicks GROUP BY school, target, label_key
+    ORDER BY clicks DESC, MAX(at) DESC, label COLLATE NOCASE, target
+  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<SchoolLinkClicks & Pick<SchoolVisitSummary, 'school'>>();
+
+  const [summaries, counts] = await Promise.all([activity, linkCounts]);
+  const linksBySchool = new Map<SchoolVisitSummary['school'], SchoolLinkClicks[]>();
+  for (const { school, ...link } of counts.results) {
+    const links = linksBySchool.get(school) ?? [];
+    links.push(link);
+    linksBySchool.set(school, links);
+  }
+  return summaries.results.map(summary => ({ ...summary, links: linksBySchool.get(summary.school) ?? [] }));
 }
 
 export async function readPortfolioVisits(db: D1Database, url: URL): Promise<VisitPage> {
   const before = Number(url.searchParams.get('before'));
   const school = url.searchParams.get('school');
+  const schoolFilter = school === UNATTRIBUTED_SCHOOL_FILTER ? '' : isSchool(school) ? school : null;
   const history = db.prepare(`
     WITH recent AS (
       SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
@@ -111,8 +137,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   `).bind(
     Number.isSafeInteger(before) && before > 0 ? before : Number.MAX_SAFE_INTEGER,
     VISITS_VISIBLE_SINCE,
-    isSchool(school) ? school : null,
-    isSchool(school) ? school : null,
+    schoolFilter,
+    schoolFilter,
     batchSize + 1,
     VISITS_VISIBLE_SINCE,
   ).all<VisitRow>();
