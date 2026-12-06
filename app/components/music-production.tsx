@@ -11,7 +11,7 @@ export function MusicProduction({ locale }: { locale: Locale }) {
   const ko = locale === 'ko';
   const { selectedProjects, studio, mixing, credits } = musicProduction;
   const recordingTitle = ko ? '녹음과 믹싱' : 'Recording & mixing';
-  const creditsTitle = ko ? '공연 참여 기록' : `${credits.title} Credits`;
+  const creditsTitle = ko ? '주요 공연 참여 기록' : credits.title;
   return <PageShell locale={locale} path="/music-production"><div className="music-overview overview-page">
     <PageIntro title={ko ? '음악 제작' : 'Music Production'} description={site.pageContent[locale].music.intro}
       action={<nav className="music-section-links" aria-label={ko ? '음악 제작 분야' : 'Music production sections'}>
@@ -50,10 +50,16 @@ export function MusicProduction({ locale }: { locale: Locale }) {
             </details>
           </div>
         </article>
-        <article className="mixing-compact">
-          <h3>{mixing.title[locale]}</h3>
-          <p>{mixing.description[locale]}</p>
-          <a className="text-link" href={mixing.playlistUrl} target="_blank" rel="noopener noreferrer">{ko ? 'YouTube에서 듣기 ↗' : 'Listen on YouTube ↗'}</a>
+        <article className="mixing-compact recording-compact">
+          <a className="mixing-thumbnail" href={mixing.playlistUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={ko ? 'YouTube에서 공연 믹싱 재생목록 열기' : 'Open the mixing playlist on YouTube'}>
+            <PortfolioImage src={mixing.thumbnail} alt="" width={320} height={180} sizes="(max-width: 540px) 90px, 110px"/>
+          </a>
+          <div>
+            <h3>{mixing.title[locale]}</h3>
+            <p>{mixing.description[locale]}</p>
+            <a className="text-link" href={mixing.playlistUrl} target="_blank" rel="noopener noreferrer">{ko ? 'YouTube에서 듣기 ↗' : 'Listen on YouTube ↗'}</a>
+          </div>
         </article>
       </div>
     </section>

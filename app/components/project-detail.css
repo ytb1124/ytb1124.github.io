@@ -188,7 +188,6 @@
   line-height: 1.5;
 }
 .site-frame .detail-review .detail-disclosure > ol { margin-top: 14px; }
-.site-frame .detail-review .production-photos .project-image-grid { max-width: 880px; }
 .site-frame .detail-review .project-photo-gallery .project-figure { max-width: 440px; }
 .site-frame .detail-review .project-publications { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .site-frame .detail-review .project-publications .project-citations {
@@ -272,4 +271,8 @@
   .site-frame .detail-review .project-overview .project-story dl > div { padding-block: 7px 8px; }
   .site-frame .detail-review .project-process-step { padding-block: 14px; }
   .site-frame .detail-review .project-image-grid { gap: 10px; }
+}
+
+@media (max-width: 560px) {
+  .site-frame .detail-review .production-detail-photos .project-image-grid { grid-template-columns: minmax(0, 1fr); }
 }

@@ -1,3 +1,4 @@
+import { PageIntro } from '../components/page-intro';
 import { PortfolioImage } from '../components/portfolio-image';
 import { PageShell } from '../components/site';
 import { musicProduction, softwareHref } from '../data/music-production';
@@ -22,6 +23,7 @@ type Card = {
 type Step = { id: string; number?: string; focus: string; title: string; question?: string; cards: Card[] };
 
 function ProjectRow({ card, tool = false }: { card: Card; tool?: boolean }) {
+  const titleParts = card.key === 'sound-manna' ? /^(.*?)\s+(\(.+\))$/.exec(card.title) : null;
   const sizes = tool
     ? 'clamp(76px, 12vw, 128px)'
     : '(max-width: 640px) clamp(72px, 22vw, 104px), (max-width: 980px) 128px, clamp(84px, 9vw, 116px)';
@@ -32,7 +34,9 @@ function ProjectRow({ card, tool = false }: { card: Card; tool?: boolean }) {
       </div>
       <div className="projects-copy">
         {card.year && <p className="projects-meta">{card.year}</p>}
-        <h3 className="projects-name">{card.title}</h3>
+        <h3 className="projects-name">{titleParts
+          ? <>{titleParts[1]}{' '}<span className="projects-name-note">{titleParts[2]}</span></>
+          : card.title}</h3>
         {card.description && <p className="projects-description">{card.description}</p>}
       </div>
       <span className="projects-arrow" aria-hidden="true">{card.external ? '↗' : '→'}</span>
@@ -57,7 +61,7 @@ export default function ProjectsPage({ locale = 'en' as const }: { locale?: Loca
       title: ko ? section.koreanTitle : section.title,
       question: ko ? section.koreanQuestion : section.question,
       cards: section.projects.map((project, projectIndex): Card => {
-        const { title, description } = getProjectCardCopy(project, locale);
+        const { title } = getProjectCardCopy(project, locale);
         return {
           key: project.slug,
           href: localizedPath(locale, `/projects/${project.slug}`),
@@ -65,7 +69,6 @@ export default function ProjectsPage({ locale = 'en' as const }: { locale?: Loca
           thumb: project.slug === 'sound-manna' ? 'ensemble' : project.slug === 'corrective-impulse-response' ? 'contain' : undefined,
           year: projectYear(project, locale),
           title,
-          description,
           eager: index === 0 && projectIndex < 2,
         };
       }),
@@ -93,16 +96,16 @@ export default function ProjectsPage({ locale = 'en' as const }: { locale?: Loca
 
   return <PageShell locale={locale} path="/projects">
     <div className="projects-page">
-      <h1 className="projects-title">{copy.title}</h1>
-
-      <nav className="projects-flow" aria-label={ko ? '연구 흐름' : 'Research flow'}>
-        <ol>{steps.map(step => <li key={step.id}>
-          <a href={`#${step.id}`}>
-            {step.number && <span className="projects-flow-number">{step.number}</span>}
-            <span className="projects-flow-focus">{step.focus || step.title}</span>
-          </a>
-        </li>)}</ol>
-      </nav>
+      <PageIntro title={copy.title}
+        action={<nav className="projects-flow" aria-label={ko ? '연구 흐름' : 'Research flow'}>
+          <ol>{steps.map(step => <li key={step.id}>
+            <a href={`#${step.id}`}>
+              {step.number && <span className="projects-flow-number">{step.number}</span>}
+              <span className="projects-flow-focus">{step.focus || step.title}</span>
+            </a>
+          </li>)}</ol>
+        </nav>}
+      />
 
       <div className="projects-grid">
         {steps.map(step => {

@@ -5,8 +5,8 @@
       "ko": "주요 프로젝트"
     },
     "title": {
-      "en": "Selected Projects",
-      "ko": "주요 프로젝트"
+      "en": "Projects",
+      "ko": "프로젝트"
     },
     "projects": [
       {
@@ -38,7 +38,7 @@
           {"en": "The front-of-house mixing position.", "ko": "FOH 믹싱 자리."},
           {"en": "Recording notice at the concert.", "ko": "공연 현장의 녹음 안내."}
         ],
-        "videoUrl": "https://youtu.be/rM2CTQfp6gE",
+        "videoUrl": "https://youtu.be/yN3dDn_qD50",
         "body": {
           "en": [
             "Secured a processor loan from the distributor and built and tuned the 9.1-channel system.",
@@ -232,6 +232,7 @@
       "en": "A collection of live performances I mixed.",
       "ko": "제가 믹싱한 라이브 공연을 모았습니다."
     },
+    "thumbnail": "/images/music-production/mixing-playlist.jpg",
     "linkLabel": {
       "en": "OPEN PLAYLIST ON YOUTUBE →",
       "ko": "YouTube에서 플레이리스트 열기 →"
@@ -243,7 +244,7 @@
       "en": "Selected Credits",
       "ko": "활동 이력"
     },
-    "title": "Live Sound"
+    "title": "Selected Live Sound Credits"
   },
   "software": [
     {

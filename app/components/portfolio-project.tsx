@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { musicProduction, productionPath, type ProductionWork } from '../data/music-production';
 import { allProjects, localizedPath, type Locale } from '../data/site';
 import { ProjectDetail } from './project-detail';
-import { ProjectFigure, ProjectPhotoGallery } from './project-figures';
+import { ProjectFigure, ProjectImageGrid, ProjectPhotoGallery } from './project-figures';
 import { ProjectStory } from './project-story';
 import { PageShell, YoutubeEmbed } from './site';
 import './project-detail.css';
@@ -39,6 +39,8 @@ export function MusicProject({ slug, locale }: DetailProps) {
 
 function ProductionDetail({ work, locale }: { work: ProductionWork; locale: Locale }) {
   const ko = locale === 'ko';
+  const isArirang = work.id === 'arirang-1926';
+  const headerReport = work.id === 'yamaha-afc-image' ? undefined : work.reports?.[locale];
   const title = ko ? work.titleKo ?? work.title : work.title;
   const paragraphs = work.body[locale];
   const story = {
@@ -55,7 +57,7 @@ function ProductionDetail({ work, locale }: { work: ProductionWork; locale: Loca
   });
   const featured = images[0];
   const media = work.videoUrl ? <section>
-    <h2>{work.id === 'arirang-1926' ? (ko ? '영화' : 'Film') : (ko ? '공연 녹음' : 'Performance recording')}</h2>
+    <h2>{isArirang ? (ko ? '영화' : 'Film') : (ko ? '공연 녹음' : 'Performance recording')}</h2>
     <YoutubeEmbed url={work.videoUrl} locale={locale}/>
   </section> : featured ? <section className="project-lead-image">
     <h2>{work.websiteUrl ? (ko ? '서비스 화면' : 'Venue directory') : (ko ? '프로젝트 사진' : 'Project photo')}</h2>
@@ -71,24 +73,23 @@ function ProductionDetail({ work, locale }: { work: ProductionWork; locale: Loca
         </div>
         <h1>{title}</h1>
         <p className="detail-description">{work.description[locale]}</p>
-        {(work.websiteUrl || work.videoUrl || work.reports) && <div className="report-links">
+        {(work.websiteUrl || headerReport) && <div className="report-links">
           {work.websiteUrl && <a href={work.websiteUrl} target="_blank" rel="noopener noreferrer">{ko ? 'MATRIX 사이트 방문' : 'Visit MATRIX'}</a>}
-          {work.videoUrl && <a href={work.videoUrl} target="_blank" rel="noopener noreferrer">{work.videoLabel[locale].replace(/\s*→$/, '')}</a>}
-          {work.reports && <a className="project-primary-link" href={work.reports[locale]} target="_blank" rel="noopener noreferrer">{work.reportLabel?.[locale].replace(/\s*→$/, '')}</a>}
+          {headerReport && <a className="project-primary-link" href={headerReport} target="_blank" rel="noopener noreferrer">{work.reportLabel?.[locale].replace(/\s*→$/, '')}</a>}
         </div>}
       </header>
       <ProjectStory summary={story} locale={locale} media={media}/>
-      {work.videoUrl && images.length > 0 && <section className="project-depth production-photos">
-        <h2>{work.id === 'arirang-1926' ? (ko ? '믹싱 현장' : 'Mixing session') : (ko ? '무대와 스피커 배치' : 'Stage and speaker layout')}</h2>
-        <div className="project-image-grid">
-          {images.slice(0, 2).map(image => <ProjectFigure image={image} key={image.src} sizes="(max-width: 640px) 45vw, 430px"/>)}
-        </div>
+      {work.videoUrl && images.length > 0 && <section className="project-depth production-detail-photos" aria-labelledby="production-detail-photos-title">
+        <h2 id="production-detail-photos-title">{isArirang
+          ? (ko ? '믹싱 현장' : 'Mixing session')
+          : (ko ? '공연 현장과 스피커 배치' : 'Concert setup and speaker layout')}</h2>
+        <ProjectImageGrid images={images} sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1200px) 46vw, 552px"/>
       </section>}
       {work.sources.length > 0 && <details className="detail-disclosure">
         <summary>{ko ? '원자료' : 'Source material'}</summary>
         <div className="report-links">{work.sources.map(source => <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>{ko ? source.labelKo ?? source.label : source.label}</a>)}</div>
       </details>}
-      <ProjectPhotoGallery images={images.slice(work.videoUrl ? 2 : 1)} locale={locale}/>
+      {!work.videoUrl && <ProjectPhotoGallery images={images.slice(1)} locale={locale}/>}
     </article>
   </PageShell>;
 }

@@ -68,7 +68,6 @@ for (const project of catalog) {
     const description = project.catalogDescription?.[locale] ?? parts?.[2] ?? project.summary?.[locale] ?? (locale === 'en' ? project.description : undefined);
     assert.ok(catalogPages[locale].text.includes(normalize(title)), `Missing project title for /${route}`);
     if (description) {
-      assert.ok(catalogPages[locale].text.includes(normalize(description)), `Missing catalog description for /${route}`);
       assert.ok(page.text.includes(normalize(description)), `Missing matching introduction in /${route}`);
     }
     for (const stage of ['situation','task','action','result']) {

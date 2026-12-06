@@ -51,6 +51,7 @@ export type MusicProductionContent = {
     eyebrow: LocalizedText;
     title: LocalizedText;
     description: LocalizedText;
+    thumbnail: string;
     linkLabel: LocalizedText;
     playlistUrl: string;
   };

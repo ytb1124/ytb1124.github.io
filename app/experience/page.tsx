@@ -12,10 +12,7 @@ export default function ExperiencePage({ locale = 'en' as const }: { locale?: 'e
   return <PageShell locale={locale} path="/experience">
     <div className="experience-essential overview-page">
       <PageIntro eyebrow={copy.eyebrow} title={exp.title}
-        aside={<div className="cv-downloads">
-          <a className="pill-link" href={site.socials.cv} target="_blank" rel="noopener noreferrer">{ko ? 'CV 보기 (PDF)' : 'View CV (PDF)'}</a>
-          <a className="pill-link" href={site.socials.cvWord} download>{ko ? 'Word 다운로드' : 'Download Word'}</a>
-        </div>}
+        aside={<a className="pill-link" href={site.socials.cv} target="_blank" rel="noopener noreferrer">{ko ? 'CV 보기 (PDF)' : 'View CV (PDF)'}</a>}
       />
       <section className="education-line education-programs" aria-label={ko ? '학력' : 'Education'}>
         <strong>{copy.school}</strong>
@@ -23,7 +20,7 @@ export default function ExperiencePage({ locale = 'en' as const }: { locale?: 'e
         <p>{copy.admission}</p>
       </section>
       <section className="career-highlights" aria-labelledby="career-heading">
-        <h2 id="career-heading">{ko ? '주요 경력' : 'Selected experience'}</h2>
+        <h2 id="career-heading">{ko ? '경력' : 'Experience'}</h2>
         {copy.highlights.map(([period,role,org,description]) => <article className="career-line" key={role}><time>{period}</time><div><h3>{role}</h3><span>{org}</span></div><p>{description}</p></article>)}
         <a className="text-link career-work-link" href={localizedPath(locale,'/music-production')}>{ko ? '공연과 음악 제작 작업 보기 →' : 'See my sound and music work →'}</a>
       </section>

@@ -1,6 +1,9 @@
+.music-overview .page-intro-copy { text-align: center; }
+.music-overview .page-intro-copy > p { margin-inline: auto; }
 .music-section-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   column-gap: 24px;
   font-size: var(--fs-small);
 }
@@ -61,6 +64,7 @@
 }
 .music-overview .recording-compact { align-items: start; }
 .music-overview .mixing-compact h3 { margin-top: 0; }
+.music-overview .mixing-thumbnail img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .credits-filters { display: grid; gap: 12px; margin-block: 20px 12px; }
 .credits-filters fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
 .credits-filters legend { padding: 0; margin-bottom: 5px; color: var(--muted); font-size: .875rem; }

@@ -73,6 +73,9 @@
 .site-frame .profile-chapter-head :is(.profile-chapter-title, .profile-chapter-subtitle) {
   grid-column: 1; font-weight: 400;
 }
+.site-frame .profile-chapter-head :is(.profile-chapter-title, .profile-chapter-subtitle, .profile-chapter-summary) {
+  font-family: var(--heading-font) !important;
+}
 .site-frame .profile-chapter-title { font-size: var(--fs-h3); line-height: 1.4; color: var(--ink); }
 .site-frame .profile-chapter-subtitle { margin-top: 2px; color: var(--soft); font-size: var(--fs-small); line-height: 1.5; }
 .site-frame .profile-chapter-head:hover .profile-chapter-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
