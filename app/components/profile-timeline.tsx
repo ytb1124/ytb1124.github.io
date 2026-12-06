@@ -20,9 +20,8 @@ export type TimelineChapter = {
 };
 
 /**
- * My Story: an ordered list of chapters. Each starts closed and shows its
- * period, title and summary. Several can be open at once, and the detail stays
- * in the page (and in the HTML) so it reads without JavaScript.
+ * My Story: chapters start closed with their period, title and any emphasized fact.
+ * Summaries and details stay in the HTML for reading without JavaScript.
  */
 export function ProfileTimeline({ chapters, locale, title, expandAll, collapseAll }: {
   chapters: TimelineChapter[];
@@ -67,10 +66,11 @@ export function ProfileTimeline({ chapters, locale, title, expandAll, collapseAl
                     <span className="profile-chapter-icon" aria-hidden="true" />
                   </button>
                 </h3>
-                <p className={`profile-chapter-summary${chapter.emphasis ? ' is-emphasis' : ''}`}>{chapter.summary[locale]}</p>
+                {chapter.emphasis && <p className="profile-chapter-summary">{chapter.summary[locale]}</p>}
               </div>
-              <div className="profile-chapter-detail" id={detailId} inert={!isOpen}>
+              <div className="profile-chapter-detail" id={detailId}>
                 <div className="profile-chapter-detail-inner">
+                  {!chapter.emphasis && <p>{chapter.summary[locale]}</p>}
                   {chapter.paragraphs[locale].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                   {chapter.images && chapter.images.length > 0 && (
                     <div className="profile-chapter-photos">

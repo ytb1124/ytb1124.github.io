@@ -20,9 +20,10 @@
   margin: 0 0 6px; font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-display);
   line-height: 1.3; letter-spacing: 0;
 }
-.site-frame .profile-intro p { margin: 0; color: var(--soft); font-size: var(--fs-lead); line-height: 1.7; }
-.site-frame .profile-intro-role { margin: 0 0 14px !important; color: var(--soft); font-size: var(--fs-body) !important; }
-.site-frame .profile-intro-phrase { display: inline-block; }
+.site-frame .profile-intro p { margin: 0; color: var(--body-text); font-size: var(--fs-small); line-height: 1.7; }
+.site-frame .profile-intro .profile-intro-role {
+  margin-bottom: 14px; color: var(--muted); font-size: var(--fs-small); line-height: 1.55;
+}
 
 /* ---------- My Story ---------- */
 .site-frame .life-story-head {
@@ -69,10 +70,11 @@
   display: grid; grid-template-columns: minmax(0, 1fr) 24px; column-gap: 16px; align-items: start;
   width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit;
 }
-.site-frame .profile-chapter-title {
-  grid-column: 1; font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-h3); line-height: 1.4; color: var(--ink);
+.site-frame .profile-chapter-head :is(.profile-chapter-title, .profile-chapter-subtitle) {
+  grid-column: 1; font-weight: 400;
 }
-.site-frame .profile-chapter-subtitle { grid-column: 1; margin-top: 2px; font-family: var(--text-font); font-weight: 400; color: var(--soft); font-size: var(--fs-small); line-height: 1.5; }
+.site-frame .profile-chapter-title { font-size: var(--fs-h3); line-height: 1.4; color: var(--ink); }
+.site-frame .profile-chapter-subtitle { margin-top: 2px; color: var(--soft); font-size: var(--fs-small); line-height: 1.5; }
 .site-frame .profile-chapter-head:hover .profile-chapter-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .site-frame .profile-chapter-head button:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
 
@@ -89,17 +91,19 @@
 .site-frame .profile-chapter-head:hover .profile-chapter-icon::after { background: var(--ink); }
 
 .site-frame .profile-chapter-summary {
-  margin: 8px 40px 0 0; color: var(--soft); font-size: var(--fs-body); line-height: 1.75; text-wrap: pretty;
+  margin: 8px 40px 0 0; color: var(--ink); font-size: var(--fs-body); font-weight: 600; line-height: 1.75;
+  text-wrap: pretty;
 }
-.site-frame .profile-chapter-summary.is-emphasis { color: var(--ink); font-weight: 600; }
 
 /* Detail: the height opens from 0 to its content, so nothing is cut or jumps. */
 .site-frame .profile-chapter-detail {
   grid-column: 2;
-  display: grid; grid-template-rows: 0fr; opacity: 0;
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
   transition: grid-template-rows .28s ease, opacity .22s ease;
 }
-.site-frame .profile-chapter.is-open .profile-chapter-detail { grid-template-rows: 1fr; opacity: 1; }
+.site-frame .profile-chapter.is-open .profile-chapter-detail {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible;
+}
 .site-frame .profile-chapter-detail-inner { min-height: 0; overflow: hidden; }
 .site-frame .profile-chapter-detail-inner > p {
   margin: 0; max-width: 62ch; padding-right: 40px; color: var(--body-text); font-size: var(--fs-body); line-height: 1.8; text-wrap: pretty;
@@ -126,8 +130,7 @@
 .site-frame .profile-podcast-label {
   margin: 0 0 10px; color: var(--muted); font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase;
 }
-.site-frame .profile-podcast h2 { margin: 0 0 12px; font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-h2); line-height: 1.35; }
-.site-frame .profile-podcast-copy { margin: 0 0 28px; max-width: 600px; color: var(--soft); font-size: var(--fs-body); line-height: 1.75; text-wrap: pretty; }
+.site-frame .profile-podcast-copy { margin: 16px 0 0; max-width: 600px; color: var(--soft); font-size: var(--fs-body); line-height: 1.75; text-wrap: pretty; }
 .site-frame .profile-podcast .video-frame { max-width: 100%; }
 .site-frame .profile-podcast-link {
   display: inline-block; margin-top: 16px; font-size: var(--fs-small); color: var(--ink);
@@ -147,7 +150,6 @@
   .site-frame .profile-page { padding-top: calc(var(--header-height) + 64px); }
   .site-frame .profile-intro { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: start; padding-bottom: 44px; }
   .site-frame .profile-intro-portrait img { width: 96px; }
-  .site-frame .profile-intro p { font-size: var(--fs-body); }
 
   /* One column: the period sits above the title, the rail runs down the left. */
   .site-frame .profile-chapter { display: block; padding: 26px 0 26px 26px; }
@@ -184,11 +186,9 @@
   }
   .site-frame .profile-intro { grid-area: intro; grid-template-columns: 140px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 0; }
   .site-frame .profile-intro-portrait img { width: 140px; }
-  .site-frame .profile-intro p { font-size: var(--fs-body); }
   .site-frame .life-story { grid-area: story; }
   .site-frame .profile-podcast { grid-area: podcast; margin-top: 40px; padding-top: 32px; }
-  .site-frame .profile-podcast h2 { font-size: var(--fs-h3); }
-  .site-frame .profile-podcast-copy { font-size: var(--fs-small); margin-bottom: 20px; }
+  .site-frame .profile-podcast-copy { font-size: var(--fs-small); }
 
   /* Tighter chapters: less padding, slightly smaller text. */
   .site-frame .life-story-head { padding-bottom: 14px; }
@@ -198,7 +198,6 @@
   .site-frame .profile-chapter:first-child::before { top: 30px; }
   .site-frame .profile-chapter:last-child::before { height: 30px; }
   .site-frame .profile-chapter-period { font-size: var(--fs-label); padding-top: 4px; }
-  .site-frame .profile-chapter-title { font-size: 16px; }
   .site-frame .profile-chapter-summary { margin: 4px 32px 0 0; font-size: var(--fs-small); line-height: 1.65; }
   .site-frame .profile-chapter-detail-inner > p { font-size: var(--fs-small); line-height: 1.75; padding-right: 32px; }
   .site-frame .profile-chapter-detail-inner > p:first-child { padding-top: 12px; }

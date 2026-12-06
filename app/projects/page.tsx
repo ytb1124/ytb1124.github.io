@@ -26,18 +26,18 @@ type Card = {
 
 type Step = { id: string; number: string; focus: string; title: string; question: string; cards: Card[] };
 
-function ProjectRow({ card, locale }: { card: Card; locale: Locale }) {
+function ProjectRow({ card }: { card: Card }) {
   const { name, subtitle } = splitTitle(card.title);
   return <li>
     <a className="projects-row" href={card.href} {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       <div className={`projects-thumb${card.thumb ? ` is-${card.thumb}` : ''}`}>
-        <PortfolioImage src={card.image} alt="" width={1200} height={750} sizes="(max-width: 640px) 112px, 160px" loading={card.eager ? 'eager' : 'lazy'} />
+        <PortfolioImage src={card.image} alt="" width={1200} height={750} sizes="(max-width: 640px) 104px, (max-width: 1100px) 128px, 152px" loading={card.eager ? 'eager' : 'lazy'} />
       </div>
       <div className="projects-copy">
         <p className="projects-meta">{card.meta.filter(Boolean).join(' · ')}</p>
         <h3><span className="projects-name">{name}</span>{subtitle && <span className="projects-subtitle">{subtitle}</span>}</h3>
-        <span className="projects-more">{locale === 'ko' ? '자세히 보기 →' : 'View project →'}</span>
       </div>
+      <span className="projects-arrow" aria-hidden="true">{card.external ? '↗' : '→'}</span>
     </a>
   </li>;
 }
@@ -99,19 +99,21 @@ export default function ProjectsPage({ locale = 'en' as const }: { locale?: Loca
       <nav className="projects-flow" aria-label={ko ? '연구 흐름' : 'Research flow'}>
         <ol>{steps.map(step => <li key={step.id}>
           <a href={`#${step.id}`}>
-            <span className="projects-flow-marker"><span className="projects-flow-number">{step.number}</span><span className="projects-flow-focus">{step.focus}</span></span>
-            <span className="projects-flow-title">{step.title}</span>
+            <span className="projects-flow-focus">{step.focus || step.title}</span>
           </a>
         </li>)}</ol>
       </nav>
 
       <div className="projects-grid">
       {steps.map(step => <section className="projects-strand" id={step.id} key={step.id} aria-labelledby={`${step.id}-title`}>
-        <h2 className="projects-strand-head" id={`${step.id}-title`}>
-          <span className="projects-strand-label">{step.number} · {step.title}</span>
-          <span className="projects-strand-question">{step.question}</span>
-        </h2>
-        <ul className="projects-list">{step.cards.map(card => <ProjectRow key={card.key} card={card} locale={locale} />)}</ul>
+        <div className="projects-strand-head">
+          <div className="projects-strand-heading">
+            <span className="projects-strand-number" aria-hidden="true">{step.number}</span>
+            <h2 id={`${step.id}-title`}>{step.title}</h2>
+          </div>
+          <p className="projects-strand-question">{step.question}</p>
+        </div>
+        <ul className="projects-list">{step.cards.map(card => <ProjectRow key={card.key} card={card} />)}</ul>
       </section>)}
       </div>
     </div>

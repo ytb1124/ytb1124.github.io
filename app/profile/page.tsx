@@ -23,7 +23,7 @@ export default function ProfilePage({ locale = 'en' as const }: { locale?: 'en' 
         <div className="profile-intro-copy">
           <h1>{ko ? '유태빈' : site.name}</h1>
           <p className="profile-intro-role">{home.role}</p>
-          <p>{home.intro.map((phrase, index) => <span key={phrase}>{index > 0 && ' '}<span className="profile-intro-phrase">{phrase}</span></span>)}</p>
+          <p>{home.intro.join(' ')}</p>
         </div>
       </header>
 
@@ -35,14 +35,13 @@ export default function ProfilePage({ locale = 'en' as const }: { locale?: 'en' 
         collapseAll={copy.collapseAll}
       />
       {/* Without JavaScript the chapters cannot be opened, so show them in full. */}
-      <noscript><style>{'.profile-chapter-detail{grid-template-rows:1fr!important;opacity:1!important}.life-story-all,.profile-chapter-icon{display:none!important}'}</style></noscript>
+      <noscript><style>{'.profile-chapter-detail{grid-template-rows:1fr!important;opacity:1!important;visibility:visible!important}.life-story-all,.profile-chapter-icon{display:none!important}'}</style></noscript>
 
       <section className="profile-podcast" aria-labelledby="profile-podcast-title">
-        <p className="profile-podcast-label">{copy.podcast.label}</p>
-        <h2 id="profile-podcast-title">{copy.podcast.title}</h2>
-        <p className="profile-podcast-copy">{copy.podcast.copy}</p>
+        <p className="profile-podcast-label" id="profile-podcast-title">{copy.podcast.label}</p>
         <YoutubeEmbed locale={locale} title={copy.podcast.title} />
         <a className="profile-podcast-link" href={podcastUrl} target="_blank" rel="noopener noreferrer">{copy.podcast.link}</a>
+        <p className="profile-podcast-copy">{copy.podcast.copy}</p>
       </section>
     </div>
   </PageShell>;

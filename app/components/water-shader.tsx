@@ -148,16 +148,12 @@ export function WaterShader() {
       target.y = Math.min(1, Math.max(0, 1 - (event.clientY - rect.top) / rect.height));
     };
 
-    // The hero is pinned, so scroll distance dims the water and, once the
-    // opaque sections fully cover it, stops drawing.
+    // Dim the water on scroll. The intersection observer stops rendering
+    // when the water layer scrolls out of view with the intro.
     let dim = 0;
-    let covered = false;
     const onScroll = () => {
       dim = Math.min(1, window.scrollY / window.innerHeight);
-      const wasCovered = covered;
-      covered = window.scrollY > window.innerHeight * 1.8;
-      if (wasCovered && !covered) refresh();
-      else if (motion.matches) refresh();
+      if (motion.matches && visible) refresh();
     };
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -166,7 +162,7 @@ export function WaterShader() {
     const start = performance.now();
     const render = (now: number) => {
       frame = null;
-      if (!visible || covered || document.hidden) return;
+      if (!visible || document.hidden) return;
       gl.uniform1f(uniform('u_dim'), dim);
       light.x += (target.x - light.x) * .04;
       light.y += (target.y - light.y) * .04;

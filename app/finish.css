@@ -178,14 +178,14 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 }
 /* The serif is for large headings only (h1, h2 and the home strand titles
    and questions); smaller headings use the text face so they stay crisp. */
-.site-frame :is(h1, h2, .home-inquiry-path > li > h3, .home-inquiry-path > li > h4, .home-reveal-name, .question-progression .single-line-question):not(.home-hero h1),
+.site-frame :is(h1, h2, .home-inquiry-path > li > h3, .home-reveal-name, .question-progression .single-line-question):not(.home-hero h1),
 .site-frame .site-header .brand {
   font-family: var(--heading-font) !important;
   font-weight: 700;
   font-synthesis: none;
   font-style: normal;
 }
-.site-frame :is(h1, h2, .home-inquiry-path > li > h3, .home-inquiry-path > li > h4):not(.home-hero h1) :is(a, span, strong) {
+.site-frame :is(h1, h2, .home-inquiry-path > li > h3):not(.home-hero h1) :is(a, span, strong) {
   font-family: var(--heading-font) !important;
 }
 .site-frame :is(h3, h4, h5, h6):not(.home-inquiry-path > li > h3, .home-inquiry-path > li > h4),
@@ -306,9 +306,6 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 @media (min-width: 761px) {
   .site-frame .home-research .home-inquiry-path { grid-template-rows: repeat(4, auto); column-gap: 56px; row-gap: 0; }
   .site-frame .home-research .home-inquiry-path > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-  .site-frame .home-research .home-inquiry-focus { margin: 24px 0 6px; }
-  .site-frame .home-research .home-inquiry-path > li > h3 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 29px); line-height: 1.2; }
-  .site-frame .home-research .home-inquiry-path > li > h4 { min-height: 0; margin: 0 0 16px; font-size: 17px; line-height: 1.45; }
   .site-frame .home-research .home-inquiry-body { margin: 0 0 32px; max-width: 46ch; color: var(--muted); font-size: 14px; line-height: 1.75; }
   .site-frame .home-research .home-strand-projects { align-content: start; margin-top: 0; padding-top: 24px; gap: 20px; }
 }
@@ -393,7 +390,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
     .career-highlights > h2, .experience-extra > h2, .compact-section-head h2,
     .about-research h2, .profile-story-details > h2, .profile-media h2,
     .contribution-box h2, .project-depth > h2, .home-research .section-head h2,
-    .home-inquiry-path > li > h3, .home-contact h3
+    .home-contact h3
   ) { font-size: var(--fs-h2) !important; line-height: 1.35 !important; }
 
   /* Item titles */
@@ -436,7 +433,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 
 /* Home hero: fade into the page colour at the bottom so the next section
    feels like a continuation and the eye is pulled downward. */
-.site-frame .home-hero:after {
+.site-frame :is(.home-hero, .home-hero-water):after {
   background:
     radial-gradient(ellipse 42% 26% at 50% 52%, rgba(10, 10, 9, .55), rgba(10, 10, 9, .25) 55%, rgba(10, 10, 9, 0) 100%),
     linear-gradient(180deg,
@@ -449,7 +446,7 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
 }
 
 /* Water hero: dark slate behind the canvas until the first frame draws. */
-.site-frame .home-hero { background: #141b22; }
+.site-frame :is(.home-hero, .home-hero-water) { background: #141b22; }
 
 .site-frame .home-hero h1 { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 24px rgba(0, 0, 0, .45); }
 .site-frame .home-hero .hero-caption { text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
@@ -480,18 +477,35 @@ body { background-image: none; background-color: #0a0a09; color: #ecebe6; }
   transition: none;
 }
 
-.site-frame .home-hero + .home-brief { border-top: 0; }
-
-/* Pinned water: the hero stays put and the page slides over it. The first
-   section is a dark frosted panel, so the water still moves behind it. */
-.site-frame.is-home main > .home-hero { position: sticky; top: 0; z-index: 0; }
-.site-frame.is-home main > section:not(.home-hero) { position: relative; z-index: 1; }
-.site-frame.is-home main > .home-brief {
+/* Pin only the water behind the hero and frosted intro. */
+.home-hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+  overflow: clip;
+}
+.home-hero-intro > .home-hero-water {
+  grid-area: 1 / 1 / 3;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  pointer-events: none;
+}
+.site-frame .home-hero-intro > .home-hero {
+  grid-area: 1 / 1;
+  background: transparent;
+}
+.home-hero-intro > .home-hero:after { content: none; }
+.site-frame .home-hero-intro > .home-brief {
+  grid-area: 2 / 1;
+  position: relative;
+  z-index: 1;
   background: rgba(10, 10, 9, .58);
   -webkit-backdrop-filter: blur(22px) saturate(1.1);
   backdrop-filter: blur(22px) saturate(1.1);
   border-top: 1px solid rgba(236, 235, 230, .08);
 }
+.site-frame .home-hero-intro + .home-research { border-top: 1px solid var(--line); }
 /* `hidden` turns html/body into scroll containers and breaks sticky; `clip` still stops sideways scroll. */
 html, body { overflow-x: clip; }
 
@@ -561,7 +575,9 @@ html, body { overflow-x: clip; }
 .site-frame .home-brief { grid-template-columns: 168px minmax(0, 1fr); gap: 44px; align-items: start; }
 .site-frame .home-brief-portrait img { display: block; width: 168px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .site-frame .home-brief-copy h2 { margin: 0 0 6px; }
-.site-frame .home-brief-copy .home-brief-role { margin: 0 0 20px; }
+.site-frame .home-brief-copy .home-brief-role {
+  margin: 0 0 16px; color: var(--muted); font-size: var(--fs-small); line-height: 1.55;
+}
 .site-frame .home-brief-copy > p:not(.home-brief-role) { max-width: 720px; }
 .site-frame .home-story { grid-template-columns: minmax(0, 1fr); }
 .site-frame .home-story-copy { max-width: 760px; }
@@ -603,11 +619,6 @@ html, body { overflow-x: clip; }
   .site-frame .home-brief-copy > p:not(.home-brief-role) { font-size: 15px; text-wrap: pretty; }
 }
 
-/* Strands without their body copy: the question leads straight into the projects. */
-@media (min-width: 761px) {
-  .site-frame .home-research .home-inquiry-path > li > h4 { margin-bottom: 28px; }
-}
-
 /* Home strand projects: closed, the image, title or + opens the row; open, the
    title goes to the project page and the image opens in the lightbox. */
 .site-frame .strand-project + .strand-project { margin-top: 16px; }
@@ -617,7 +628,10 @@ html, body { overflow-x: clip; }
 .site-frame .strand-project-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .site-frame .strand-project-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .site-frame .strand-project-year { color: var(--muted); font-size: var(--fs-label); line-height: 1.4; }
-.site-frame .strand-project-title { font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-h3-compact); line-height: 1.35; color: var(--ink); }
+.site-frame .strand-project-title {
+  font-family: var(--text-font); font-size: var(--fs-body); font-weight: 400;
+  line-height: 1.4; letter-spacing: -.01em; color: var(--ink);
+}
 .site-frame .strand-project-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .site-frame .strand-project-toggle {
   position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; justify-self: end;
@@ -646,14 +660,26 @@ html, body { overflow-x: clip; }
   .site-frame .strand-project-body { padding-left: 0; }
 }
 
-/* Research & Projects: tighter vertical rhythm. */
+/* Research topics are headings. Their questions use the reading style. */
 .site-frame .home-research .section-head { margin-bottom: 28px; }
 .site-frame .home-inquiry-marker { padding-top: 12px; }
+.site-frame .home-research .home-inquiry-path > li > h3 {
+  margin: 0 0 8px; font-size: clamp(20px, 2.4vw, 23px); line-height: 1.35;
+}
+.site-frame .home-research .home-inquiry-path > li > h4 {
+  min-height: 0; margin: 0 0 16px; color: var(--body-text);
+  font-family: var(--text-font); font-size: 15px; font-weight: 400; line-height: 1.55;
+  letter-spacing: 0;
+}
 @media (min-width: 761px) {
-  .site-frame .home-research .home-inquiry-focus { margin: 16px 0 4px; }
-  .site-frame .home-research .home-inquiry-path > li > h3 { margin: 0 0 10px; }
-  .site-frame .home-research .home-inquiry-path > li > h4 { margin: 0 0 22px; font-size: 16px; line-height: 1.5; }
-  .site-frame .home-research .home-strand-projects { padding-top: 20px; gap: 0; }
+  .site-frame .home-research .home-strand-projects { padding-top: 16px; gap: 0; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .site-frame .home-research .home-inquiry-path { column-gap: 24px; }
+  .site-frame .strand-project-head {
+    grid-template-columns: clamp(60px, 8vw, 80px) minmax(0, 1fr) 24px;
+    column-gap: 8px;
+  }
 }
 /* Open rows use the full column width, starting under the thumbnail. */
 .site-frame .strand-project-body { padding: 14px 0 2px; }
@@ -696,13 +722,6 @@ html, body { overflow-x: clip; }
 body, .site-frame { font-family: var(--text-font); }
 .site-frame main p, .site-frame main li, .site-frame main dd { font-family: var(--text-font); }
 
-/* Item titles that are not headings follow the same rule. */
-.site-frame :is(.strand-project-title, .strand-project-note, .profile-chapter-title) {
-  font-family: var(--text-font) !important;
-  font-weight: 600 !important;
-  letter-spacing: -.01em;
-}
-.site-frame :is(.strand-project-title, .profile-chapter-title) { font-size: var(--fs-h3) !important; line-height: 1.4; }
 .site-frame .strand-project-note { font-weight: 400 !important; color: var(--soft); font-size: var(--fs-small); }
 
 /* Reading text: one size and tone. */
@@ -711,6 +730,7 @@ body, .site-frame { font-family: var(--text-font); }
 }
 
 /* Strand marker: the number and its keyword on one line, the title below. */
-.site-frame .home-research .home-inquiry-marker { justify-content: flex-start; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-.site-frame .home-research .home-inquiry-marker > .home-inquiry-number { font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
-.site-frame .home-research .home-inquiry-marker > .home-inquiry-focus { margin: 0; font-size: var(--fs-label); line-height: 1; }
+.site-frame .home-research .home-inquiry-marker { justify-content: flex-start; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.site-frame .home-research .home-inquiry-marker > span { font-size: var(--fs-label); line-height: 1.3; }
+.site-frame .home-research .home-inquiry-marker > .home-inquiry-number { font-variant-numeric: tabular-nums; }
+.site-frame .home-research .home-inquiry-marker > .home-inquiry-focus { margin: 0; }

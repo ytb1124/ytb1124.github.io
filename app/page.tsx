@@ -12,30 +12,34 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
   const copy = narrative[locale];
   return (
     <PageShell locale={locale} path="/">
-      <section className="home-hero">
-        <WaterShader />
-        <h1 lang="en">{home.hero.split('\n').map(line => <span key={line}>{line}</span>)}</h1>
-        <a className="hero-orb" href="#at-a-glance" aria-label={locale === 'ko' ? '짧은 소개 보기' : 'A little about me'} />
-      </section>
-      <section className="home-brief" id="at-a-glance" aria-labelledby="home-intro-title">
-        <div className="home-brief-portrait">
-          <Image
-            src={site.assets.homePortrait}
-            alt={locale === 'ko' ? '유태빈' : 'Taebin Yoo'}
-            width={720}
-            height={960}
-            loading="lazy"
-          />
+      <div className="home-hero-intro">
+        <div className="home-hero-water" aria-hidden="true">
+          <WaterShader />
         </div>
-        <FitToLines className="home-brief-copy">
-          <h2 id="home-intro-title">{locale === 'ko' ? '유태빈' : site.name}</h2>
-          <p className="home-brief-role">{home.role}</p>
-          <p>{home.intro.map((phrase, index) => <span key={phrase}>{index > 0 && ' '}<span className="home-brief-phrase">{phrase}</span></span>)}</p>
-          <div className="home-brief-bottom">
-            <a href={localizedPath(locale, '/profile')}>{copy.aboutLink}</a>
+        <section className="home-hero">
+          <h1 lang="en">{home.hero.split('\n').map(line => <span key={line}>{line}</span>)}</h1>
+          <a className="hero-orb" href="#at-a-glance" aria-label={locale === 'ko' ? '짧은 소개 보기' : 'A little about me'} />
+        </section>
+        <section className="home-brief" id="at-a-glance" aria-labelledby="home-intro-title">
+          <div className="home-brief-portrait">
+            <Image
+              src={site.assets.homePortrait}
+              alt={locale === 'ko' ? '유태빈' : 'Taebin Yoo'}
+              width={720}
+              height={960}
+              loading="lazy"
+            />
           </div>
-        </FitToLines>
-      </section>
+          <FitToLines className="home-brief-copy">
+            <h2 id="home-intro-title">{locale === 'ko' ? '유태빈' : site.name}</h2>
+            <p className="home-brief-role">{home.role}</p>
+            <p>{home.intro.map((phrase, index) => <span key={phrase}>{index > 0 && ' '}<span className="home-brief-phrase">{phrase}</span></span>)}</p>
+            <div className="home-brief-bottom">
+              <a href={localizedPath(locale, '/profile')}>{copy.aboutLink}</a>
+            </div>
+          </FitToLines>
+        </section>
+      </div>
 
       <section className="home-inquiry home-research" aria-labelledby="home-projects-title">
         <div className="section-head">
