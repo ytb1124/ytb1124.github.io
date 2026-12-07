@@ -2,37 +2,57 @@
    Colours, type sizes and the +/− toggle follow the home page (finish.css). */
 
 .site-frame .profile-page {
-  --profile-period: 132px;
-  --profile-rail: 28px;
-  max-width: 860px;
+  --profile-period: 84px;
+  --profile-rail: 16px;
+  --profile-gap: clamp(14px, 4vw, 64px);
+  max-width: 1240px;
   margin: 0 auto;
-  padding: calc(var(--header-height) + 72px) 32px 96px;
+  padding: calc(var(--header-height) + clamp(24px, 3vw, 40px)) clamp(16px, 3vw, 32px) clamp(48px, 8vw, 96px);
   color: var(--ink);
 }
 
 /* ---------- Intro ---------- */
 .site-frame .profile-intro {
-  display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 36px; align-items: center;
-  padding-bottom: 64px;
+  display: grid; grid-template-columns: clamp(82px, 16vw, 140px) minmax(0, 1fr);
+  gap: clamp(14px, 3vw, 28px); align-items: start;
 }
-.site-frame .profile-intro-portrait img { display: block; width: 128px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.site-frame .profile-intro-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 .site-frame .profile-intro h1 {
   margin: 0 0 6px; font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-display);
   line-height: 1.3; letter-spacing: 0;
 }
-.site-frame .profile-intro p { margin: 0; color: var(--body-text); font-size: var(--fs-small); line-height: 1.7; }
+.site-frame .profile-intro p { max-width: 61ch; margin: 0; color: var(--body-text); font-size: var(--fs-small); line-height: 1.7; }
 .site-frame .profile-intro .profile-intro-role {
   margin-bottom: 14px; color: var(--muted); font-size: var(--fs-small); line-height: 1.55;
 }
 
-/* ---------- My Story ---------- */
-.site-frame .life-story-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
-  padding-bottom: 20px; border-bottom: 1px solid var(--line);
+/* ---------- Experience and My Story ---------- */
+.site-frame .profile-details {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
+  column-gap: var(--profile-gap); margin-top: clamp(28px, 5vw, 52px);
 }
-.site-frame .life-story-head h2 { margin: 0; font-family: var(--heading-font); font-weight: 700; font-size: var(--fs-h2); line-height: 1.35; }
+.site-frame .profile-details > #experience { scroll-margin-top: calc(var(--header-height) + 24px); }
+.site-frame #experience .profile-chapter { grid-template-columns: minmax(0, 1fr); }
+.site-frame #experience .profile-chapter::before,
+.site-frame #experience .profile-chapter::after { content: none; }
+.site-frame #experience :is(.profile-chapter-head, .profile-chapter-detail) { grid-column: 1; }
+.site-frame .profile-experience-items {
+  display: grid; gap: 12px; margin: 0; padding: 0; list-style: none;
+  color: var(--body-text); font-size: var(--fs-small); line-height: 1.65;
+}
+.site-frame .profile-experience-items:first-child { padding-top: 14px; }
+.site-frame .profile-chapter-detail-inner .profile-experience-items + p { margin-top: 12px; }
+.site-frame .profile-experience-items li > strong { display: block; color: var(--ink); font-weight: 600; }
+.site-frame .profile-experience-items li > span { color: var(--muted); }
+.site-frame .profile-experience-items li > p { margin: 3px 0 0; }
+
+.site-frame .life-story-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.site-frame .life-story-head h2 { margin: 0; font-family: var(--heading-font); font-weight: 700; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.35; }
 .site-frame .life-story-all {
-  padding: 6px 0; border: 0; background: none; cursor: pointer;
+  flex-shrink: 0; padding: 6px 0; border: 0; background: none; cursor: pointer;
   color: var(--muted); font: inherit; font-size: var(--fs-small);
   text-decoration: underline; text-decoration-color: rgba(236, 235, 230, .25); text-underline-offset: 4px;
 }
@@ -41,43 +61,41 @@
 
 .site-frame .profile-timeline { margin: 0; padding: 0; list-style: none; }
 .site-frame .profile-chapter {
+  --profile-point: 27px;
   position: relative;
   display: grid; grid-template-columns: var(--profile-period) minmax(0, 1fr); column-gap: calc(var(--profile-rail) * 2);
-  padding: 30px 0;
+  align-content: start; min-width: 0; padding: 14px 0;
+  border-bottom: 1px solid var(--line);
 }
 /* The rail: one thin line through every chapter, with a point at each title. */
 .site-frame .profile-chapter::before {
   content: ''; position: absolute; top: 0; bottom: 0;
   left: calc(var(--profile-period) + var(--profile-rail)); width: 1px; background: var(--line);
 }
-.site-frame .profile-chapter:first-child::before { top: 40px; }
-.site-frame .profile-chapter:last-child::before { bottom: auto; height: 40px; }
+.site-frame .profile-chapter:first-child::before { top: var(--profile-point); }
+.site-frame .profile-chapter:last-child::before { bottom: auto; height: var(--profile-point); }
 .site-frame .profile-chapter::after {
-  content: ''; position: absolute; top: 37px; left: calc(var(--profile-period) + var(--profile-rail) - 3px);
+  content: ''; position: absolute; top: calc(var(--profile-point) - 3px); left: calc(var(--profile-period) + var(--profile-rail) - 3px);
   width: 7px; height: 7px; border-radius: 50%; box-sizing: border-box;
   border: 1px solid var(--soft); background: #0a0a09; transition: background-color .25s ease;
 }
 .site-frame .profile-chapter.is-open::after { background: var(--soft); }
 
 .site-frame .profile-chapter-period {
-  grid-row: 1 / span 2; margin: 0; padding-top: 5px;
-  color: var(--muted); font-size: var(--fs-small); line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap;
+  grid-row: 1; margin: 0; padding-top: 5px;
+  color: var(--muted); font-size: var(--fs-label); line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.site-frame .profile-chapter-head { grid-column: 2; position: relative; }
+.site-frame .profile-chapter-head { grid-column: 2; grid-row: 1; position: relative; }
 .site-frame .profile-chapter-head button::after { content: ''; position: absolute; inset: -8px 0; cursor: pointer; }
 .site-frame .profile-chapter-head h3 { margin: 0; }
 .site-frame .profile-chapter-head button {
   display: grid; grid-template-columns: minmax(0, 1fr) 24px; column-gap: 16px; align-items: start;
   width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit;
 }
-.site-frame .profile-chapter-head :is(.profile-chapter-title, .profile-chapter-subtitle) {
-  grid-column: 1; font-weight: 400;
+.site-frame .profile-chapter-head .profile-chapter-title {
+  grid-column: 1; font-family: var(--heading-font) !important; font-weight: 400;
+  font-size: clamp(15px, 2.35vw, var(--fs-h3)); line-height: 1.4; color: var(--ink); overflow-wrap: anywhere;
 }
-.site-frame .profile-chapter-head :is(.profile-chapter-title, .profile-chapter-subtitle, .profile-chapter-summary) {
-  font-family: var(--heading-font) !important;
-}
-.site-frame .profile-chapter-title { font-size: var(--fs-h3); line-height: 1.4; color: var(--ink); }
-.site-frame .profile-chapter-subtitle { margin-top: 2px; color: var(--soft); font-size: var(--fs-small); line-height: 1.5; }
 .site-frame .profile-chapter-head:hover .profile-chapter-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .site-frame .profile-chapter-head button:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
 
@@ -93,31 +111,26 @@
 .site-frame .profile-chapter-head:hover .profile-chapter-icon::before,
 .site-frame .profile-chapter-head:hover .profile-chapter-icon::after { background: var(--ink); }
 
-.site-frame .profile-chapter-summary {
-  margin: 8px 40px 0 0; color: var(--ink); font-size: var(--fs-body); font-weight: 600; line-height: 1.75;
-  text-wrap: pretty;
-}
-
 /* Detail: the height opens from 0 to its content, so nothing is cut or jumps. */
 .site-frame .profile-chapter-detail {
-  grid-column: 2;
+  grid-column: 2; grid-row: 2;
   display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
   transition: grid-template-rows .28s ease, opacity .22s ease;
 }
 .site-frame .profile-chapter.is-open .profile-chapter-detail {
   grid-template-rows: 1fr; opacity: 1; visibility: visible;
 }
-.site-frame .profile-chapter-detail-inner { min-height: 0; overflow: hidden; }
+.site-frame .profile-chapter-detail-inner { min-height: 0; overflow: hidden; overflow-wrap: anywhere; }
 .site-frame .profile-chapter-detail-inner > p {
-  margin: 0; max-width: 62ch; padding-right: 40px; color: var(--body-text); font-size: var(--fs-body); line-height: 1.8; text-wrap: pretty;
+  margin: 0; max-width: 62ch; color: var(--body-text); font-size: var(--fs-small); line-height: 1.75; text-wrap: pretty;
 }
-.site-frame .profile-chapter-detail-inner > p:first-child { padding-top: 18px; }
+.site-frame .profile-chapter-detail-inner > p:first-child { padding-top: 12px; }
 .site-frame .profile-chapter-detail-inner > p + p { margin-top: 14px; }
 
 .site-frame .profile-chapter-photos { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 22px; }
-.site-frame .profile-chapter-photos figure { margin: 0; }
+.site-frame .profile-chapter-photos figure { max-width: 100%; min-width: 0; margin: 0; }
 .site-frame .profile-chapter-photos img {
-  display: block; width: auto; max-width: 100%; height: 180px; object-fit: contain; background: #161614;
+  display: block; width: auto; max-width: 100%; height: auto; max-height: 180px; object-fit: contain; background: #161614;
 }
 .site-frame .profile-chapter-photos figcaption { margin-top: 6px; color: var(--muted); font-size: var(--fs-label); line-height: 1.5; }
 
@@ -129,44 +142,47 @@
 .site-frame .profile-chapter-links a:hover { text-decoration-color: currentColor; }
 
 /* ---------- In conversation ---------- */
-.site-frame .profile-podcast { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line); }
+.site-frame .profile-podcast {
+  display: grid; gap: 12px;
+  max-width: 680px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--line);
+}
 .site-frame .profile-podcast-label {
-  margin: 0 0 10px; color: var(--muted); font-size: var(--fs-label); letter-spacing: .14em; text-transform: uppercase;
+  margin: 0 0 4px; color: var(--muted); font-size: var(--fs-label); letter-spacing: .1em; text-transform: uppercase;
 }
-.site-frame .profile-podcast-copy { margin: 16px 0 0; max-width: 600px; color: var(--soft); font-size: var(--fs-body); line-height: 1.75; text-wrap: pretty; }
-.site-frame .profile-podcast .video-frame { max-width: 100%; }
-.site-frame .profile-podcast-link {
-  display: inline-block; margin-top: 16px; font-size: var(--fs-small); color: var(--ink);
-  text-decoration: underline; text-decoration-color: rgba(236, 235, 230, .35); text-underline-offset: 4px;
+.site-frame .profile-podcast-title-row { display: flex; align-items: baseline; gap: 12px; }
+.site-frame .profile-podcast-heading h2 {
+  margin: 0; color: var(--ink); font-family: var(--heading-font); font-size: var(--fs-h3); line-height: 1.35; text-wrap: balance;
 }
-.site-frame .profile-podcast-link:hover { text-decoration-color: currentColor; }
+.site-frame .profile-podcast-toggle {
+  flex-shrink: 0; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  color: var(--muted); font: inherit; font-size: var(--fs-label); white-space: nowrap;
+}
+.site-frame .profile-podcast-toggle:hover { color: var(--ink); }
+.site-frame .profile-podcast-toggle:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.site-frame .profile-podcast-copy { margin: 8px 0 0; max-width: 60ch; color: var(--soft); font-size: var(--fs-small); line-height: 1.6; text-wrap: pretty; }
 
 /* ---------- Korean ---------- */
 .site-frame.locale-ko .profile-page :is(p, h1, h2, h3, figcaption) { word-break: keep-all; }
-.site-frame.locale-ko .profile-podcast-label { letter-spacing: .1em; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 760px) {
-  .site-frame .profile-page { --profile-period: 104px; --profile-rail: 20px; padding: calc(var(--header-height) + 48px) 24px 72px; }
-}
-@media (max-width: 640px) {
-  .site-frame .profile-page { padding-top: calc(var(--header-height) + 64px); }
-  .site-frame .profile-intro { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: start; padding-bottom: 44px; }
-  .site-frame .profile-intro-portrait img { width: 96px; }
-
-  /* One column: the period sits above the title, the rail runs down the left. */
-  .site-frame .profile-chapter { display: block; padding: 26px 0 26px 26px; }
+  /* Dates sit above the story titles to leave room in the narrow column. */
+  .site-frame .profile-chapter {
+    --profile-date-height: calc(var(--fs-label) * 1.5 + 4px);
+    --profile-point: calc(25px + var(--profile-date-height));
+    display: block; padding: 12px 0 12px 16px;
+  }
+  .site-frame #experience .profile-chapter { padding-block-start: calc(12px + var(--profile-date-height)); padding-inline-start: 0; }
   .site-frame .profile-chapter::before { left: 3px; }
-  .site-frame .profile-chapter:first-child::before { top: 58px; }
-  .site-frame .profile-chapter:last-child::before { height: 58px; }
-  .site-frame .profile-chapter::after { left: 0; top: 55px; }
-  .site-frame .profile-chapter-period { padding: 0 0 6px; }
-  .site-frame .profile-chapter-head button { column-gap: 12px; }
-  .site-frame .profile-chapter-icon { width: 32px; height: 32px; margin: -4px -4px 0 0; }
-  .site-frame .profile-chapter-icon::before, .site-frame .profile-chapter-icon::after { left: 9px; right: 9px; }
-  .site-frame .profile-chapter-summary, .site-frame .profile-chapter-detail-inner > p { margin-right: 0; padding-right: 0; }
+  .site-frame .profile-chapter::after { left: 0; }
+  .site-frame .profile-chapter-period { padding: 0 0 4px; }
+  .site-frame .profile-chapter-head button { column-gap: 6px; }
   .site-frame .profile-chapter-photos { gap: 10px; }
-  .site-frame .profile-chapter-photos img { height: 140px; }
+  .site-frame .profile-chapter-photos img { max-height: 140px; }
+}
+
+@media (max-width: 480px) {
+  .site-frame .life-story-head { flex-direction: column; gap: 0; padding-bottom: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -176,33 +192,17 @@
   .site-frame .profile-chapter-icon::after { transition: none; }
 }
 
-/* ---------- Wide screens: two columns ----------
-   Left half: the introduction with the podcast under it.
-   Right half: My Story, tighter so the page needs less scrolling. */
+/* The podcast occupies the introduction's second column on wide screens. */
 @media (min-width: 1024px) {
   .site-frame .profile-page {
-    --profile-period: 84px; --profile-rail: 16px;
-    max-width: 1240px;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
-    grid-template-areas: "intro story" "podcast story";
-    column-gap: 80px; align-items: start;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "intro podcast" "details details";
+    gap: clamp(28px, 3vw, 36px) var(--profile-gap); align-items: center;
   }
-  .site-frame .profile-intro { grid-area: intro; grid-template-columns: 140px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 0; }
-  .site-frame .profile-intro-portrait img { width: 140px; }
-  .site-frame .life-story { grid-area: story; }
-  .site-frame .profile-podcast { grid-area: podcast; margin-top: 40px; padding-top: 32px; }
-  .site-frame .profile-podcast-copy { font-size: var(--fs-small); }
-
-  /* Tighter chapters: less padding, slightly smaller text. */
-  .site-frame .life-story-head { padding-bottom: 14px; }
-  .site-frame .life-story-head h2 { font-size: 22px; }
-  .site-frame .profile-chapter { padding: 20px 0; }
-  .site-frame .profile-chapter::after { top: 27px; }
-  .site-frame .profile-chapter:first-child::before { top: 30px; }
-  .site-frame .profile-chapter:last-child::before { height: 30px; }
-  .site-frame .profile-chapter-period { font-size: var(--fs-label); padding-top: 4px; }
-  .site-frame .profile-chapter-summary { margin: 4px 32px 0 0; font-size: var(--fs-small); line-height: 1.65; }
-  .site-frame .profile-chapter-detail-inner > p { font-size: var(--fs-small); line-height: 1.75; padding-right: 32px; }
-  .site-frame .profile-chapter-detail-inner > p:first-child { padding-top: 12px; }
-  .site-frame .profile-chapter-photos img { height: 150px; }
+  .site-frame .profile-intro { grid-area: intro; }
+  .site-frame .profile-details { grid-area: details; margin-top: 0; }
+  .site-frame .profile-podcast {
+    grid-area: podcast; justify-self: end;
+    width: 100%; max-width: 420px; margin: 0; padding: 0; border: 0;
+  }
 }

@@ -19,8 +19,13 @@ const copy = {
     ],
     comparisonTitle: 'What changed at the speaker outputs?',
     comparisonLabel: 'Aspect',
+    modelLabel: 'Panning model',
+    models: [
+      { name: 'DBAP', basis: 'Distance-Based Amplitude Panning', description: 'Speakers closer to the virtual sound source get more signal.' },
+      { name: 'VBAP', basis: 'Vector Base Amplitude Panning', description: 'The direction of the sound determines which two speakers in 2D, or three in 3D, share the signal.' },
+    ],
     comparisonRows: [
-      ['Source position', 'In some tests, distance from the source helped explain the level sent to each speaker.', 'As the source moved, the levels sent to nearby speakers shifted.'],
+      ['Source position', 'A distance-based model matched some measured levels. The fit depended on the speaker layout and settings.', 'With Width at zero, the direction-based model predicted which speakers carried the direct sound.'],
       ['Source size or width', 'Changing Size altered the levels sent to the speakers.', 'Increasing Width added a short, delayed signal.'],
     ],
     comparisonNote: 'These findings apply to the speaker layouts and settings tested.',
@@ -40,8 +45,13 @@ const copy = {
     ],
     comparisonTitle: '스피커로 보내는 신호는 어떻게 달라졌을까?',
     comparisonLabel: '비교 항목',
+    modelLabel: '패닝 모델',
+    models: [
+      { name: 'DBAP', basis: '거리 기반 진폭 패닝', description: '가상 음원에 가까운 스피커에 더 큰 신호를 보냅니다.' },
+      { name: 'VBAP', basis: '벡터 기반 진폭 패닝', description: '소리의 방향에 따라 평면에서는 스피커 두 대, 입체 배치에서는 세 대를 골라 신호를 나눠 보냅니다.' },
+    ],
     comparisonRows: [
-      ['음원 위치', '일부 조건에서는 음원과 스피커 사이의 거리로 스피커별 신호 크기를 설명할 수 있었습니다.', '음원을 옮기면 주변 스피커로 보내는 신호 크기가 달라졌습니다.'],
+      ['음원 위치', '거리 기반 모델은 일부 측정값과 잘 맞았습니다. 스피커 배치와 설정에 따라 모델이 맞는 정도가 달랐습니다.', 'Width가 0일 때 방향 기반 모델로 어느 스피커에 직접음이 전달되는지 예측할 수 있었습니다.'],
       ['음원 크기 또는 폭', 'Size를 바꾸면 스피커별 신호 크기가 달라졌습니다.', 'Width를 늘리면 짧게 지연된 신호가 더해졌습니다.'],
     ],
     comparisonNote: '시험한 스피커 배치와 설정에서 확인한 결과입니다.',
@@ -83,7 +93,17 @@ export function RendererStudy({ locale, images }: {
       <h2 id="renderer-comparison-title">{text.comparisonTitle}</h2>
       <table className="renderer-comparison" aria-labelledby="renderer-comparison-title">
         <thead><tr><th scope="col">{text.comparisonLabel}</th><th scope="col">Sound xR Image</th><th scope="col">L-ISA Studio</th></tr></thead>
-        <tbody>{text.comparisonRows.map(([label,soundxr,lisa])=><tr key={label}><th scope="row">{label}</th><td>{soundxr}</td><td>{lisa}</td></tr>)}</tbody>
+        <tbody>
+          <tr>
+            <th scope="row">{text.modelLabel}</th>
+            {text.models.map(model => <td key={model.name}>
+              <strong className="renderer-panning-model">{model.name}</strong>
+              <span className="renderer-panning-basis">{model.basis}</span>
+              {model.description}
+            </td>)}
+          </tr>
+          {text.comparisonRows.map(([label, soundxr, lisa]) => <tr key={label}><th scope="row">{label}</th><td>{soundxr}</td><td>{lisa}</td></tr>)}
+        </tbody>
       </table>
       <p className="renderer-comparison-note">{text.comparisonNote}</p>
     </section>

@@ -50,7 +50,9 @@ function getFormats(item: Activity): Format[] {
   if (!labels.size) labels.add('event');
   return [...labels];
 }
-const credits = activities.map(item => ({ ...item, formats: getFormats(item) }));
+const credits = [...activities]
+  .sort((a, b) => (a.featuredRank ?? Number.MAX_SAFE_INTEGER) - (b.featuredRank ?? Number.MAX_SAFE_INTEGER))
+  .map(item => ({ ...item, formats: getFormats(item) }));
 const availableRoles = (Object.keys(roles) as Activity['role'][]).filter(role => credits.some(item => item.role === role));
 const pageSize = 12;
 const initialFilters = { format: null, role: null, limit: pageSize };
@@ -72,9 +74,9 @@ export function LiveCredits({locale}:{locale:Locale}) {
         {availableRoles.map(key => <button type="button" key={key} aria-pressed={role === key} onClick={() => setFilters({ format, role: role === key ? null : key, limit: pageSize })}>{roles[key][locale]}</button>)}</div>
       </fieldset>
     </div>
-    <p className="credit-result-count" role="status">{remaining > 0
-      ? ko ? `총 ${matching.length}건 중 ${visible.length}건 표시` : `Showing ${visible.length} of ${matching.length} credits`
-      : ko ? `${matching.length}건` : `${matching.length} ${matching.length === 1 ? 'credit' : 'credits'}`}</p>
+    <p className={visible.length ? 'sr-only' : undefined} role="status">{visible.length
+      ? ko ? `공연 기록 ${visible.length}건 표시` : `${visible.length} ${visible.length === 1 ? 'credit shown' : 'credits shown'}`
+      : ko ? '선택한 조건에 맞는 공연 기록이 없습니다.' : 'No credits match these filters.'}</p>
     {!visible.length && <button className="credit-reset" type="button" onClick={() => setFilters(initialFilters)}>{ko ? '필터 초기화' : 'Clear filters'}</button>}
     <div className="activity-gallery credits-gallery" aria-label={ko ? '공연 참여 기록' : 'Live sound credits'}>
     {visible.map(item => <article className="activity-card" key={item.id}>

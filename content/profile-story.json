@@ -6,8 +6,8 @@
     "podcast": {
       "label": "Podcast",
       "title": "A conversation with Alan JS Han",
-      "copy": "When I heard that Alan JS Han, an audio engineer who has worked on GRAMMY-winning projects, was coming to DIMA for a Dolby Atmos lecture, I volunteered to handle the technical setup. We worked together to fine-tune the studio's sound system, and he later invited me onto his podcast. It was a lovely surprise to be a guest on a show I'd listened to for so many hours.",
-      "link": "Watch on YouTube ↗"
+      "detailsLabel": "About this episode",
+      "copy": "When I heard that Alan JS Han, an audio engineer who has worked on GRAMMY-winning projects, was coming to DIMA for a Dolby Atmos lecture, I volunteered to handle the technical setup. We worked together to fine-tune the studio's sound system, and he later invited me onto his podcast. It was a lovely surprise to be a guest on a show I'd listened to for so many hours."
     }
   },
   "ko": {
@@ -17,8 +17,8 @@
     "podcast": {
       "label": "팟캐스트",
       "title": "한주수 감독님과 나눈 이야기",
-      "copy": "그래미 수상 프로젝트에 참여해 온 오디오 엔지니어 한주수 감독님이 Dolby Atmos 특강을 위해 동아방송예술대학교에 오신다는 소식을 듣고, 기술 세팅을 맡겠다고 자원했습니다. 함께 스튜디오 음향 시스템을 세밀하게 맞췄고, 이후 감독님의 팟캐스트에 초대를 받았습니다. 오랜 시간 즐겨 듣던 방송에 게스트로 나가게 되어 정말 반가운 일이었습니다.",
-      "link": "YouTube에서 보기 ↗"
+      "detailsLabel": "출연 이야기",
+      "copy": "그래미 수상 프로젝트에 참여해 온 오디오 엔지니어 한주수 감독님이 Dolby Atmos 특강을 위해 동아방송예술대학교에 오신다는 소식을 듣고, 기술 세팅을 맡겠다고 자원했습니다. 함께 스튜디오 음향 시스템을 세밀하게 맞췄고, 이후 감독님의 팟캐스트에 초대를 받았습니다. 오랜 시간 즐겨 듣던 방송에 게스트로 나가게 되어 정말 반가운 일이었습니다."
     }
   },
   "chapters": [
@@ -96,7 +96,6 @@
         "en": "Audio Production",
         "ko": "음향제작과"
       },
-      "emphasis": true,
       "summary": {
         "en": "Top-ranked early applicant, admitted at age 16.",
         "ko": "수시 수석 합격, 16세에 입학."

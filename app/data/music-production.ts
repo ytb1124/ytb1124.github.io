@@ -12,6 +12,7 @@ export type MusicProductionContent = {
       slug?: string;
       situation?: LocalizedText;
       galleryCaptions?: LocalizedText[];
+      galleryTitles?: LocalizedText[];
       year: string;
       category: LocalizedText;
       title: string;
@@ -20,8 +21,11 @@ export type MusicProductionContent = {
       question: LocalizedText;
       image: string;
       gallery: string[];
+      galleryKo?: Record<string, string>;
       videoUrl?: string;
+      videoTitle?: LocalizedText;
       websiteUrl?: string;
+      websiteUrlKo?: string;
       body: { en: string[]; ko: string[] };
       videoLabel: LocalizedText;
       reports: LocalizedText | null;

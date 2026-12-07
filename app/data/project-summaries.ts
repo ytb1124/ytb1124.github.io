@@ -4,6 +4,7 @@ import type { Locale } from './site';
 export type ProjectSummary = {
   question: string;
   situation: string;
+  situationLink?: { label: string; href: string };
   task: string;
   action: string;
   result: string;

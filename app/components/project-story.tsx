@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { ProjectSummary } from '../data/project-summaries';
-import type { Locale } from '../data/site';
+import { localizedPath, type Locale } from '../data/site';
 
 const stages = [
   { key: 'situation', en: 'Situation', ko: '상황' },
@@ -17,11 +17,15 @@ export function ProjectStory({ summary, locale, media }: {
   if (!summary) return media ?? null;
   const entries = stages.filter(stage => summary[stage.key]?.trim());
   if (!entries.length) return media ?? null;
+  const link = summary.situationLink;
+  const situation = link && summary.situation.startsWith(link.label)
+    ? <><a className="text-link" href={localizedPath(locale, link.href)}>{link.label}</a>{summary.situation.slice(link.label.length)}</>
+    : summary.situation;
   const story = <section className="project-story" aria-labelledby="story-heading">
     <h2 id="story-heading">{locale === 'ko' ? '프로젝트 개요' : 'Project overview'}</h2>
     <dl>{entries.map(stage => <div key={stage.key}>
       <dt>{stage[locale]}</dt>
-      <dd>{summary[stage.key]}</dd>
+      <dd>{stage.key === 'situation' ? situation : summary[stage.key]}</dd>
     </div>)}</dl>
   </section>;
 

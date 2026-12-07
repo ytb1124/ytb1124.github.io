@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Fragment } from 'react';
 import { PageShell } from './components/site';
 import { FitToLines } from './components/fit-to-lines';
 import { StrandProject } from './components/strand-project';
@@ -43,8 +44,8 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
 
       <section className="home-inquiry home-research" aria-labelledby="home-projects-title">
         <div className="section-head">
-          <a href={localizedPath(locale, '/projects')}>{locale === 'ko' ? '모든 프로젝트 보기 →' : 'View All Projects →'}</a>
           <h2 id="home-projects-title">{locale === 'ko' ? '연구와 프로젝트' : 'Research & Projects'}</h2>
+          <a href={localizedPath(locale, '/projects')}>{locale === 'ko' ? '모든 프로젝트 보기 →' : 'View All Projects →'}</a>
         </div>
         <ol className="home-inquiry-path">
           {copy.steps.map((step, index) => (
@@ -64,7 +65,13 @@ export default function HomePage({ locale = 'en' as Locale }: { locale?: Locale 
       <section className="home-closing" aria-labelledby="home-story-title">
         <div className="home-story">
           <div className="home-story-copy">
-            <h2 id="home-story-title">{home.quote.split('\n').filter(Boolean).map((line, index) => <span key={index}>{line}</span>)}</h2>
+            <h2 id="home-story-title">
+              {home.quote.split('\n').filter(Boolean).map((line, index) => <span key={index}>
+                {locale === 'en' && index === 1 ? line.split(/(?<=,) /).map((phrase, part) => <Fragment key={part}>
+                  {part > 0 && ' '}<span className="home-closing-phrase">{phrase}</span>
+                </Fragment>) : line}
+              </span>)}
+            </h2>
           </div>
         </div>
       </section>

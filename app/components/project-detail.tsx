@@ -7,7 +7,7 @@ import { projectSummaries } from '../data/project-summaries';
 import { getSelectedWriting, writingProjectSlug } from '../data/writing';
 import { MacDownloadLink } from './mac-download-link';
 import { ProjectEvidence } from './project-evidence';
-import { ProjectFigure, ProjectPhotoGallery, type ProjectImage } from './project-figures';
+import { ProjectFigure, ProjectImageGrid, ProjectPhotoGallery, type ProjectImage } from './project-figures';
 import { ProjectStory } from './project-story';
 import { RoomListeningResults } from './room-listening-results';
 import { RendererDemo, RendererStudy } from './renderer-study';
@@ -72,7 +72,7 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
         : <a key={resource.href} href={resource.href} className={className}
           {...(!resource.localized ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{label}</a>;
     }),
-    ...(project.repository && !isSoundManna && !isRendererStudy ? [<a href={project.repository} key="code" target="_blank" rel="noopener noreferrer">{ko ? '코드 보기 ↗' : 'View code ↗'}</a>] : []),
+    ...(project.repository && !isSoundManna ? [<a href={project.repository} key="code" target="_blank" rel="noopener noreferrer">{ko ? '코드 보기 ↗' : 'View code ↗'}</a>] : []),
   ];
   const videoTitle = isPassaggio ? (ko ? 'Passaggio 튜토리얼' : 'Passaggio tutorial') : ko ? '시연 영상' : hasProcessNotes ? 'Project video' : 'Demo';
   const leadMedia = (hasVideo || featuredImages.length > 0) ? <>
@@ -92,16 +92,12 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
       <p>{project.demo.description[locale]}</p>
     </section>}
     {isRendererStudy && <RendererDemo locale={locale}/>}
-    {featuredImages.length > 0 && <section aria-labelledby="featured-media-title">
+    {!isListeningStudy && featuredImages.length > 0 && <section aria-labelledby="featured-media-title">
       <h2 id="featured-media-title">{introGallery ? (ko ? '측정 현장' : 'Measurement setup') : (ko ? '프로젝트 화면' : 'Project screenshot')}</h2>
       <div className={introGallery ? 'project-image-grid' : 'project-lead-image'}>
         {featuredImages.map(image => <ProjectFigure key={image.src} image={image}
-          sizes={introGallery ? '(max-width: 900px) 45vw, 270px' : '(max-width: 900px) 92vw, 560px'} eager/>)}
+          sizes={introGallery ? '(max-width: 819px) 45vw, (max-width: 1199px) 22vw, 270px' : '(max-width: 819px) 94vw, (max-width: 1199px) 45vw, 560px'} eager/>)}
       </div>
-      {overviewFigure && <div className="project-overview-figure">
-        <ProjectFigure image={{ ...overviewFigure, alt: overviewFigure.caption[locale], caption: overviewFigure.caption[locale] }}
-          sizes="(max-width: 899px) 92vw, 560px"/>
-      </div>}
     </section>}
   </> : undefined;
   // The production tools keep their /music-production/ URLs but are listed on Projects.
@@ -128,15 +124,27 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
           <div className="project-citations">
             {publications.map(publication => <div className="project-publication" key={publication.id}>
               {publication.award && <p className="project-publication-award">{publication.award}</p>}
-              <WritingCitation publication={publication} linkTitle={false}/>
+              <WritingCitation publication={publication} showLink={false}/>
               {publication.href && publication.linkLabel && <a className="text-link project-publication-link"
                 href={publication.href} target="_blank" rel="noopener noreferrer">{publication.linkLabel}</a>}
             </div>)}
           </div>
         </section>}
       </header>
-      <ProjectStory summary={summary} locale={locale} media={leadMedia}/>
-      {isListeningStudy && <RoomListeningResults locale={locale} description={body}/>}
+      {isListeningStudy && overviewFigure && <section className="room-study-figure" aria-labelledby="room-study-figure-title">
+        <h2 id="room-study-figure-title">{ko ? '실험과 결과 한눈에 보기' : 'Study at a glance'}</h2>
+        {overviewFigure.takeaway && <p className="room-study-takeaway">{overviewFigure.takeaway[locale]}</p>}
+        <ProjectFigure image={{ ...overviewFigure, alt: overviewFigure.caption[locale], caption: overviewFigure.caption[locale] }}
+          sizes="(max-width: 1199px) 94vw, 1120px" eager/>
+      </section>}
+      <ProjectStory summary={summary} locale={locale} media={isListeningStudy ? undefined : leadMedia}/>
+      {isListeningStudy && <>
+        <RoomListeningResults locale={locale} description={body}/>
+        <section className="project-depth room-study-setup" aria-labelledby="room-study-setup-title">
+          <h2 id="room-study-setup-title">{ko ? '측정 현장과 좌석 배치' : 'Measurement setup and seat layout'}</h2>
+          <ProjectImageGrid images={featuredImages} sizes="(max-width: 560px) 94vw, (max-width: 1199px) 46vw, 552px"/>
+        </section>
+      </>}
       {!isListeningStudy && !isRendererStudy && hasProcessNotes && <section className="project-depth project-process" id="process" aria-labelledby="process-title">
         <h2 className="always-visible-heading" id="process-title">{project.status === 'Research concept'
           ? (ko ? '연구 방향과 구현 계획' : 'Research direction and proposed build')

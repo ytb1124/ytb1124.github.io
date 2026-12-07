@@ -31,7 +31,7 @@ export type Project = {
   galleryPosition?: 'intro';
   galleryKo?: Record<string, string>;
   galleryCaptions?: Record<Locale, string>[];
-  overviewFigure?: { src: string; width: number; height: number; caption: Record<Locale, string> };
+  overviewFigure?: { src: string; width: number; height: number; takeaway?: Record<Locale, string>; caption: Record<Locale, string> };
   processSteps?: { heading: Record<Locale, string>; image: string }[];
   body: string[];
   video?: string;
@@ -51,6 +51,7 @@ export type Project = {
     venue: string;
     href: string;
     label: Record<Locale, string>;
+    leadAuthor?: string;
     citation: string;
     projectNote: Record<Locale, string>;
   };

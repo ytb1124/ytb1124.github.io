@@ -68,7 +68,7 @@ def plain_text(rich_text: list | None) -> str:
 def role_from(tags: list[str], title: str, details: str) -> str:
     tag_set = set(tags)
     combined = f"{title} {details}"
-    if "튜닝" in tag_set or any(term in combined for term in SYSTEM_TERMS) or "AFC 이머시브 오디오" in title:
+    if "튜닝" in tag_set or any(term in combined for term in SYSTEM_TERMS) or title.startswith("Yamaha Sound xR Image 야외 이머시브 콘서트"):
         return "System Engineer"
     if tag_set & MIXING_TAGS:
         return "Mixing Engineer"
@@ -80,6 +80,8 @@ def role_from(tags: list[str], title: str, details: str) -> str:
 def event_type_from(title: str, tags: list[str]) -> str:
     lowered = title.lower()
     tag_set = set(tags)
+    if title.startswith("Yamaha Sound xR Image 야외 이머시브 콘서트"):
+        return "Outdoor Live Performance"
     if "튜닝" in title:
         return "Sound System Tuning"
     if "음향담당관" in title or "음향간사" in title:
@@ -377,6 +379,7 @@ def download_jpeg(url: str, target: Path) -> bool:
 
 
 def main() -> None:
+    previous = {item["id"]: item for item in json.loads(DATA_FILE.read_text())} if DATA_FILE.exists() else {}
     query = post(
         "queryCollection",
         {
@@ -396,7 +399,7 @@ def main() -> None:
         ordered_ids.extend(sorted(all_ids - set(ordered_ids)))
 
     ASSET_DIR.mkdir(parents=True, exist_ok=True)
-    activities: list[dict[str, str]] = []
+    activities: list[dict[str, str | int]] = []
     referenced_files: set[str] = set()
     current_year = ""
 
@@ -405,7 +408,10 @@ def main() -> None:
         blocks = page.get("recordMap", {}).get("block", {})
         root = value(blocks.get(page_id, {}))
         properties = root.get("properties", {})
-        title = plain_text(properties.get("title")) or "Untitled activity"
+        title = plain_text(properties.get("title")).strip() or "Untitled activity"
+        if title == "AFC 이머시브 오디오 기획공연 <녹음>":
+            title = "Yamaha Sound xR Image 야외 이머시브 콘서트 〈녹음〉"
+        existing = previous.get(page_id, {})
         explicit_year = re.search(r"\b(20\d{2})\b", title)
         if explicit_year:
             current_year = explicit_year.group(1)
@@ -446,13 +452,15 @@ def main() -> None:
             {
                 "id": page_id,
                 "title": title,
-                "englishTitle": english_title_from(title),
+                "englishTitle": existing["englishTitle"] if existing.get("title", "").strip() == title else english_title_from(title),
                 "eventType": event_type_from(title, tags),
                 "year": current_year,
                 "image": image_path,
                 "role": role_from(tags, title, details),
             }
         )
+        if "featuredRank" in existing:
+            activities[-1]["featuredRank"] = existing["featuredRank"]
         print(f"{index:03d}/{len(ordered_ids)} {activities[-1]['role']:<16} {title}", flush=True)
         time.sleep(0.12)
 

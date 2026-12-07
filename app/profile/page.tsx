@@ -1,5 +1,8 @@
 import Image from 'next/image';
 import { PageShell, YoutubeEmbed } from '../components/site';
+import { ProfileDetails } from '../components/profile-details';
+import { ProfileExperience } from '../components/profile-experience';
+import { ProfilePodcastHeading } from '../components/profile-podcast-heading';
 import { ProfileTimeline, type TimelineChapter } from '../components/profile-timeline';
 import { site } from '../data/site';
 import story from '../../content/profile-story.json';
@@ -27,21 +30,23 @@ export default function ProfilePage({ locale = 'en' as const }: { locale?: 'en' 
         </div>
       </header>
 
-      <ProfileTimeline
-        chapters={story.chapters as TimelineChapter[]}
-        locale={locale}
-        title={copy.storyTitle}
-        expandAll={copy.expandAll}
-        collapseAll={copy.collapseAll}
-      />
-      {/* Without JavaScript the chapters cannot be opened, so show them in full. */}
-      <noscript><style>{'.profile-chapter-detail{grid-template-rows:1fr!important;opacity:1!important;visibility:visible!important}.life-story-all,.profile-chapter-icon{display:none!important}'}</style></noscript>
+      <ProfileDetails>
+        <ProfileTimeline
+          chapters={story.chapters as TimelineChapter[]}
+          locale={locale}
+          title={copy.storyTitle}
+          expandAll={copy.expandAll}
+          collapseAll={copy.collapseAll}
+        />
+
+        <ProfileExperience locale={locale} expandAll={copy.expandAll} collapseAll={copy.collapseAll}/>
+      </ProfileDetails>
+      {/* Show the chapters and episode notes when interactive controls are unavailable. */}
+      <noscript><style>{'.profile-chapter-detail{grid-template-rows:1fr!important;opacity:1!important;visibility:visible!important}.life-story-all,.profile-chapter-icon,.profile-podcast-toggle{display:none!important}.profile-podcast-copy[hidden]{display:block!important}'}</style></noscript>
 
       <section className="profile-podcast" aria-labelledby="profile-podcast-title">
-        <p className="profile-podcast-label" id="profile-podcast-title">{copy.podcast.label}</p>
-        <YoutubeEmbed locale={locale} title={copy.podcast.title} />
-        <a className="profile-podcast-link" href={podcastUrl} target="_blank" rel="noopener noreferrer">{copy.podcast.link}</a>
-        <p className="profile-podcast-copy">{copy.podcast.copy}</p>
+        <ProfilePodcastHeading {...copy.podcast} />
+        <YoutubeEmbed url={podcastUrl} locale={locale} title={copy.podcast.title} />
       </section>
     </div>
   </PageShell>;

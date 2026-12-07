@@ -42,14 +42,14 @@ copied(site.home.intro.join(' '), '');
 copied(site.pageContent.en.contact.location, 'contact');
 copied(site.pageContent.en.contact.intro, 'contact');
 copied(site.contact.email, 'contact');
-copied(experience.school, 'experience');
+copied(experience.school, 'profile');
 for (const [,degree,period] of site.experience.education) {
-  copied(degree, 'experience');
-  copied(period, 'experience');
+  copied(degree, 'profile');
+  copied(period, 'profile');
 }
 for (const [, role, organization] of experience.highlights) {
-  copied(role, 'experience');
-  copied(organization, 'experience');
+  copied(role, 'profile');
+  copied(organization, 'profile');
 }
 const publicBySlug = new Map(projects.filter(project => !project.hidden).map(project => [project.slug, project]));
 const catalog = [...new Set(site.sections.flatMap(section => section.projectSlugs))].map(slug => publicBySlug.get(slug)).filter(Boolean);
@@ -77,6 +77,7 @@ for (const project of catalog) {
   }
   if (project.plannedSubmission) {
     const submission = project.plannedSubmission;
+    if (submission.leadAuthor) copied(submission.leadAuthor, 'publications');
     copied(submission.citation, 'publications');
     for (const locale of ['en', 'ko']) {
       const route = `${locale === 'ko' ? 'ko/' : ''}projects/${project.slug}`;
@@ -87,7 +88,7 @@ for (const project of catalog) {
   for (const resource of project.resources ?? []) assert.ok(simple.links.includes(resource.href), `Missing project resource: ${resource.href}`);
 }
 const ir = catalog.find(project => project.slug === 'corrective-impulse-response');
-if (ir) for (const field of ['paperTitle', 'paperCitation', 'writingAward', 'magazineTitle', 'magazineCitation']) copied(experience[field].replace(/\s*↗$/, ''), 'publications');
+if (ir) for (const field of ['paperTitle', 'paperVenue', 'paperCitation', 'writingAward', 'magazineTitle', 'magazineVenue', 'magazineCitation']) copied(experience[field].replace(/\s*↗$/, ''), 'publications');
 copied(site.pageContent.en.music.intro, 'music-production');
 for (const project of production.selectedProjects.projects) {
   copied(project.title, 'music-production');
@@ -98,6 +99,10 @@ for (const project of production.selectedProjects.projects) {
   if (project.websiteUrl) assert.ok(simple.links.includes(project.websiteUrl), `Missing production website: ${project.id}`);
 }
 for (const prefix of ['', 'ko/']) {
+  const profile = readPage(prefix + 'profile');
+  assert.ok(profile.html.includes('id="experience"'), 'About must have an Experience section');
+  assert.ok(readPage(prefix + 'experience').links.includes(`/${prefix}profile#experience`), 'The old Experience URL must link to About');
+
   const musicPath = `/${prefix}music-production`;
   const overview = readPage(prefix + 'music-production');
   // Production tools are listed on Projects but keep their /music-production/ URLs.

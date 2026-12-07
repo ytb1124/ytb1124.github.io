@@ -17,7 +17,7 @@ const reportTitles: Record<string, string> = {
   'room-correction-paper': 'Room Correction 논문',
   'multichannel-report': 'Multichannel 보고서',
   'wan-report': 'WAN 보고서',
-  'afc-report': 'AFC 보고서',
+  'afc-report': 'Sound xR Image 보고서',
 };
 
 function clickTitle(click: LinkClick) {

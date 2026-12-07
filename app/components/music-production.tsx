@@ -10,7 +10,7 @@ import './music-production.css';
 export function MusicProduction({ locale }: { locale: Locale }) {
   const ko = locale === 'ko';
   const { selectedProjects, studio, mixing, credits } = musicProduction;
-  const recordingTitle = ko ? '녹음과 믹싱' : 'Recording & mixing';
+  const recordingTitle = ko ? '녹음과 믹싱' : 'Recording & Mixing';
   const creditsTitle = ko ? '주요 공연 참여 기록' : credits.title;
   return <PageShell locale={locale} path="/music-production"><div className="music-overview overview-page">
     <PageIntro title={ko ? '음악 제작' : 'Music Production'} description={site.pageContent[locale].music.intro}
@@ -25,7 +25,7 @@ export function MusicProduction({ locale }: { locale: Locale }) {
       <ProductionGallery tiles={selectedProjects.projects.map((project, index) => ({
           id: project.id, year: project.year, title: ko ? project.titleKo ?? project.title : project.title,
           description: project.description[locale],
-          cover: <PortfolioImage className="music-tile-cover" src={project.image} alt="" width={640} height={360}
+          cover: <PortfolioImage className="music-tile-cover" src={ko ? project.galleryKo?.[project.image] ?? project.image : project.image} alt="" width={640} height={360}
             sizes="(max-width: 760px) clamp(84px, 28vw, 152px), (max-width: 1200px) 30vw, 360px"
             loading={index === 0 ? 'eager' : 'lazy'}/>,
           href: localizedPath(locale, productionPath(project)),

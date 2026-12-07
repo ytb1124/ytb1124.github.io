@@ -153,7 +153,8 @@
         "en": "Under review",
         "ko": "원고 심사 중"
       },
-      "citation": "Yoo, T., & Yeon, I. (under review). Predicting the position-dependent effect of energy-based compensation in loudspeaker-based acoustic matching.",
+      "leadAuthor": "Yoo, T.",
+      "citation": ", & Yeon, I. (under review). Predicting the position-dependent effect of energy-based compensation in loudspeaker-based acoustic matching.",
       "projectNote": {
         "en": "We submitted this study of how room correction changes from seat to seat.",
         "ko": "좌석에 따라 음향 보정 효과가 어떻게 달라지는지 다룬 연구를 제출했습니다."
@@ -174,6 +175,10 @@
       "src": "/images/room-correction/study-overview.png",
       "width": 2800,
       "height": 980,
+      "takeaway": {
+        "en": "The center-seat correction increased mean similarity ratings to the target hall at two of the four tested seats, PR at the center and P08 5.2 m away.",
+        "ko": "중앙 좌석에 맞춘 보정을 적용했을 때, 평가한 네 좌석 중 중앙 기준석(PR)과 그곳에서 5.2 m 떨어진 P08에서 목표 홀과의 평균 유사도 점수가 올랐습니다."
+      },
       "caption": {
         "en": "One correction tuned at the center, applied across seats. The right panel compares the predictions with what listeners heard.",
         "ko": "중앙 좌석에 맞춘 보정을 여러 자리에 적용했습니다. 오른쪽은 좌석별 예측과 실제 청취 평가 결과입니다."
@@ -200,6 +205,7 @@
     "category": "Live Immersive Audio Research",
     "title": "Tutti (Immersive Audio Processor)",
     "description": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop Tutti, an immersive audio program.",
+    "repository": "https://github.com/ytb1124/tutti",
     "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
     "image": "/images/projects/tutti-soundscape.jpg",
     "gallery": [

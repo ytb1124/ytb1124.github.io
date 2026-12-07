@@ -10,7 +10,7 @@
     },
     "projects": [
       {
-        "id": "yamaha-afc-image",
+        "id": "yamaha-sound-xr-image",
         "year": "2025",
         "category": {
           "en": "Immersive Live Performance",
@@ -18,12 +18,12 @@
         },
         "title": "Yamaha Sound xR Image Outdoor Performance",
         "description": {
-          "en": "Designed and mixed a 9.1-channel outdoor concert so each musician’s sound came from their position onstage.",
-          "ko": "연주자 위치에서 소리가 들리도록 야외 공연의 9.1채널 음향을 설계하고 믹싱했습니다."
+          "en": "Led a seven-person team in producing an outdoor immersive concert with a 9.1-channel Yamaha Sound xR Image system.",
+          "ko": "7인 팀을 이끌어 Yamaha Sound xR Image 9.1채널 시스템을 사용한 야외 이머시브 콘서트를 제작했습니다."
         },
         "question": {
-          "en": "Designed the spatial mix so listeners could hear each musician where they saw them onstage.",
-          "ko": "관객에게 각 연주자의 소리가 무대에서 보이는 위치에서 들리도록 공간 믹스를 설계했습니다."
+          "en": "Find funding and build a spatial sound system with the equipment we could get, while coordinating the team’s production plans.",
+          "ko": "제작비를 마련하고, 구할 수 있는 장비로 공간 음향 시스템을 구성하면서 팀의 공연 제작 계획을 조율하고자 했습니다."
         },
         "image": "/framer/projects/live-immerssive-audio/cover.jpeg",
         "gallery": [
@@ -33,20 +33,36 @@
           "/framer/projects/live-immerssive-audio/03.jpeg"
         ],
         "galleryCaptions": [
-          {"en": "The outdoor stage and audience during the concert.", "ko": "공연 중 야외 무대와 관객석."},
-          {"en": "Speaker positions and distances from the mix position.", "ko": "믹싱 위치에서 본 스피커 배치와 거리."},
-          {"en": "The front-of-house mixing position.", "ko": "FOH 믹싱 자리."},
-          {"en": "Recording notice at the concert.", "ko": "공연 현장의 녹음 안내."}
+          {
+            "en": "The outdoor stage and audience during the concert.",
+            "ko": "공연 중 야외 무대와 관객석."
+          },
+          {
+            "en": "Speaker positions and distances from the mix position.",
+            "ko": "믹싱 위치에서 본 스피커 배치와 거리."
+          },
+          {
+            "en": "The front-of-house mixing position.",
+            "ko": "FOH 믹싱 자리."
+          },
+          {
+            "en": "Recording notice at the concert.",
+            "ko": "공연 현장의 녹음 안내."
+          }
         ],
         "videoUrl": "https://youtu.be/yN3dDn_qD50",
+        "videoTitle": {
+          "en": "How we put on the concert",
+          "ko": "이머시브 콘서트 제작기"
+        },
         "body": {
           "en": [
-            "Secured a processor loan from the distributor and built and tuned the 9.1-channel system.",
-            "Directed the concert and mixed all three sets at front of house for an audience of about 200."
+            "I secured ₩2 million with help from my department head and student council president. I borrowed a Sound xR Image processor from Yamaha Music Korea, paired it with our school’s equipment, and led production planning and sound-system engineering.",
+            "The seven of us worked through disagreements and agreed on a plan. After three months of preparation, four bands performed for an audience of about 200."
           ],
           "ko": [
-            "수입사에서 프로세서를 대여해 9.1채널 시스템을 구축하고 튜닝했습니다.",
-            "공연을 총괄 연출하고 약 200명의 관객 앞에서 세 팀의 공연을 모두 FOH에서 믹싱했습니다."
+            "학과장님과 학생회장에게 제안해 제작비 200만 원을 확보했습니다. 야마하뮤직코리아에서 Sound xR Image 프로세서를 대여해 학교 장비와 연결하고, 제작 기획과 음향 시스템 설계를 이끌었습니다.",
+            "팀원 일곱 명이 서로 다른 의견을 조율해 공연 계획을 확정했습니다. 석 달간 준비한 끝에 네 팀의 밴드가 약 200명의 관객 앞에서 공연했습니다."
           ]
         },
         "videoLabel": {
@@ -65,8 +81,8 @@
         "titleKo": "Yamaha Sound xR Image 야외 공연",
         "slug": "live-immersive-audio",
         "situation": {
-          "en": "Most concertgoers listen off-center, where the stereo image can shift toward the nearer speaker.",
-          "ko": "공연장에서는 대부분의 관객이 중앙을 벗어난 곳에서 듣기 때문에 스테레오 음상이 가까운 스피커 쪽으로 치우칠 수 있습니다."
+          "en": "I proposed an outdoor immersive concert at DIMA and recruited six classmates. Our first funding application was rejected, and the processor I had planned to use was unavailable.",
+          "ko": "학교에서 야외 이머시브 콘서트를 제안하고 동료 학생 여섯 명을 모았습니다. 첫 제작비 지원 신청이 탈락했고, 처음 쓰려던 프로세서도 구할 수 없었습니다."
         }
       },
       {
@@ -91,8 +107,14 @@
           "/framer/projects/arirang/01.jpeg"
         ],
         "galleryCaptions": [
-          {"en": "The editing session and Dolby Atmos renderer.", "ko": "편집 세션과 Dolby Atmos 렌더러 화면."},
-          {"en": "The studio used for the mix.", "ko": "믹싱 작업에 사용한 스튜디오."}
+          {
+            "en": "The editing session and Dolby Atmos renderer.",
+            "ko": "편집 세션과 Dolby Atmos 렌더러 화면."
+          },
+          {
+            "en": "The studio used for the mix.",
+            "ko": "믹싱 작업에 사용한 스튜디오."
+          }
         ],
         "videoUrl": "https://youtu.be/RoVfnWImnKg",
         "body": {
@@ -139,26 +161,38 @@
         },
         "title": "MATRIX (Live Production Platform)",
         "description": {
-          "en": "Built a platform for comparing the technical specifications and rental costs of Seoul venues.",
-          "ko": "서울 공연장의 기술 사양과 대관 비용을 비교할 수 있는 플랫폼을 만들었습니다."
+          "en": "My team and I built MATRIX at DIMA as a nonprofit platform for finding Seoul venues and sound engineers and preparing live shows.",
+          "ko": "동아방송예술대학교 팀원들과 서울의 공연장과 음향 엔지니어를 찾고 공연을 준비할 수 있는 비영리 플랫폼 MATRIX를 만들었습니다."
         },
         "question": {
-          "en": "Make it easy to compare the technical setup and cost of playing different venues in Seoul.",
-          "ko": "서울 공연장의 기술 사양과 대관 비용을 같은 기준으로 비교할 수 있게 하고자 했습니다."
+          "en": "Help a production team decide whether a venue fits its show and budget before making a booking inquiry.",
+          "ko": "공연팀이 대관 문의를 하기 전에 공연장 조건이 무대 구성과 예산에 맞는지 판단할 수 있게 하고자 했습니다."
         },
-        "image": "/images/music-production/matrix-logo.png",
+        "image": "/images/music-production/matrix-search-en.webp",
         "gallery": [
-          "/images/music-production/matrix-venues.png"
+          "/images/music-production/matrix-search-en.webp",
+          "/images/music-production/matrix-compare-en.webp",
+          "/images/music-production/matrix-details-en.webp",
+          "/images/music-production/matrix-engineers-en.webp",
+          "/images/music-production/matrix-toolkit-en.webp"
         ],
-        "websiteUrl": "https://stagematrix.site",
+        "galleryKo": {
+          "/images/music-production/matrix-search-en.webp": "/images/music-production/matrix-search-ko.webp",
+          "/images/music-production/matrix-compare-en.webp": "/images/music-production/matrix-compare-ko.webp",
+          "/images/music-production/matrix-details-en.webp": "/images/music-production/matrix-details-ko.webp",
+          "/images/music-production/matrix-engineers-en.webp": "/images/music-production/matrix-engineers-ko.webp",
+          "/images/music-production/matrix-toolkit-en.webp": "/images/music-production/matrix-toolkit-ko.webp"
+        },
+        "websiteUrl": "https://stagematrix.site/en",
+        "websiteUrlKo": "https://stagematrix.site",
         "body": {
           "en": [
-            "Collected venue specifications and rental terms and built a searchable site with the source and verification date for each entry.",
-            "Compare Seoul venues’ gear and rental fees."
+            "I developed the venue directory with my team. We put capacity, rental rates by day, and house equipment into a common format, with sources and dates for readers to check.",
+            "A band planning a Saturday show can shortlist venues by price and capacity, check which equipment is included, then prepare a rider with a stage plot and input list."
           ],
           "ko": [
-            "공연장별 장비와 대관 조건을 수집해 검색 가능한 사이트를 만들고, 각 항목에 출처와 확인 날짜를 표시했습니다.",
-            "서울 공연장의 보유 장비와 대관료를 비교할 수 있습니다."
+            "팀원들과 공연장 검색·비교 기능을 개발했습니다. 수용 인원, 요일별 대관료, 보유 장비를 같은 기준으로 정리하고 출처와 확인 날짜를 함께 표시했습니다.",
+            "예를 들어 토요일 공연을 준비하는 밴드는 수용 인원과 대관료로 후보를 좁히고, 공연장별 장비를 비교한 뒤 무대 배치도와 인풋 리스트를 담은 테크니컬 라이더를 만들 수 있습니다."
           ]
         },
         "videoLabel": {
@@ -170,14 +204,54 @@
         "sources": [],
         "slug": "matrix",
         "situation": {
-          "en": "Preparing a show meant piecing together venue equipment lists and rental terms from separate sources.",
-          "ko": "공연을 준비하려면 여러 곳에 흩어진 공연장 장비 목록과 대관 조건을 따로 확인해야 했습니다."
+          "en": "Before choosing a venue, I needed to know what the rental covered and what gear we would have to bring. Rates, stage plans, and equipment lists were scattered across venue websites, PDFs, and social posts.",
+          "ko": "공연장을 고를 때 대관에 어떤 장비가 포함되고 무엇을 따로 준비해야 하는지 확인해야 했습니다. 대관료, 무대 도면, 장비 목록은 공연장 홈페이지와 PDF, SNS 게시물에 흩어져 있었습니다."
         },
-        "galleryCaptions": [{
-          "en": "The Seoul venue directory lets artists filter by rental day, capacity, and budget.",
-          "ko": "서울 공연장 목록에서 대관 요일, 수용 인원, 예산 등 공연 조건으로 후보를 좁힐 수 있습니다."
-        }],
-        "titleKo": "MATRIX (라이브 공연 제작 플랫폼)"
+        "galleryCaptions": [
+          {
+            "en": "Filter venues by date, budget and capacity, then check the results on the map.",
+            "ko": "대관 요일, 예산, 수용 인원으로 공연장을 좁히고 지도에서 위치를 확인합니다."
+          },
+          {
+            "en": "Compare Studio 104 and Cassette Studio by capacity, Saturday hire rates, engineer availability and house equipment.",
+            "ko": "스튜디오104와 카세트 스튜디오의 수용 인원, 토요일 대관료, 엔지니어 이용 여부와 보유 장비를 한눈에 비교합니다."
+          },
+          {
+            "en": "Space Brick’s venue page brings together hire terms, stage dimensions, audio equipment, backline and sources.",
+            "ko": "스페이스브릭의 대관 조건, 무대 크기, 음향 장비, 백라인과 정보 출처를 공연장 상세 페이지에서 확인합니다."
+          },
+          {
+            "en": "Filter public engineer profiles by role, genre or experience and see their services and rates.",
+            "ko": "역할, 장르, 경력으로 공개 프로필을 검색하고 엔지니어별 작업 분야와 요금을 확인합니다."
+          },
+          {
+            "en": "Prepare a technical rider, estimate break-even attendance and find audio tools including Tutti and Passaggio.",
+            "ko": "테크니컬 라이더를 작성하고 손익분기 관객 수를 계산하며 Tutti, Passaggio 같은 오디오 도구를 찾아볼 수 있습니다."
+          }
+        ],
+        "titleKo": "MATRIX (라이브 공연 제작 플랫폼)",
+        "galleryTitles": [
+          {
+            "en": "Find a venue",
+            "ko": "공연장 찾기"
+          },
+          {
+            "en": "Compare venues side by side",
+            "ko": "공연장 조건 비교"
+          },
+          {
+            "en": "Check the technical specs",
+            "ko": "공연장 기술 사양 확인"
+          },
+          {
+            "en": "Find a sound engineer",
+            "ko": "음향 엔지니어 찾기"
+          },
+          {
+            "en": "Audio Toolkit",
+            "ko": "Audio Toolkit"
+          }
+        ]
       }
     ]
   },

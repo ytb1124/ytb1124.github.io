@@ -3,13 +3,17 @@ import { getProjectResources, type Locale, type Project } from '../data/site';
 
 type Publication = ReturnType<typeof getSelectedWriting>[number];
 
-export function WritingCitation({ publication, linkTitle = true }: { publication: Publication; linkTitle?: boolean }) {
-  const { author, year, title, citation, lang } = publication;
+function CitationLink({ href, label, title, lang }: { href: string; label: string; title: string; lang: Locale }) {
+  return <> <span className="writing-resource">· <a href={href} lang={lang} aria-label={`${label} · ${title}`} target="_blank" rel="noopener noreferrer">{label}</a></span></>;
+}
+
+export function WritingCitation({ publication, showLink = true }: { publication: Publication; showLink?: boolean }) {
+  const { author, year, title, venue, citation, lang, href, documentLabel } = publication;
 
   return <p className="writing-citation" lang={lang}>
-    <strong>{author}</strong>{` (${year}). `}
-    {linkTitle && publication.href ? <a href={publication.href} target="_blank" rel="noopener noreferrer">{title}</a> : title}
-    {`. ${citation}`}
+    <strong>{author}</strong>{` (${year}). ${title}. `}
+    {venue && <><cite>{venue}</cite>{', '}</>}{citation}
+    {showLink && href && <CitationLink href={href} label={documentLabel} title={title} lang={lang}/>}
   </p>;
 }
 
@@ -19,8 +23,8 @@ export function SubmissionCitation({ project, locale }: { project: Project; loca
   const paper = getProjectResources(project, locale).find(resource => resource.kind === 'paper');
 
   return <p className="writing-citation" lang="en">
-    {submission.citation}{' '}
-    <cite><a href={submission.href} target="_blank" rel="noopener noreferrer">{submission.venue}</a></cite>.
-    {paper && <> <a href={paper.href} lang={locale} target="_blank" rel="noopener noreferrer">{locale === 'ko' ? '원고 ↗' : 'Paper ↗'}</a></>}
+    {submission.leadAuthor && <strong>{submission.leadAuthor}</strong>}{submission.citation}{' '}
+    <cite>{submission.venue}</cite>.
+    {paper && <CitationLink href={paper.href} label={locale === 'ko' ? '원고' : 'Paper'} title={locale === 'ko' ? project.titleKo ?? project.title : project.title} lang={locale}/>}
   </p>;
 }

@@ -5,18 +5,21 @@ import { useEffect, useRef, useState } from 'react';
 import { projectSummaries } from '../data/project-summaries';
 import { getProjectImage, getProjectSummary, Locale, localizedPath, Project, site, projectStatusLabel } from '../data/site';
 
-type NavItem = { label: string; koreanLabel: string; path: string; shortLabel?: string; footerOnly?: boolean; external?: boolean };
+type NavItem = { label: string; koreanLabel: string; path: string; shortLabel?: string; external?: boolean };
 
 const navigation: NavItem[] = [
   { label: 'About', koreanLabel: '소개', path: '/profile' },
   { label: 'Projects', koreanLabel: '프로젝트', path: '/projects' },
   { label: 'Music', koreanLabel: '음악', path: '/music-production' },
   { label: 'Publications', shortLabel: 'Papers', koreanLabel: '논문·발표', path: '/publications' },
-  { label: 'Experience', koreanLabel: '경력', path: '/experience' },
-  // Email sits in the footer, so Contact stays out of the header.
-  { label: 'Contact', koreanLabel: '연락처', path: '/contact', footerOnly: true },
   { label: 'CV', koreanLabel: 'CV', path: site.socials.cv, external: true },
 ];
+
+function NavigationLabel({ item, locale }: { item: NavItem; locale: Locale }) {
+  if (locale === 'ko') return item.koreanLabel;
+  if (!item.shortLabel) return item.label;
+  return <><span className="nav-full">{item.label}</span><span className="nav-short">{item.shortLabel}</span></>;
+}
 
 const koreanCategories: Record<string, string> = {
   'ACOUSTICS SYSTEM': '공간 음향 시스템',
@@ -61,15 +64,23 @@ export function Header({ locale, path = '/', section }: { locale: Locale; path?:
         </nav>
       </div>
       <nav className="desktop-nav" aria-label={locale === 'ko' ? '주요 메뉴' : 'Primary navigation'}>
-        {navigation.filter(item => !item.external && !item.footerOnly).map(item=>{
+        {navigation.map(item=>{
           const current = section ?? path;
-          const active = current === item.path || current?.startsWith(`${item.path}/`);
-          return <a className={active?'is-active':''} aria-current={active?'page':undefined} key={item.label} href={localizedPath(locale,item.path)}>{locale === 'ko' || !item.shortLabel ? (locale === 'ko' ? item.koreanLabel : item.label) : <><span className="nav-full">{item.label}</span><span className="nav-short">{item.shortLabel}</span></>}</a>;
+          const active = !item.external && (current === item.path || current.startsWith(`${item.path}/`));
+          return (
+            <a
+              key={item.label}
+              className={active ? 'is-active' : ''}
+              aria-current={active ? 'page' : undefined}
+              href={item.external ? item.path : localizedPath(locale, item.path)}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              <NavigationLabel item={item} locale={locale}/>
+            </a>
+          );
         })}
       </nav>
-      <div className="header-actions">
-        <a className="header-cv" href={site.socials.cv} target="_blank" rel="noopener noreferrer">CV</a>
-      </div>
     </header>
   );
 }
@@ -79,15 +90,16 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="footer-simple">
         <nav className="footer-pages" aria-label={locale === 'ko' ? '하단 메뉴' : 'Footer navigation'}>
-          <span className="footer-label">{locale==='ko'?'페이지':'Pages'}</span>
-          {navigation.map((item) => <a key={item.label} href={item.external?item.path:localizedPath(locale, item.path)} {...(item.external?{target:'_blank',rel:'noopener noreferrer'}:{})}>{locale === 'ko' ? item.koreanLabel : item.label}</a>)}
+          {navigation.map(item => <a key={item.label} href={item.external ? item.path : localizedPath(locale, item.path)}
+            {...(item.external ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>
+            <NavigationLabel item={item} locale={locale}/>
+          </a>)}
         </nav>
-        <div className="footer-socials">
-          <span className="footer-label">{locale === 'ko' ? '소셜 미디어' : 'Socials'}</span>
-          <a href={site.contact.emailHref}>{locale === 'ko' ? '이메일' : 'Email'}</a>
+        <nav className="footer-socials" aria-label={locale === 'ko' ? '연락처와 소셜 미디어' : 'Contact and social links'}>
+          <a href={localizedPath(locale, '/contact')}>{locale === 'ko' ? '연락처' : 'Contact'}</a>
           <a href={site.socials.instagram}>Instagram</a>
           <a href={site.socials.linkedin}>LinkedIn</a>
-        </div>
+        </nav>
       </div>
     </footer>
   );
