@@ -160,7 +160,7 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
         </div>
         {project.sources?.length ? <div className="report-links">{project.sources.map(source => <a key={source.href} href={source.href}>{source.label} ↗</a>)}</div> : null}
       </section>}
-      {isRendererStudy && <RendererStudy locale={locale} images={images}/>}
+      {isRendererStudy && <RendererStudy locale={locale} images={images} resources={resources}/>}
       {project.progress && <details className="detail-disclosure research-progress">
         <summary>{ko ? '연구 진행 상황' : 'Research progress'}</summary>
         <ol>{project.progress.map(step=><li key={step.label.en} data-state={step.state}><span className="milestone-state">{progressLabels[step.state][locale]}</span><h3>{step.label[locale]}</h3><p>{step.detail[locale]}</p></li>)}</ol>

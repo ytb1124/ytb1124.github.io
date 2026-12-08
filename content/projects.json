@@ -204,7 +204,7 @@
     "year": "2026",
     "category": "Live Immersive Audio Research",
     "title": "Tutti (Immersive Audio Processor)",
-    "description": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop Tutti, an immersive audio program.",
+    "description": "I measured how Sound xR Image and L-ISA Studio send a source to different speakers. Those measurements informed the design of Tutti.",
     "repository": "https://github.com/ytb1124/tutti",
     "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
     "image": "/images/projects/tutti-soundscape.jpg",
@@ -265,13 +265,13 @@
       }
     ],
     "body": [
-      "The coding agent tested a panning rule from one speaker layout against another. In one Sound xR Image test, reassigning some speaker IDs while keeping their positions fixed changed the output even at a speaker whose ID stayed the same."
+      "In one Sound xR Image test, reassigning some speaker IDs while keeping their positions fixed changed the output even at a speaker whose ID stayed the same."
     ],
     "status": "Measured study",
     "titleKo": "Tutti (이머시브 오디오 프로세서)",
     "summary": {
-      "en": "Built Tutti around the panning behavior observed in the two studies.",
-      "ko": "두 시스템을 측정해 확인한 동작을 바탕으로 Tutti를 만들었습니다."
+      "en": "I tested panning models against measurements from Sound xR Image and L-ISA Studio, then used the results to build Tutti.",
+      "ko": "Sound xR Image와 L-ISA Studio의 출력을 측정해 패닝 모델을 검증하고, 그 결과로 Tutti를 만들었습니다."
     },
     "contribution": {
       "problem": {
@@ -279,8 +279,8 @@
         "ko": "위치와 폭 조절이 각 스피커로 보내는 신호를 어떻게 바꾸는지 알고 싶었습니다."
       },
       "design": {
-        "en": "Investigated the operating principles of Sound xR Image and L-ISA Studio through measurement and analysis, then applied the findings to develop Tutti, an immersive audio program.",
-        "ko": "Sound xR Image와 L-ISA Studio의 동작 원리를 측정·분석하고, 이를 바탕으로 자체 이머시브 오디오 프로그램 Tutti를 개발했습니다."
+        "en": "I measured how Sound xR Image and L-ISA Studio changed the signal sent to each speaker as I moved the source and adjusted its width.",
+        "ko": "Sound xR Image와 L-ISA Studio에서 음원의 위치와 폭을 바꿔 가며 각 스피커에 보내는 신호를 쟀습니다."
       },
       "analysis": {
         "en": "Compared candidate models, tested predictions on new layouts, and used controlled changes to investigate failures.",
@@ -293,8 +293,8 @@
     },
     "galleryCaptions": [
       {
-        "en": "Sound xR Image study: measurement setup.",
-        "ko": "Sound xR Image 연구의 측정 환경."
+        "en": "Measuring the Sound xR Image outputs with Smaart.",
+        "ko": "Smaart로 Sound xR Image의 출력을 측정하는 모습."
       },
       {
         "en": "Speaker layout and source position in L-ISA Studio.",

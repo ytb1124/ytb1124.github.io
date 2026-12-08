@@ -28,28 +28,28 @@
   "spatial-renderer-system-identification": {
     "en": {
       "question": "How do L-Acoustics L-ISA Studio and Yamaha Sound xR Image distribute a source across loudspeakers?",
-      "situation": "At an immersive concert, I used Sound xR Image to place the instruments in a mix that played through speakers around the audience.",
+      "situation": "At an immersive concert, I used Sound xR Image to place each instrument where the audience could see it onstage. Mixing on speakers around the audience made me curious about what the renderer was sending to each one.",
       "situationLink": { "label": "At an immersive concert", "href": "/music-production/live-immersive-audio/" },
-      "task": "Find out how Sound xR Image and L-ISA Studio spread a sound across speakers, then use those findings to build my own spatial audio tool.",
-      "action": "With help from a coding agent, I measured the signal sent to each speaker channel as I changed the position and spread of a sound in both systems.",
-      "result": "I built Tutti from those measurements. Its browser editor lets you set up a speaker layout and place sounds within it.",
+      "task": "Could I predict which speakers would carry a sound and how loud each output would be, even after I changed the layout?",
+      "action": "I fed pink noise into Sound xR Image and measured the gain at each speaker output with Smaart. In L-ISA Studio, I played a two-second logarithmic sweep at −20 dBFS and measured each output’s gain in the 1 kHz band and its delay relative to a reference sweep.",
+      "result": "A distance-based model fit the Sound xR Image gains inside a triangle. In a five-speaker test, swapping two IDs changed the gains even on speakers that kept their IDs. For L-ISA Studio, a direction-based model predicted which speakers carried the signal in 2D and how much each received on a new 16-speaker layout.",
       "system": "Sound xR Image on DME7 and L-ISA Studio (Processor Desktop), measured through electrical outputs.",
       "methods": "Vary position, width, and speaker layout; compare measured outputs with model predictions.",
       "next": "Test L-ISA Studio width on more layouts and investigate how both systems respond to moving sources.",
-      "limitation": "Results describe tested versions and settings. Sound xR boundary behavior and L-ISA Studio width remain unresolved; perceptual performance has not been evaluated.",
+      "limitation": "I could not determine when Sound xR Image uses a different position to calculate the gains, or how L-ISA Studio distributes the delayed signal when Width increases. I did not run a listening test.",
       "lesson": "New layouts expose limits that a close fit to existing measurements can hide."
     },
     "ko": {
       "question": "L-Acoustics L-ISA Studio와 Yamaha Sound xR Image는 하나의 음원을 여러 스피커에 어떻게 나눠 보낼까?",
-      "situation": "이머시브 콘서트에서 객석을 둘러싼 스피커로 각 악기의 위치가 들리도록 Sound xR Image로 믹싱했습니다.",
+      "situation": "이머시브 콘서트에서 악기 소리가 연주자의 무대 위치에서 들리도록 Sound xR Image로 믹싱했습니다. 그때 객석을 둘러싼 스피커에 신호가 어떻게 나뉘어 들어가는지 궁금해졌습니다.",
       "situationLink": { "label": "이머시브 콘서트에서", "href": "/music-production/live-immersive-audio/" },
-      "task": "Sound xR Image와 L-ISA Studio가 소리를 여러 스피커에 어떻게 나눠 보내는지 알아보고, 그 결과를 바탕으로 공간 음향 도구를 만들고자 했습니다.",
-      "action": "코딩 에이전트의 도움을 받아 두 시스템에서 소리의 위치와 퍼지는 범위를 바꾸면서 각 스피커 채널로 보내는 신호를 측정했습니다.",
-      "result": "측정 결과를 바탕으로 Tutti를 만들었습니다. 브라우저에서 스피커를 배치하고 그 안에 소리의 위치를 정할 수 있습니다.",
+      "task": "음원을 옮기면 어느 스피커의 출력이 얼마나 달라질까? 스피커 배치가 달라져도 그 변화를 예측할 수 있을까?",
+      "action": "Sound xR Image에는 핑크 노이즈를 넣고 Smaart로 각 스피커 출력의 게인을 쟀습니다. L-ISA Studio에서는 −20 dBFS로 2초간 로그 스윕을 재생했습니다. 각 출력을 녹음해 1 kHz 대역의 게인을 재고, 기준 스윕과 비교해 지연 시간도 확인했습니다.",
+      "result": "Sound xR Image에서는 스피커 세 대가 이루는 삼각형 안에서 거리 기반 모델이 잘 맞았습니다. 하지만 다섯 대를 놓고 두 대의 번호만 맞바꾸자 나머지 스피커의 출력도 달라졌습니다. L-ISA Studio에서는 음원의 방향을 기준으로 어느 채널에 신호가 갈지 맞힐 수 있었습니다. 새로 구성한 16대 평면 배치에서도 예측한 게인이 측정값과 잘 맞았습니다.",
       "system": "DME7의 Sound xR Image와 L-ISA Studio (Processor Desktop)의 전기적 출력을 측정했습니다.",
       "methods": "위치·폭·스피커 배치를 바꾸며 측정한 출력을 모델의 예측과 비교했습니다.",
       "next": "더 다양한 배치에서 L-ISA Studio의 폭 조절을 시험하고, 두 시스템에서 소리가 움직일 때의 응답을 확인할 예정입니다.",
-      "limitation": "결과는 시험한 버전과 설정에 한정됩니다. Sound xR의 경계 동작과 L-ISA Studio의 폭 조절은 미해결이며, 청감 성능은 평가하지 않았습니다.",
+      "limitation": "Sound xR Image가 어떤 조건에서 입력한 음원 위치를 보정해 게인을 계산하는지, L-ISA Studio가 Width를 높일 때 지연 신호를 어떻게 나누는지는 확인하지 못했습니다. 청취 실험은 진행하지 않았습니다.",
       "lesson": "이미 측정한 값에 잘 맞는 모델도 새로운 배치에서는 한계가 드러날 수 있었습니다."
     }
   },

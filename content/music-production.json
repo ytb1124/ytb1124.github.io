@@ -326,8 +326,8 @@
       "projectSlug": "spatial-renderer-system-identification",
       "image": "/images/music-production/tutti-stage.jpg",
       "description": {
-        "en": "A spatial audio processor built from measurements of L-ISA Studio and Sound xR Image.",
-        "ko": "L-ISA Studio와 Sound xR Image의 출력을 측정해 만든 공간 음향 프로세서."
+        "en": "I tracked how Sound xR Image and L-ISA Studio split a sound between speakers, then tested whether I could predict the levels on a different layout.",
+        "ko": "Sound xR Image와 L-ISA Studio에서 음원을 옮겨 가며 스피커별 출력을 쟀습니다. 그런 다음 스피커 배치를 바꿔도 같은 규칙으로 출력을 예측할 수 있는지 살펴봤습니다."
       }
     },
     {
