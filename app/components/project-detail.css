@@ -248,13 +248,12 @@
   margin-bottom: 28px;
   scroll-margin-top: calc(var(--header-height) + 20px);
 }
-.site-frame .detail-review .renderer-explanation :is(.renderer-comparison-intro, .renderer-takeaway) {
+.site-frame .detail-review .renderer-explanation .renderer-comparison-intro {
   max-width: 75ch;
   font-size: var(--fs-small);
   line-height: 1.65;
   text-wrap: pretty;
 }
-.site-frame .detail-review .renderer-takeaway { margin: 16px 0 0; }
 .renderer-comparison {
   width: 100%; table-layout: fixed; border-collapse: collapse;
   font-size: var(--fs-small); line-height: 1.6;
@@ -271,18 +270,7 @@
 .locale-ko .renderer-explanation { word-break: keep-all; }
 .renderer-finding { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 600; }
 .renderer-mobile-name { display: none; }
-.site-frame .detail-review .renderer-comparison-note {
-  margin: 12px 0;
-  color: var(--muted); font-size: var(--fs-label); line-height: 1.6;
-}
-.renderer-width { margin: 12px 0; font-size: var(--fs-small); line-height: 1.6; }
-.renderer-width dl {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px;
-  max-width: 75ch; margin: 10px 0 0;
-}
-.renderer-width dt { color: var(--ink); font-weight: 600; }
-.renderer-width dd { margin: 0; color: var(--body-text); }
-.renderer-research-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-small); }
+.renderer-research-links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-small); }
 @media (max-width: 600px) {
   .renderer-comparison,
   .renderer-comparison :is(tbody, tr, th, td) { display: block; }
@@ -296,7 +284,6 @@
   .renderer-comparison tbody th:first-child { width: auto; font-size: var(--fs-body); }
   .renderer-comparison tbody td { margin-top: 10px; }
   .renderer-mobile-name { display: block; color: var(--muted); font-size: var(--fs-label); }
-  .renderer-width dl { grid-template-columns: minmax(0, 1fr); }
 }
 .site-frame .detail-review .listening-results {
   max-width: none;
