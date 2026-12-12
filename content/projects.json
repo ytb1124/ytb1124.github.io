@@ -139,8 +139,8 @@
       {
         "href": "/go/room-correction-paper",
         "label": {
-          "en": "Read manuscript ↗",
-          "ko": "영문 원고 읽기 ↗"
+          "en": "Read paper ↗",
+          "ko": "영문 논문 읽기 ↗"
         },
         "kind": "paper",
         "primary": true
@@ -150,14 +150,14 @@
       "venue": "IEEE VR 2027 SA4ME Workshop",
       "href": "https://sites.google.com/view/sa4me/home",
       "label": {
-        "en": "Under review",
-        "ko": "원고 심사 중"
+        "en": "Accepted",
+        "ko": "논문 채택"
       },
       "leadAuthor": "Yoo, T.",
-      "citation": ", & Yeon, I. (under review). Predicting the position-dependent effect of energy-based compensation in loudspeaker-based acoustic matching.",
+      "citation": ", & Yeon, I. (accepted). Predicting the position-dependent effect of energy-based compensation in loudspeaker-based acoustic matching.",
       "projectNote": {
-        "en": "We submitted this study of how room correction changes from seat to seat.",
-        "ko": "좌석에 따라 음향 보정 효과가 어떻게 달라지는지 다룬 연구를 제출했습니다."
+        "en": "This study of how room correction changes from seat to seat was accepted to the workshop.",
+        "ko": "좌석에 따라 음향 보정 효과가 어떻게 달라지는지 다룬 연구가 워크숍에 채택되었습니다."
       }
     },
     "galleryCaptions": [
