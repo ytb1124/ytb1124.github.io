@@ -91,12 +91,12 @@ export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise
     SELECT a.visit_id AS visitId, a.number, a.at, a.path, a.label, a.target,
       NULLIF(v.school, '') AS school, v.country, v.region
     FROM portfolio_actions a JOIN portfolio_visits v ON v.id = a.visit_id
-    WHERE a.kind = 'click' AND a.target <> '' AND v.started_at >= ? AND a.at >= ?
+    WHERE a.kind = 'click' AND a.target <> '' AND a.at >= ?
       AND (? IS NULL OR v.school = ?)
       AND (? IS NULL OR (a.at, a.visit_id, a.number) ${boundary} (?, ?, ?))
     ORDER BY a.at ${direction}, a.visit_id ${direction}, a.number ${direction}
     LIMIT ?
-  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE, school, school, at, at, visitId, number, batchSize + 1).all<LinkClick>();
+  `).bind(VISITS_VISIBLE_SINCE, school, school, at, at, visitId, number, batchSize + 1).all<LinkClick>();
 
   const clicks = results.slice(0, batchSize);
   const last = clicks.at(-1);
@@ -112,10 +112,9 @@ async function readSchoolSummaries(db: D1Database) {
       SELECT id, school, started_at, entry_path, country, region,
         COALESCE(entry_path, '') GLOB '/go/*' AS cvLink
       FROM portfolio_visits
-      WHERE started_at >= ?
     ), events AS (
       SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label, country, region, cvLink
-      FROM visible WHERE NOT cvLink
+      FROM visible WHERE NOT cvLink AND started_at >= ?
       UNION ALL
       SELECT v.school, v.id, a.at, a.number, a.kind, a.label, v.country, v.region, v.cvLink
       FROM visible v JOIN portfolio_actions a ON a.visit_id = v.id AND a.at >= ?
@@ -141,12 +140,12 @@ async function readSchoolSummaries(db: D1Database) {
         CASE WHEN a.target GLOB '*youtube.com/watch' OR a.target GLOB '*youtube.com/playlist'
           THEN a.label ELSE '' END AS label_key
       FROM portfolio_visits v JOIN portfolio_actions a ON a.visit_id = v.id
-      WHERE v.started_at >= ? AND a.at >= ? AND a.kind = 'click' AND a.target <> ''
+      WHERE a.at >= ? AND a.kind = 'click' AND a.target <> ''
     )
     SELECT school, target, MIN(label) AS label, COUNT(*) AS clicks
     FROM link_clicks GROUP BY school, target, label_key
     ORDER BY clicks DESC, MAX(at) DESC, label COLLATE NOCASE, target
-  `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<SchoolLinkClicks & Pick<SchoolVisitSummary, 'school'>>();
+  `).bind(VISITS_VISIBLE_SINCE).all<SchoolLinkClicks & Pick<SchoolVisitSummary, 'school'>>();
 
   const [summaries, counts] = await Promise.all([activity, linkCounts]);
   const linksBySchool = new Map<SchoolVisitSummary['school'], SchoolLinkClicks[]>();
@@ -166,7 +165,10 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
       SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
         COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref, country, region
       FROM portfolio_visits
-      WHERE id < ? AND started_at >= ? AND (? IS NULL OR school = ?)
+      WHERE id < ? AND (? IS NULL OR school = ?)
+        AND (started_at >= ? OR EXISTS (
+          SELECT 1 FROM portfolio_actions a WHERE a.visit_id = portfolio_visits.id AND a.at >= ?
+        ))
       ORDER BY id DESC
       LIMIT ?
     )
@@ -176,9 +178,10 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
     ORDER BY recent.id DESC, action.number
   `).bind(
     Number.isSafeInteger(before) && before > 0 ? before : Number.MAX_SAFE_INTEGER,
+    schoolFilter,
+    schoolFilter,
     VISITS_VISIBLE_SINCE,
-    schoolFilter,
-    schoolFilter,
+    VISITS_VISIBLE_SINCE,
     batchSize + 1,
     VISITS_VISIBLE_SINCE,
   ).all<VisitRow>();

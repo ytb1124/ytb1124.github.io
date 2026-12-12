@@ -1,7 +1,7 @@
 import schoolLinks from '../content/school-links.json';
 
 export const PORTFOLIO_API = 'https://admin-api.taebin.link';
-export const VISITS_VISIBLE_SINCE = Date.parse('2026-12-04T00:00:00+09:00');
+export const VISITS_VISIBLE_SINCE = Date.parse('2026-12-13T00:51:02+09:00');
 export const UNATTRIBUTED_SCHOOL_FILTER = 'unattributed';
 export const schools = Object.fromEntries(schoolLinks.map(({ slug, name }) => [slug, name]));
 export type School = (typeof schoolLinks)[number]['slug'];

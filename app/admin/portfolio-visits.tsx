@@ -34,6 +34,11 @@ function isCvLinkVisit(visit: Visit) {
   return visit.entryPath?.startsWith('/go/') ?? false;
 }
 
+function visibleActivityTime(visit: Visit) {
+  if (visit.startedAt >= VISITS_VISIBLE_SINCE) return visit.startedAt;
+  return visit.actions.reduce((first, action) => Math.min(first, action.at), visit.actions[0]?.at ?? VISITS_VISIBLE_SINCE);
+}
+
 function latestSchoolActivity(summary: SchoolVisitSummary) {
   if (summary.latestKind === 'visit') return summary.latestLabel ? `사이트 방문 · ${summary.latestLabel}` : '사이트 방문';
   return `${summary.latestLabel} ${summary.latestKind === 'click' ? '클릭' : '열람'}`;
@@ -89,7 +94,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         if (newest && previousId !== null && newest.id > previousId) {
           const count = all.visits.filter(visit => visit.id > previousId).length;
           const message = count === 1
-            ? `${time.format(newest.startedAt)} ${visitName(newest)} · ${isCvLinkVisit(newest) ? 'CV 링크 클릭' : '새 사이트 방문'}${newest.ref ? ` · ref=${newest.ref}` : ''}`
+            ? `${time.format(visibleActivityTime(newest))} ${visitName(newest)} · ${isCvLinkVisit(newest) ? 'CV 링크 클릭' : newest.startedAt >= VISITS_VISIBLE_SINCE ? '새 사이트 방문' : '사이트 활동'}${newest.ref ? ` · ref=${newest.ref}` : ''}`
             : `포트폴리오 새 활동 ${count}건`;
           setNotice(message);
           if ('Notification' in window && Notification.permission === 'granted') {
@@ -170,7 +175,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         </label>
       </div>
       <div className="admin-visit-settings">
-        <span>{date.format(VISITS_VISIBLE_SINCE)}부터 · 한국시간 · 15초마다 갱신</span>
+        <span>{date.format(VISITS_VISIBLE_SINCE)} {detailTime.format(VISITS_VISIBLE_SINCE)}부터 · 한국시간 · 15초마다 갱신</span>
         {permission === 'default' && <button type="button" className="secondary" onClick={async () => {
           try { setPermission(await Notification.requestPermission()); } catch { setPermission('unavailable'); }
         }}>브라우저 알림 켜기</button>}
@@ -228,19 +233,21 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       {recent && !visibleVisits.size && <p>기록된 방문이 없습니다.</p>}
       {[...visibleVisits.values()].map(visit => {
         const cvLink = isCvLinkVisit(visit);
+        const newVisit = visit.startedAt >= VISITS_VISIBLE_SINCE;
+        const displayAt = visibleActivityTime(visit);
         return <details className="admin-card admin-visit-card" key={visit.id} open={visit.id === recent?.visits[0]?.id ? true : undefined}>
           <summary>
             <strong>
               {visitName(visit)}
-              <span className="admin-visit-kind" data-kind={cvLink ? 'cv' : 'site'}>{cvLink ? 'CV 링크 클릭' : '사이트 방문'}</span>
+              <span className="admin-visit-kind" data-kind={cvLink ? 'cv' : 'site'}>{cvLink ? 'CV 링크 클릭' : newVisit ? '사이트 방문' : '사이트 활동'}</span>
               {cvLink && <small>{visit.entryPath}</small>}
               {visit.ref && <small>ref={visit.ref}</small>}
               <small>{visitLocation(visit.country, visit.region) || '위치 미기록'}</small>
             </strong>
-            <span>{date.format(visit.startedAt)} {detailTime.format(visit.startedAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
+            <span>{date.format(displayAt)} {detailTime.format(displayAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
           </summary>
           <ol>
-            {!cvLink && <li>
+            {!cvLink && newVisit && <li>
               <time dateTime={new Date(visit.startedAt).toISOString()}>{detailTime.format(visit.startedAt)}</time>
               <span>포트폴리오 페이지 열기{visit.entryPath && <small>{visit.entryPath}</small>}</span>
             </li>}
