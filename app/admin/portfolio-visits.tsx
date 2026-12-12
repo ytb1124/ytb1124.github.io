@@ -13,7 +13,7 @@ const visibleLinkCount = 3;
 const views = [
   { key: 'clicks', name: '클릭 내역' },
   { key: 'summary', name: '학교별 요약' },
-  { key: 'visits', name: '방문별 상세' },
+  { key: 'visits', name: '방문·클릭 상세' },
 ] as const;
 
 const time = new Intl.DateTimeFormat('ko-KR', {
@@ -22,13 +22,20 @@ const time = new Intl.DateTimeFormat('ko-KR', {
 const date = new Intl.DateTimeFormat('ko-KR', {
   timeZone: 'Asia/Seoul', year: 'numeric', month: 'short', day: 'numeric',
 });
+const detailTime = new Intl.DateTimeFormat('ko-KR', {
+  timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+});
+
 function visitName(visit: Visit) {
-  if (visit.school) return schools[visit.school] ?? visit.school;
-  return visit.entryPath?.startsWith('/go/') ? 'CV 링크' : '태그 링크';
+  return visit.school ? schools[visit.school] ?? visit.school : '학교 미상';
+}
+
+function isCvLinkVisit(visit: Visit) {
+  return visit.entryPath?.startsWith('/go/') ?? false;
 }
 
 function latestSchoolActivity(summary: SchoolVisitSummary) {
-  if (summary.latestKind === 'visit') return summary.latestLabel || '포트폴리오 방문';
+  if (summary.latestKind === 'visit') return summary.latestLabel ? `사이트 방문 · ${summary.latestLabel}` : '사이트 방문';
   return `${summary.latestLabel} ${summary.latestKind === 'click' ? '클릭' : '열람'}`;
 }
 
@@ -82,8 +89,8 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         if (newest && previousId !== null && newest.id > previousId) {
           const count = all.visits.filter(visit => visit.id > previousId).length;
           const message = count === 1
-            ? `${time.format(newest.startedAt)} ${visitName(newest)} 새 방문${newest.ref ? ` · ref=${newest.ref}` : ''}`
-            : `포트폴리오 새 방문 ${count}건`;
+            ? `${time.format(newest.startedAt)} ${visitName(newest)} · ${isCvLinkVisit(newest) ? 'CV 링크 클릭' : '새 사이트 방문'}${newest.ref ? ` · ref=${newest.ref}` : ''}`
+            : `포트폴리오 새 활동 ${count}건`;
           setNotice(message);
           if ('Notification' in window && Notification.permission === 'granted') {
             try {
@@ -178,10 +185,12 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       {view === 'summary' && !error && !schoolSummaries && <p role="status">학교별 요약을 불러오는 중입니다.</p>}
       {view === 'summary' && schoolSummaries && <section className="admin-school-overview" aria-labelledby="school-overview-heading">
         <h3 id="school-overview-heading">학교별 요약</h3>
+        <p className="admin-school-count-note">CV용 단축 주소 열기는 CV 링크 클릭으로 집계해요.</p>
         <div className="admin-school-grid">
           {schoolOptions.map(({ key, name, school: group }) => {
             const summary = schoolSummaries.find(item => item.school === group);
             const links = summary?.links ?? [];
+            const cvClicks = summary?.cvClicks ?? 0;
             const location = summary && visitLocation(summary.latestCountry, summary.latestRegion);
             return <article key={key} className="admin-school-card" data-selected={school === key}>
               <button type="button" className="admin-school-filter" aria-pressed={school === key}
@@ -191,8 +200,9 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
                 }}>
                 <strong>{name}</strong>
                 <span className="admin-school-counts">
-                  <span>방문 <b>{summary?.visits ?? 0}</b></span>
-                  <span>클릭 <b>{summary?.clicks ?? 0}</b></span>
+                  <span>사이트 방문 <b>{summary?.visits ?? 0}</b></span>
+                  <span>사이트 내 클릭 <b>{(summary?.clicks ?? 0) - cvClicks}</b></span>
+                  <span>CV 링크 클릭 <b>{cvClicks}</b></span>
                 </span>
                 {summary ? <span className="admin-school-latest">
                   <time dateTime={new Date(summary.latestAt).toISOString()}>{date.format(summary.latestAt)} {time.format(summary.latestAt)}</time>
@@ -216,29 +226,33 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       {error && <p role="status">{error}</p>}
       {!error && !recent && <p role="status">방문 기록을 불러오는 중입니다.</p>}
       {recent && !visibleVisits.size && <p>기록된 방문이 없습니다.</p>}
-      {[...visibleVisits.values()].map(visit => <details className="admin-card admin-visit-card" key={visit.id} open={visit.id === recent?.visits[0]?.id ? true : undefined}>
-        <summary>
-          <strong>
-            {visitName(visit)}
-            {visit.entryPath?.startsWith('/go/') && <small>{visit.entryPath}</small>}
-            {visit.ref && <small>ref={visit.ref}</small>}
-            <small>{visitLocation(visit.country, visit.region) || '위치 미기록'}</small>
-          </strong>
-          <span>{date.format(visit.startedAt)} {time.format(visit.startedAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
-        </summary>
-        <ol>
-          <li>
-            <time dateTime={new Date(visit.startedAt).toISOString()}>{time.format(visit.startedAt)}</time>
-            <span>포트폴리오 방문{visit.entryPath && <small>{visit.entryPath}</small>}</span>
-          </li>
-          {visit.actions.map(action => <li key={action.number}>
-            <time dateTime={new Date(action.at).toISOString()}>{time.format(action.at)}</time>
-            <span>{action.label} {action.kind === 'click' ? '클릭' : '열람'}
-              {action.target && <small>{action.target}</small>}
-            </span>
-          </li>)}
-        </ol>
-      </details>)}
+      {[...visibleVisits.values()].map(visit => {
+        const cvLink = isCvLinkVisit(visit);
+        return <details className="admin-card admin-visit-card" key={visit.id} open={visit.id === recent?.visits[0]?.id ? true : undefined}>
+          <summary>
+            <strong>
+              {visitName(visit)}
+              <span className="admin-visit-kind" data-kind={cvLink ? 'cv' : 'site'}>{cvLink ? 'CV 링크 클릭' : '사이트 방문'}</span>
+              {cvLink && <small>{visit.entryPath}</small>}
+              {visit.ref && <small>ref={visit.ref}</small>}
+              <small>{visitLocation(visit.country, visit.region) || '위치 미기록'}</small>
+            </strong>
+            <span>{date.format(visit.startedAt)} {detailTime.format(visit.startedAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
+          </summary>
+          <ol>
+            {!cvLink && <li>
+              <time dateTime={new Date(visit.startedAt).toISOString()}>{detailTime.format(visit.startedAt)}</time>
+              <span>포트폴리오 페이지 열기{visit.entryPath && <small>{visit.entryPath}</small>}</span>
+            </li>}
+            {visit.actions.map(action => <li key={action.number}>
+              <time dateTime={new Date(action.at).toISOString()}>{detailTime.format(action.at)}</time>
+              <span>{action.label} {action.kind === 'click' ? '클릭' : '열람'}
+                {action.target && <small>{action.target}</small>}
+              </span>
+            </li>)}
+          </ol>
+        </details>;
+      })}
       {nextBefore && <button type="button" className="secondary" disabled={loadingOlder} onClick={loadOlder}>이전 방문 보기</button>}
       </>}
     </section>}

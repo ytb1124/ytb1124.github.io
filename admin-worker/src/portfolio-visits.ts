@@ -109,22 +109,25 @@ export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise
 async function readSchoolSummaries(db: D1Database) {
   const activity = db.prepare(`
     WITH visible AS (
-      SELECT id, school, started_at, entry_path, country, region FROM portfolio_visits
+      SELECT id, school, started_at, entry_path, country, region,
+        COALESCE(entry_path, '') GLOB '/go/*' AS cvLink
+      FROM portfolio_visits
       WHERE started_at >= ?
     ), events AS (
-      SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label, country, region
-      FROM visible
+      SELECT school, id, started_at AS at, 1 AS number, 'visit' AS kind, entry_path AS label, country, region, cvLink
+      FROM visible WHERE NOT cvLink
       UNION ALL
-      SELECT v.school, v.id, a.at, a.number, a.kind, a.label, v.country, v.region
+      SELECT v.school, v.id, a.at, a.number, a.kind, a.label, v.country, v.region, v.cvLink
       FROM visible v JOIN portfolio_actions a ON a.visit_id = v.id AND a.at >= ?
     ), ranked AS (
       SELECT school, at, kind, label, country, region,
         SUM(kind = 'visit') OVER (PARTITION BY school) AS visits,
         SUM(kind = 'click') OVER (PARTITION BY school) AS clicks,
+        SUM(kind = 'click' AND cvLink) OVER (PARTITION BY school) AS cvClicks,
         ROW_NUMBER() OVER (PARTITION BY school ORDER BY at DESC, id DESC, number DESC) AS position
       FROM events
     )
-    SELECT NULLIF(school, '') AS school, visits, clicks,
+    SELECT NULLIF(school, '') AS school, visits, clicks, cvClicks,
       at AS latestAt, kind AS latestKind, label AS latestLabel, country AS latestCountry, region AS latestRegion
     FROM ranked WHERE position = 1
   `).bind(VISITS_VISIBLE_SINCE, VISITS_VISIBLE_SINCE).all<Omit<SchoolVisitSummary, 'links'>>();

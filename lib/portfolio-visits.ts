@@ -47,6 +47,7 @@ export type SchoolVisitSummary = {
   school: School | null;
   visits: number;
   clicks: number;
+  cvClicks: number;
   latestAt: number;
   latestKind: 'visit' | VisitAction['kind'];
   latestLabel: string | null;

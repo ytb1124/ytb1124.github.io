@@ -56,13 +56,15 @@ button { cursor: pointer; }
   .admin-click-table th:nth-child(2) { width: 75px; }
 }
 .admin-school-overview { margin: 0 0 28px; }
-.admin-school-overview h3 { margin: 0 0 12px; font-size: 1.1rem; }
+.admin-school-overview h3 { margin: 0 0 7px; font-size: 1.1rem; }
+.admin-school-count-note { margin: 0 0 14px; color: #b7b7b7; font-size: .875rem; }
 .admin-school-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 10px; }
 .admin-school-card { min-width: 0; color: #f5f3ed; background: #111; border: 1px solid #353535; border-radius: 12px; }
 .admin-school-card:hover, .admin-school-card:focus-within { border-color: #96948a; }
 .admin-school-card[data-selected="true"] { background: #262520; border-color: #e6e1d4; }
 .admin-school-filter { display: grid; gap: 10px; width: 100%; padding: 14px; border: 0; border-radius: 12px; text-align: left; color: inherit; background: transparent; }
-.admin-school-counts { display: flex; gap: 14px; font-size: .875rem; }
+.admin-school-counts { display: grid; gap: 5px; font-size: .875rem; }
+.admin-school-counts > span { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
 .admin-school-counts b { margin-left: 2px; font-variant-numeric: tabular-nums; }
 .admin-school-latest { display: grid; gap: 4px; color: #b7b7b7; font-size: .875rem; overflow-wrap: anywhere; }
 .admin-school-links { margin: 0 14px 14px; padding-top: 10px; border-top: 1px solid #353535; font-size: .875rem; }
@@ -73,8 +75,11 @@ button { cursor: pointer; }
 .admin-school-links details { margin-top: 8px; }
 .admin-school-links details summary { cursor: pointer; padding: 4px 0; color: #ddd; }
 .admin-school-links details[open] ul { margin-top: 6px; }
+.admin-visit-kind { display: inline-block; vertical-align: baseline; margin: 0 0 4px 8px; padding: 3px 7px; border-radius: 6px; font-size: .8125rem; white-space: nowrap; }
+.admin-visit-kind[data-kind="site"] { color: #d8e8d7; background: #243629; }
+.admin-visit-kind[data-kind="cv"] { color: #d0e5fb; background: #23354b; }
 .admin-visit-card ol { list-style: none; padding: 0; margin: 16px 0 0; }
-.admin-visit-card li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid #303030; }
+.admin-visit-card li { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid #303030; }
 .admin-visit-card :is(time, small) { color: #b7b7b7; }
 .admin-visit-card small { display: block; overflow-wrap: anywhere; }
 .admin-card, .admin-subsection, .admin-image-field { margin: 14px 0; padding: 18px; border: 1px solid #2d2d2d; border-radius: 14px; background: #111; }
