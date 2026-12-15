@@ -13,8 +13,9 @@ for (const name of legacyCvNames) cpSync(join(root, 'cv.pdf'), join(reports, `${
 cpSync(join(root, 'cv.docx'), join(reports, 'taebin-yoo-cv-20261128.docx'));
 
 const schoolLinks = JSON.parse(readFileSync('content/school-links.json', 'utf8'));
-const schoolRoutes = schoolLinks.map(({ slug }) => slug);
-const routes = ['admin', 'contact', 'experience', 'music-production', 'profile', 'projects', 'publications', 'simple', 'ko', 'ko/contact', 'ko/experience', 'ko/music-production', 'ko/profile', 'ko/projects', 'ko/publications', ...schoolRoutes];
+const shareRoutes = JSON.parse(readFileSync('content/portfolio-share-links.json', 'utf8'));
+const portfolioRoutes = [...schoolLinks.map(({ slug }) => slug), ...shareRoutes];
+const routes = ['admin', 'contact', 'experience', 'music-production', 'profile', 'projects', 'publications', 'simple', 'ko', 'ko/contact', 'ko/experience', 'ko/music-production', 'ko/profile', 'ko/projects', 'ko/publications', ...portfolioRoutes];
 function collectProjectRoutes(dir, prefix = '') {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
@@ -30,8 +31,8 @@ collectProjectRoutes(root);
 for (const route of routes) {
   const source = join(root, `${route}.html`);
   const rsc = join(root, `${route}.rsc`);
-  if (schoolRoutes.includes(route) && (!existsSync(source) || !existsSync(rsc))) {
-    throw new Error(`Missing school portfolio export: /${route}`);
+  if (portfolioRoutes.includes(route) && (!existsSync(source) || !existsSync(rsc))) {
+    throw new Error(`Missing portfolio link export: /${route}`);
   }
   if (!existsSync(source)) continue;
   const targetDir = join(root, route);

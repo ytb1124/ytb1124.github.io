@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { isSchool, portfolioRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
+import { isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
 
 const storageKey = 'taebin-school-visit';
 const idleTime = 30 * 60 * 1000;
@@ -55,6 +55,29 @@ function linkTarget(link: HTMLAnchorElement) {
   return url.hostname + url.pathname;
 }
 
+// Static redirects and new tabs cannot rely on this tab's session storage.
+function carryShareTag(link: HTMLAnchorElement, event: MouseEvent, visit: Session) {
+  const entry = visit.entryPath.slice(1);
+  const source = isVisitSource(entry) ? entry : visitSourceFromRef(visit.ref);
+  if (!isPortfolioShare(source)) return false;
+
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || link.hasAttribute('download')) return false;
+
+  const redirect = url.pathname.startsWith('/go/');
+  const newTab = link.target === '_blank' || event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1;
+  if (!redirect && !newTab) return false;
+  if (url.searchParams.has('ref')) return redirect && url.searchParams.get('ref') === source;
+
+  const original = link.getAttribute('href');
+  url.searchParams.set('ref', source);
+  link.href = url.href;
+  window.setTimeout(() => {
+    if (link.href === url.href && original !== null) link.setAttribute('href', original);
+  }, 0);
+  return redirect;
+}
+
 export function PortfolioVisitTracker() {
   const pathname = usePathname();
   const searchRef = useSearchParams()?.get('ref');
@@ -66,19 +89,19 @@ export function PortfolioVisitTracker() {
     if (path === '/admin' || path.startsWith('/admin/')) return;
 
     const ref = portfolioRef(new URLSearchParams(location.search).get('ref'));
-    const isSchoolPath = isSchool(path.slice(1));
+    const isEntryPath = isVisitSource(path.slice(1));
     const pageKey = ref ? `${path}?ref=${ref}` : path;
     const openVisit = () => {
       const now = Date.now();
       const active = readVisit() ?? visitRef.current;
       if (active && now - active.lastAt < idleTime &&
-        (!isSchoolPath || active.entryPath === path) &&
+        (!isEntryPath || active.entryPath === path) &&
         (!ref || active.ref === ref)
       ) {
         visitRef.current = active;
         return active;
       }
-      if (!isSchoolPath && !ref) return null;
+      if (!isEntryPath && !ref) return null;
       const session = { key: crypto.randomUUID(), entryPath: path, ref, startedAt: now, lastAt: now, number: 0 };
       visitRef.current = session;
       lastPage.current = pageKey;
@@ -90,7 +113,7 @@ export function PortfolioVisitTracker() {
       if (document.visibilityState !== 'visible' || lastPage.current === pageKey) return;
       const visit = openVisit();
       if (!visit || lastPage.current === pageKey) return;
-      if (!isSchoolPath) {
+      if (!isEntryPath) {
         const heading = document.querySelector('main h1, main h2')?.textContent || document.title;
         sendVisit(visit, 'page', path, heading.replace(/\s+/g, ' ').trim().slice(0, 160));
       }
@@ -108,7 +131,9 @@ export function PortfolioVisitTracker() {
       const heading = control.closest('article')?.querySelector('h2, h3')?.textContent?.trim();
       const description = heading && !label.includes(heading) ? `${heading} · ${label}` : label;
       const visit = openVisit();
-      if (visit) sendVisit(visit, 'click', path, description.replace(/\s+/g, ' ').slice(0, 160), target.slice(0, 400));
+      if (!visit) return;
+      if (control instanceof HTMLAnchorElement && carryShareTag(control, event, visit)) return;
+      sendVisit(visit, 'click', path, description.replace(/\s+/g, ' ').slice(0, 160), target.slice(0, 400));
     }
 
     recordPage();

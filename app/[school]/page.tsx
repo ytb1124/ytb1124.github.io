@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { isSchool, schools } from '../../lib/portfolio-visits';
+import { isVisitSource, portfolioEntrySlugs } from '../../lib/portfolio-visits';
 import HomePage from '../page';
 
 export const dynamicParams = false;
@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 };
 
 export function generateStaticParams() {
-  return Object.keys(schools).map(school => ({ school }));
+  return portfolioEntrySlugs.map(school => ({ school }));
 }
 
 export default async function SchoolPage({ params }: { params: Promise<{ school: string }> }) {
   const { school } = await params;
-  if (!isSchool(school)) notFound();
+  if (!isVisitSource(school)) notFound();
   return <HomePage />;
 }

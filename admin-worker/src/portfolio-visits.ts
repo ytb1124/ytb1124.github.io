@@ -1,5 +1,5 @@
 import goLinks from '../../content/go-links.json';
-import { isSchool, portfolioRef, schoolFromRef, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, isVisitSource, portfolioRef, visitSourceFromRef, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -34,7 +34,7 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
   ) return false;
 
   const entrySlug = entryPath.slice(1);
-  const school = isSchool(entrySlug) ? entrySlug : schoolFromRef(ref) ?? '';
+  const school = isVisitSource(entrySlug) ? entrySlug : visitSourceFromRef(ref) ?? '';
   const isGoEntry = entryPath.startsWith('/go/');
   if (isGoEntry &&
     (kind !== 'click' || number !== 2 || path !== entryPath || !Object.hasOwn(goLinks, entryPath.slice(4)))
@@ -76,7 +76,7 @@ type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 
 function readSchoolFilter(url: URL) {
   const school = url.searchParams.get('school');
-  return school === UNATTRIBUTED_SCHOOL_FILTER ? '' : isSchool(school) ? school : null;
+  return school === UNATTRIBUTED_SCHOOL_FILTER ? '' : isVisitSource(school) ? school : null;
 }
 
 export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise<LinkClickPage> {

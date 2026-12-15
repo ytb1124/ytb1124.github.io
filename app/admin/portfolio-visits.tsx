@@ -1,18 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO_API, schools, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type School, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+import { PORTFOLIO_API, portfolioEntrySlugs, visitSourceName, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type VisitSource, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
 import { PortfolioClickTimeline } from './portfolio-click-timeline';
 import { visitLocation } from './visit-location';
 
-const schoolOptions = [
-  ...Object.entries(schools).map(([key, name]) => ({ key, name, school: key })),
+const sourceOptions = [
+  ...portfolioEntrySlugs.map(key => ({ key, name: visitSourceName(key), school: key })),
   { key: UNATTRIBUTED_SCHOOL_FILTER, name: '학교 미상', school: null },
 ];
 const visibleLinkCount = 3;
 const views = [
   { key: 'clicks', name: '클릭 내역' },
-  { key: 'summary', name: '학교별 요약' },
+  { key: 'summary', name: '유입별 요약' },
   { key: 'visits', name: '방문·클릭 상세' },
 ] as const;
 
@@ -27,7 +27,7 @@ const detailTime = new Intl.DateTimeFormat('ko-KR', {
 });
 
 function visitName(visit: Visit) {
-  return visit.school ? schools[visit.school] ?? visit.school : '학교 미상';
+  return visit.school ? visitSourceName(visit.school) : '학교 미상';
 }
 
 function isCvLinkVisit(visit: Visit) {
@@ -52,7 +52,7 @@ function LinkClickList({ links }: { links: SchoolLinkClicks[] }) {
   </ul>;
 }
 
-async function fetchVisits(school: School | '', before?: number, signal?: AbortSignal, includeSummary = false): Promise<VisitPage> {
+async function fetchVisits(school: VisitSource | '', before?: number, signal?: AbortSignal, includeSummary = false): Promise<VisitPage> {
   const url = new URL('/portfolio-visits', PORTFOLIO_API);
   if (school) url.searchParams.set('school', school);
   if (before) url.searchParams.set('before', String(before));
@@ -65,7 +65,7 @@ async function fetchVisits(school: School | '', before?: number, signal?: AbortS
 export function PortfolioVisits({ active, open }: { active: boolean; open: () => void }) {
   const latestId = useRef<number | null>(null);
   const [view, setView] = useState<(typeof views)[number]['key']>('clicks');
-  const [school, setSchool] = useState<School | ''>('');
+  const [school, setSchool] = useState<VisitSource | ''>('');
   const [schoolSummaries, setSchoolSummaries] = useState<SchoolVisitSummary[] | null>(null);
   const [recent, setRecent] = useState<VisitPage | null>(null);
   const [older, setOlder] = useState<VisitPage | null>(null);
@@ -128,7 +128,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
     setView(next);
   }
 
-  function selectSchool(next: School | '') {
+  function selectSchool(next: VisitSource | '') {
     if (next === school) return;
     setSchool(next);
     setRecent(null);
@@ -167,10 +167,10 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
     {active && <section className="admin-panel">
       <div className="admin-title-row admin-visit-toolbar">
         <h2>포트폴리오 방문 기록</h2>
-        <label className="admin-field"><span id="visit-school-label">학교</span>
+        <label className="admin-field"><span id="visit-school-label">학교·공유 링크</span>
           <select aria-labelledby="visit-school-label" value={school} disabled={loadingOlder} onChange={event => selectSchool(event.target.value)}>
             <option value="">전체 방문</option>
-            {schoolOptions.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+            {sourceOptions.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
           </select>
         </label>
       </div>
@@ -187,12 +187,12 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       </nav>
       {view === 'clicks' && <PortfolioClickTimeline school={school} />}
       {view === 'summary' && error && <p role="status">{error}</p>}
-      {view === 'summary' && !error && !schoolSummaries && <p role="status">학교별 요약을 불러오는 중입니다.</p>}
+      {view === 'summary' && !error && !schoolSummaries && <p role="status">유입별 요약을 불러오는 중입니다.</p>}
       {view === 'summary' && schoolSummaries && <section className="admin-school-overview" aria-labelledby="school-overview-heading">
-        <h3 id="school-overview-heading">학교별 요약</h3>
+        <h3 id="school-overview-heading">유입별 요약</h3>
         <p className="admin-school-count-note">CV용 단축 주소 열기는 CV 링크 클릭으로 집계해요.</p>
         <div className="admin-school-grid">
-          {schoolOptions.map(({ key, name, school: group }) => {
+          {sourceOptions.map(({ key, name, school: group }) => {
             const summary = schoolSummaries.find(item => item.school === group);
             const links = summary?.links ?? [];
             const cvClicks = summary?.cvClicks ?? 0;
