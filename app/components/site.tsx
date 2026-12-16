@@ -58,9 +58,9 @@ export function Header({ locale, path = '/', section }: { locale: Locale; path?:
       <div className="brand-group">
         <a className="brand" href={localizedPath(locale, '/')}>{locale==='ko'?'유태빈':site.name}</a>
         <nav className="language-toggle" aria-label={locale === 'ko' ? '언어 선택' : 'Language'}>
-          <a href={englishPath} lang="en" hrefLang="en" aria-current={locale === 'en' ? 'true' : undefined} onClick={keepHash}>EN</a>
+          <a href={englishPath} lang="en" hrefLang="en" data-visit-label="영어 페이지 열기" aria-current={locale === 'en' ? 'true' : undefined} onClick={keepHash}>EN</a>
           <span aria-hidden="true">·</span>
-          <a href={koreanPath} lang="ko" hrefLang="ko" aria-current={locale === 'ko' ? 'true' : undefined} onClick={keepHash}>KO</a>
+          <a href={koreanPath} lang="ko" hrefLang="ko" data-visit-label="한국어 페이지 열기" aria-current={locale === 'ko' ? 'true' : undefined} onClick={keepHash}>KO</a>
         </nav>
       </div>
       <nav className="desktop-nav" aria-label={locale === 'ko' ? '주요 메뉴' : 'Primary navigation'}>

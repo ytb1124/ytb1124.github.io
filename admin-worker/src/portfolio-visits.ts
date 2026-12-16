@@ -22,6 +22,7 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
   if (!event || typeof event !== 'object') return false;
 
   const { key, kind, startedAt, at, number, path, label, target } = event;
+  const pageTitle = event.pageTitle ?? null;
   const ref = portfolioRef(event.ref);
   const entryPath = event.entryPath ?? (isSchool(event.school) ? `/${event.school}` : null);
   if (
@@ -30,7 +31,8 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
     !Number.isSafeInteger(startedAt) || !Number.isSafeInteger(at) || at < startedAt ||
     !isPortfolioPath(path) || !isPortfolioPath(entryPath) || (event.ref != null && !ref) ||
     typeof label !== 'string' || label.length > 160 ||
-    typeof target !== 'string' || target.length > 400
+    typeof target !== 'string' || target.length > 400 ||
+    (pageTitle !== null && (typeof pageTitle !== 'string' || pageTitle.length > 160))
   ) return false;
 
   const entrySlug = entryPath.slice(1);
@@ -63,11 +65,11 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
   await db.batch([
     insertVisit,
     db.prepare(`
-      INSERT INTO portfolio_actions (visit_id, number, kind, at, path, label, target)
-      SELECT id, ?, ?, ?, ?, ?, ?
+      INSERT INTO portfolio_actions (visit_id, number, kind, at, path, label, target, page_title)
+      SELECT id, ?, ?, ?, ?, ?, ?, ?
       FROM portfolio_visits WHERE visit_key = ? AND school = ? AND ref IS ?
       ON CONFLICT(visit_id, number) DO NOTHING
-    `).bind(number, kind, Math.min(now, Math.max(start, at)), path, label, target, key, school, ref),
+    `).bind(number, kind, Math.min(now, Math.max(start, at)), path, label, target, pageTitle, key, school, ref),
   ]);
   return true;
 }
@@ -88,10 +90,10 @@ export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise
   const [at, visitId, number] = parts.length === 3 && parts.every(value => Number.isSafeInteger(value) && value > 0)
     ? parts : [null, null, null];
   const { results } = await db.prepare(`
-    SELECT a.visit_id AS visitId, a.number, a.at, a.path, a.label, a.target,
+    SELECT a.visit_id AS visitId, a.number, a.at, a.path, a.label, a.target, a.page_title AS pageTitle,
       NULLIF(v.school, '') AS school, v.country, v.region
     FROM portfolio_actions a JOIN portfolio_visits v ON v.id = a.visit_id
-    WHERE a.kind = 'click' AND a.target <> '' AND a.at >= ?
+    WHERE a.kind = 'click' AND a.at >= ?
       AND (? IS NULL OR v.school = ?)
       AND (? IS NULL OR (a.at, a.visit_id, a.number) ${boundary} (?, ?, ?))
     ORDER BY a.at ${direction}, a.visit_id ${direction}, a.number ${direction}
@@ -172,7 +174,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
       ORDER BY id DESC
       LIMIT ?
     )
-    SELECT recent.*, action.number, action.kind, action.at, action.path, action.label, action.target
+    SELECT recent.*, action.number, action.kind, action.at, action.path, action.label, action.target,
+      action.page_title AS pageTitle
     FROM recent
     LEFT JOIN portfolio_actions action ON action.visit_id = recent.id AND action.at >= ?
     ORDER BY recent.id DESC, action.number
@@ -199,8 +202,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
       visits.set(row.id, visit);
     }
     if (row.number !== null) {
-      const { number, kind, at, path, label, target } = row;
-      visit.actions.push({ number, kind, at, path, label, target });
+      const { number, kind, at, path, label, target, pageTitle } = row;
+      visit.actions.push({ number, kind, at, path, label, target, pageTitle });
     }
   }
 

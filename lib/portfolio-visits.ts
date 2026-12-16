@@ -42,6 +42,7 @@ export type VisitAction = {
   path: string;
   label: string;
   target: string;
+  pageTitle?: string | null;
 };
 
 export type Visit = {
@@ -76,7 +77,7 @@ export type VisitPage = {
   schoolSummaries?: SchoolVisitSummary[];
 };
 
-export type LinkClick = Pick<VisitAction, 'number' | 'at' | 'path' | 'label' | 'target'> &
+export type LinkClick = Pick<VisitAction, 'number' | 'at' | 'path' | 'label' | 'target' | 'pageTitle'> &
   Pick<Visit, 'school' | 'country' | 'region'> & { visitId: number };
 
 export type LinkClickPage = { clicks: LinkClick[]; nextCursor: string | null };

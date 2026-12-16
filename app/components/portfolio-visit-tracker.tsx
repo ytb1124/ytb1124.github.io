@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import goLinks from '../../content/go-links.json';
 import { isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
 
 const storageKey = 'taebin-school-visit';
@@ -28,7 +29,16 @@ function readVisit() {
   }
 }
 
-function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: string, label = '', target = '') {
+function cleanLabel(label: string) {
+  return label.replace(/\s+/g, ' ').trim().slice(0, 160);
+}
+
+function pageTitle() {
+  const heading = document.querySelector<HTMLElement>('main h1') ?? document.querySelector<HTMLElement>('main h2');
+  return cleanLabel(heading?.innerText || document.title);
+}
+
+function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: string, label = '', target = '', title: string | null = null) {
   const at = Date.now();
   session.lastAt = at;
   session.number += 1;
@@ -37,7 +47,10 @@ function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: str
   } catch { /* The in-memory session still works on the current page. */ }
 
   const { key, entryPath, ref, startedAt, number } = session;
-  const body = JSON.stringify({ key, entryPath, ref, startedAt, number, at, kind, path, label, target });
+  const body = JSON.stringify({
+    key, entryPath, ref, startedAt, number, at, kind, path,
+    label: cleanLabel(label), target: target.slice(0, 400), pageTitle: title,
+  });
   void fetch(`${PORTFOLIO_API}/portfolio-event`, {
     method: 'POST',
     body,
@@ -55,27 +68,34 @@ function linkTarget(link: HTMLAnchorElement) {
   return url.hostname + url.pathname;
 }
 
-// Static redirects and new tabs cannot rely on this tab's session storage.
-function carryShareTag(link: HTMLAnchorElement, event: MouseEvent, visit: Session) {
-  const entry = visit.entryPath.slice(1);
-  const source = isVisitSource(entry) ? entry : visitSourceFromRef(visit.ref);
-  if (!isPortfolioShare(source)) return false;
-
-  const url = new URL(link.href);
-  if (url.origin !== location.origin || link.hasAttribute('download')) return false;
-
-  const redirect = url.pathname.startsWith('/go/');
-  const newTab = link.target === '_blank' || event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1;
-  if (!redirect && !newTab) return false;
-  if (url.searchParams.has('ref')) return redirect && url.searchParams.get('ref') === source;
-
+function useLinkForNavigation(link: HTMLAnchorElement, url: URL) {
   const original = link.getAttribute('href');
-  url.searchParams.set('ref', source);
   link.href = url.href;
   window.setTimeout(() => {
     if (link.href === url.href && original !== null) link.setAttribute('href', original);
   }, 0);
-  return redirect;
+}
+
+function prepareTrackedLink(link: HTMLAnchorElement, event: MouseEvent, visit: Session) {
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || link.hasAttribute('download') || url.searchParams.has('ref')) return;
+
+  // A portfolio click is already recorded in this visit. Standalone CV links
+  // still go through the static redirect and record their own click.
+  const slug = url.pathname.replace(/^\/go\/|\/$/g, '');
+  if (url.pathname.startsWith('/go/') && Object.hasOwn(goLinks, slug)) {
+    const destination = new URL(goLinks[slug as keyof typeof goLinks], location.origin);
+    if (destination.origin === location.origin && url.hash) destination.hash = url.hash;
+    useLinkForNavigation(link, destination);
+    return;
+  }
+
+  const entry = visit.entryPath.slice(1);
+  const source = isVisitSource(entry) ? entry : visitSourceFromRef(visit.ref);
+  const newTab = link.target === '_blank' || event.ctrlKey || event.metaKey || event.shiftKey || event.button === 1;
+  if (!isPortfolioShare(source) || !newTab || /\.[a-z0-9]+$/i.test(url.pathname)) return;
+  url.searchParams.set('ref', source);
+  useLinkForNavigation(link, url);
 }
 
 export function PortfolioVisitTracker() {
@@ -104,7 +124,7 @@ export function PortfolioVisitTracker() {
       if (!isEntryPath && !ref) return null;
       const session = { key: crypto.randomUUID(), entryPath: path, ref, startedAt: now, lastAt: now, number: 0 };
       visitRef.current = session;
-      lastPage.current = pageKey;
+      if (isEntryPath) lastPage.current = pageKey;
       sendVisit(session, 'visit', path);
       return session;
     };
@@ -114,8 +134,7 @@ export function PortfolioVisitTracker() {
       const visit = openVisit();
       if (!visit || lastPage.current === pageKey) return;
       if (!isEntryPath) {
-        const heading = document.querySelector('main h1, main h2')?.textContent || document.title;
-        sendVisit(visit, 'page', path, heading.replace(/\s+/g, ' ').trim().slice(0, 160));
+        sendVisit(visit, 'page', path, pageTitle());
       }
       lastPage.current = pageKey;
     }
@@ -123,17 +142,19 @@ export function PortfolioVisitTracker() {
     function recordClick(event: MouseEvent) {
       if (!event.isTrusted || (event.type === 'auxclick' && event.button !== 1) || !(event.target instanceof Element)) return;
       const control = event.target.closest<HTMLElement>('a[href], button, summary');
-      if (!control || control.closest('form') || (control instanceof HTMLButtonElement && control.disabled)) return;
+      if (!control || control.closest('form, .image-lightbox') || (control instanceof HTMLButtonElement && control.disabled)) return;
       const target = control instanceof HTMLAnchorElement ? linkTarget(control) : '';
-      const linkText = control.textContent?.replace(/\s*[↗→↑↓]+\s*$/, '').trim();
-      const label = target === 'mailto:' ? 'Email' : control.getAttribute('aria-label') || linkText || target;
+      const linkText = control.querySelector<HTMLElement>('h2, h3')?.innerText || control.innerText;
+      const label = target === 'mailto:' ? 'Email' : control.dataset.visitLabel || control.getAttribute('aria-label') ||
+        linkText.replace(/\s*[↗→↑↓]+\s*$/, '').trim() || control.querySelector('img')?.alt || target;
       if (!label) return;
-      const heading = control.closest('article')?.querySelector('h2, h3')?.textContent?.trim();
-      const description = heading && !label.includes(heading) ? `${heading} · ${label}` : label;
       const visit = openVisit();
       if (!visit) return;
-      if (control instanceof HTMLAnchorElement && carryShareTag(control, event, visit)) return;
-      sendVisit(visit, 'click', path, description.replace(/\s+/g, ' ').slice(0, 160), target.slice(0, 400));
+      const title = pageTitle();
+      const heading = control.closest<HTMLElement>('article')?.querySelector<HTMLElement>('h1, h2, h3')?.innerText.trim();
+      const description = heading && heading !== title && !label.includes(heading) ? `${heading} · ${label}` : label;
+      sendVisit(visit, 'click', path, description, target, title);
+      if (control instanceof HTMLAnchorElement) prepareTrackedLink(control, event, visit);
     }
 
     recordPage();

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PORTFOLIO_API, portfolioEntrySlugs, visitSourceName, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type VisitSource, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
 import { PortfolioClickTimeline } from './portfolio-click-timeline';
 import { visitLocation } from './visit-location';
+import { ActivityDetails, activityLabel, pageLanguage } from './visit-activity';
 
 const sourceOptions = [
   ...portfolioEntrySlugs.map(key => ({ key, name: visitSourceName(key), school: key })),
@@ -235,6 +236,9 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         const cvLink = isCvLinkVisit(visit);
         const newVisit = visit.startedAt >= VISITS_VISIBLE_SINCE;
         const displayAt = visibleActivityTime(visit);
+        const first = visit.actions[0];
+        const hasEntryView = first?.kind === 'page' && first.path === visit.entryPath && first.at - visit.startedAt < 1000;
+        const titles = new Map(visit.actions.filter(action => action.kind === 'page').map(action => [action.path, action.label]));
         return <details className="admin-card admin-visit-card" key={visit.id} open={visit.id === recent?.visits[0]?.id ? true : undefined}>
           <summary>
             <strong>
@@ -247,14 +251,14 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
             <span>{date.format(displayAt)} {detailTime.format(displayAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
           </summary>
           <ol>
-            {!cvLink && newVisit && <li>
+            {!cvLink && newVisit && !hasEntryView && <li>
               <time dateTime={new Date(visit.startedAt).toISOString()}>{detailTime.format(visit.startedAt)}</time>
-              <span>포트폴리오 페이지 열기{visit.entryPath && <small>{visit.entryPath}</small>}</span>
+              <span>사이트 열기{visit.entryPath && <small>{visit.entryPath} · 페이지 {pageLanguage(visit.entryPath)}</small>}</span>
             </li>}
             {visit.actions.map(action => <li key={action.number}>
               <time dateTime={new Date(action.at).toISOString()}>{detailTime.format(action.at)}</time>
-              <span>{action.label} {action.kind === 'click' ? '클릭' : '열람'}
-                {action.target && <small>{action.target}</small>}
+              <span>{activityLabel(action)} {action.kind === 'click' ? '클릭' : '열람'}
+                <ActivityDetails activity={{ ...action, pageTitle: action.pageTitle ?? titles.get(action.path) }} pageView={action.kind === 'page'} />
               </span>
             </li>)}
           </ol>
