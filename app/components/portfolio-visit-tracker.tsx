@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import goLinks from '../../content/go-links.json';
 import { isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
+import { observePageEngagement } from './portfolio-page-engagement';
 
 const storageKey = 'taebin-school-visit';
 const idleTime = 30 * 60 * 1000;
@@ -38,6 +39,16 @@ function pageTitle() {
   return cleanLabel(heading?.innerText || document.title);
 }
 
+function postPortfolioEvent(event: object) {
+  void fetch(`${PORTFOLIO_API}/portfolio-event`, {
+    method: 'POST',
+    body: JSON.stringify(event),
+    keepalive: true,
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+  }).catch(() => {});
+}
+
 function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: string, label = '', target = '', title: string | null = null) {
   const at = Date.now();
   session.lastAt = at;
@@ -47,17 +58,10 @@ function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: str
   } catch { /* The in-memory session still works on the current page. */ }
 
   const { key, entryPath, ref, startedAt, number } = session;
-  const body = JSON.stringify({
+  postPortfolioEvent({
     key, entryPath, ref, startedAt, number, at, kind, path,
     label: cleanLabel(label), target: target.slice(0, 400), pageTitle: title,
   });
-  void fetch(`${PORTFOLIO_API}/portfolio-event`, {
-    method: 'POST',
-    body,
-    keepalive: true,
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
-  }).catch(() => {});
 }
 
 function linkTarget(link: HTMLAnchorElement) {
@@ -111,6 +115,20 @@ export function PortfolioVisitTracker() {
     const ref = portfolioRef(new URLSearchParams(location.search).get('ref'));
     const isEntryPath = isVisitSource(path.slice(1));
     const pageKey = ref ? `${path}?ref=${ref}` : path;
+    let measuredVisitKey: string | undefined;
+    let stopMeasuring: (() => void) | undefined;
+
+    function measureVisit({ key, entryPath, ref, startedAt }: Session) {
+      if (measuredVisitKey === key) return;
+      stopMeasuring?.();
+      measuredVisitKey = key;
+      const title = pageTitle();
+      stopMeasuring = observePageEngagement(snapshot => postPortfolioEvent({
+        key, entryPath, ref, startedAt, at: Date.now(), path,
+        kind: 'engagement', pageTitle: title, ...snapshot,
+      }));
+    }
+
     const openVisit = () => {
       const now = Date.now();
       const active = readVisit() ?? visitRef.current;
@@ -132,7 +150,9 @@ export function PortfolioVisitTracker() {
     function recordPage() {
       if (document.visibilityState !== 'visible' || lastPage.current === pageKey) return;
       const visit = openVisit();
-      if (!visit || lastPage.current === pageKey) return;
+      if (!visit) return;
+      measureVisit(visit);
+      if (lastPage.current === pageKey) return;
       if (!isEntryPath) {
         sendVisit(visit, 'page', path, pageTitle());
       }
@@ -150,6 +170,7 @@ export function PortfolioVisitTracker() {
       if (!label) return;
       const visit = openVisit();
       if (!visit) return;
+      measureVisit(visit);
       const title = pageTitle();
       const heading = control.closest<HTMLElement>('article')?.querySelector<HTMLElement>('h1, h2, h3')?.innerText.trim();
       const description = heading && heading !== title && !label.includes(heading) ? `${heading} · ${label}` : label;
@@ -163,6 +184,7 @@ export function PortfolioVisitTracker() {
     document.addEventListener('click', recordClick, true);
     document.addEventListener('auxclick', recordClick, true);
     return () => {
+      stopMeasuring?.();
       document.removeEventListener('visibilitychange', recordPage);
       window.removeEventListener('pageshow', recordPage);
       document.removeEventListener('click', recordClick, true);

@@ -2,6 +2,8 @@ import schoolLinks from '../content/school-links.json';
 import shareLinks from '../content/portfolio-share-links.json';
 
 export const PORTFOLIO_API = 'https://admin-api.taebin.link';
+export const PORTFOLIO_ACTIVE_IDLE_MS = 60_000;
+export const PORTFOLIO_ACTIVE_VIEW_LIMIT_MS = 7_200_000;
 export const VISITS_VISIBLE_SINCE = Date.parse('2026-12-13T00:51:02+09:00');
 export const UNATTRIBUTED_SCHOOL_FILTER = 'unattributed';
 export const schools = Object.fromEntries(schoolLinks.map(({ slug, name }) => [slug, name]));
@@ -45,6 +47,13 @@ export type VisitAction = {
   pageTitle?: string | null;
 };
 
+export type PageEngagement = {
+  path: string;
+  pageTitle: string;
+  activeMs: number;
+  scrollDepth: number;
+};
+
 export type Visit = {
   id: number;
   school: VisitSource | null;
@@ -54,6 +63,7 @@ export type Visit = {
   country: string | null;
   region: string | null;
   actions: VisitAction[];
+  engagement?: PageEngagement[];
 };
 
 export type SchoolLinkClicks = { target: string; label: string; clicks: number };

@@ -1,5 +1,5 @@
 import goLinks from '../../content/go-links.json';
-import { isSchool, isVisitSource, portfolioRef, visitSourceFromRef, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, isVisitSource, portfolioRef, visitSourceFromRef, PORTFOLIO_ACTIVE_VIEW_LIMIT_MS, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type PageEngagement, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -27,11 +27,8 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
   const entryPath = event.entryPath ?? (isSchool(event.school) ? `/${event.school}` : null);
   if (
     typeof key !== 'string' || !uuid.test(key) ||
-    !Number.isSafeInteger(number) || number < 1 ||
     !Number.isSafeInteger(startedAt) || !Number.isSafeInteger(at) || at < startedAt ||
     !isPortfolioPath(path) || !isPortfolioPath(entryPath) || (event.ref != null && !ref) ||
-    typeof label !== 'string' || label.length > 160 ||
-    typeof target !== 'string' || target.length > 400 ||
     (pageTitle !== null && (typeof pageTitle !== 'string' || pageTitle.length > 160))
   ) return false;
 
@@ -45,6 +42,7 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
 
   const now = Date.now();
   const start = Math.min(now, Math.max(now - 86_400_000, startedAt));
+  const eventAt = Math.min(now, Math.max(start, at));
   const edgeCountry = request.cf?.country;
   const edgeRegion = request.cf?.region;
   const country = typeof edgeCountry === 'string' && /^[A-Z]{2}$/.test(edgeCountry) && edgeCountry !== 'XX'
@@ -54,6 +52,37 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
     INSERT INTO portfolio_visits (visit_key, school, started_at, entry_path, ref, country, region)
     VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
   `).bind(key, school, start, entryPath, ref, country, region);
+
+  if (kind === 'engagement') {
+    const { viewKey, activeMs, scrollDepth } = event;
+    if (!pageTitle || path.startsWith('/go/') ||
+      typeof viewKey !== 'string' || !uuid.test(viewKey) ||
+      !Number.isSafeInteger(activeMs) || activeMs < 0 || activeMs > PORTFOLIO_ACTIVE_VIEW_LIMIT_MS ||
+      !Number.isSafeInteger(scrollDepth) || scrollDepth < 0 || scrollDepth > 100
+    ) return false;
+
+    // Heartbeats and exit requests are cumulative and can arrive in any order.
+    await db.batch([
+      insertVisit,
+      db.prepare(`
+        INSERT INTO portfolio_page_engagement (visit_id, view_key, path, page_title, last_at, active_ms, scroll_depth)
+        SELECT id, ?, ?, ?, ?, ?, ?
+        FROM portfolio_visits WHERE visit_key = ? AND school = ? AND ref IS ?
+        ON CONFLICT(visit_id, view_key) DO UPDATE SET
+          last_at = MAX(last_at, excluded.last_at),
+          active_ms = MAX(active_ms, excluded.active_ms),
+          scroll_depth = MAX(scroll_depth, excluded.scroll_depth)
+        WHERE path = excluded.path
+      `).bind(viewKey, path, pageTitle, eventAt, activeMs, scrollDepth, key, school, ref),
+    ]);
+    return true;
+  }
+
+  if (
+    !Number.isSafeInteger(number) || number < 1 ||
+    typeof label !== 'string' || label.length > 160 ||
+    typeof target !== 'string' || target.length > 400
+  ) return false;
 
   if (kind === 'visit' && number === 1 && path === entryPath) {
     await insertVisit.run();
@@ -69,7 +98,7 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
       SELECT id, ?, ?, ?, ?, ?, ?, ?
       FROM portfolio_visits WHERE visit_key = ? AND school = ? AND ref IS ?
       ON CONFLICT(visit_id, number) DO NOTHING
-    `).bind(number, kind, Math.min(now, Math.max(start, at)), path, label, target, pageTitle, key, school, ref),
+    `).bind(number, kind, eventAt, path, label, target, pageTitle, key, school, ref),
   ]);
   return true;
 }
@@ -208,5 +237,20 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   }
 
   const page = [...visits.values()].slice(0, batchSize);
+  if (page.length && url.searchParams.get('engagement') === '1') {
+    const ids = page.map(visit => visit.id);
+    const { results: engagement } = await db.prepare(`
+      SELECT visit_id AS visitId, path, MAX(page_title) AS pageTitle,
+        SUM(active_ms) AS activeMs, MAX(scroll_depth) AS scrollDepth
+      FROM portfolio_page_engagement
+      WHERE last_at >= ? AND visit_id IN (${ids.map(() => '?').join(', ')})
+      GROUP BY visit_id, path
+      ORDER BY activeMs DESC, scrollDepth DESC, path
+    `).bind(VISITS_VISIBLE_SINCE, ...ids).all<PageEngagement & { visitId: number }>();
+    for (const { visitId, ...data } of engagement) {
+      const visit = visits.get(visitId);
+      if (visit) (visit.engagement ??= []).push(data);
+    }
+  }
   return { visits: page, nextBefore: visits.size > batchSize ? page[page.length - 1].id : null, schoolSummaries };
 }

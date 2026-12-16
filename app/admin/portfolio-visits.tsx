@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO_API, portfolioEntrySlugs, visitSourceName, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type VisitSource, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+import { PORTFOLIO_API, portfolioEntrySlugs, visitSourceName, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type PageEngagement, type VisitSource, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
 import { PortfolioClickTimeline } from './portfolio-click-timeline';
 import { visitLocation } from './visit-location';
 import { ActivityDetails, activityLabel, pageLanguage } from './visit-activity';
@@ -53,12 +53,29 @@ function LinkClickList({ links }: { links: SchoolLinkClicks[] }) {
   </ul>;
 }
 
-async function fetchVisits(school: VisitSource | '', before?: number, signal?: AbortSignal, includeSummary = false): Promise<VisitPage> {
+function VisitEngagement({ pages }: { pages: PageEngagement[] }) {
+  return <section className="admin-visit-engagement" aria-label="오래 본 페이지">
+    <h4>오래 본 페이지</h4>
+    <ul>{pages.map(page => {
+      const seconds = Math.round(page.activeMs / 1000);
+      const duration = seconds < 1 ? '1초 미만' : seconds < 60 ? `${seconds}초` : `${Math.floor(seconds / 60)}분 ${seconds % 60}초`;
+      return <li key={page.path}>
+        <span title={page.path}>{page.pageTitle} <small>{pageLanguage(page.path)}</small></span>
+        <span>활성 체류 {duration} · 스크롤 {page.scrollDepth}%</span>
+      </li>;
+    })}</ul>
+  </section>;
+}
+
+async function fetchVisits(school: VisitSource | '', options: {
+  before?: number; signal?: AbortSignal; summary?: boolean; engagement?: boolean;
+} = {}): Promise<VisitPage> {
   const url = new URL('/portfolio-visits', PORTFOLIO_API);
   if (school) url.searchParams.set('school', school);
-  if (before) url.searchParams.set('before', String(before));
-  if (includeSummary) url.searchParams.set('summary', '1');
-  const response = await fetch(url, { credentials: 'include', signal });
+  if (options.before) url.searchParams.set('before', String(options.before));
+  if (options.summary) url.searchParams.set('summary', '1');
+  if (options.engagement) url.searchParams.set('engagement', '1');
+  const response = await fetch(url, { credentials: 'include', signal: options.signal });
   if (!response.ok) throw new Error('방문 기록을 불러오지 못했습니다.');
   return response.json();
 }
@@ -87,7 +104,9 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
 
     async function refresh() {
       try {
-        const all = await fetchVisits('', undefined, controller.signal, active && view === 'summary');
+        const details = active && view === 'visits';
+        const { signal } = controller;
+        const all = await fetchVisits('', { signal, summary: active && view === 'summary', engagement: details && !school });
         if (controller.signal.aborted) return;
         if (all.schoolSummaries) setSchoolSummaries(all.schoolSummaries);
         const newest = all.visits[0];
@@ -106,7 +125,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
           }
         }
         latestId.current = Math.max(previousId ?? 0, newest?.id ?? 0);
-        const page = active && view === 'visits' && school ? await fetchVisits(school, undefined, controller.signal) : all;
+        const page = details && school ? await fetchVisits(school, { signal, engagement: true }) : all;
         if (!controller.signal.aborted) {
           setRecent(page);
           setError('');
@@ -147,7 +166,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
     if (!nextBefore) return;
     setLoadingOlder(true);
     try {
-      const page = await fetchVisits(school, nextBefore);
+      const page = await fetchVisits(school, { before: nextBefore, engagement: true });
       setOlder({ visits: [...visibleVisits.values(), ...page.visits], nextBefore: page.nextBefore });
       setError('');
     } catch {
@@ -250,6 +269,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
             </strong>
             <span>{date.format(displayAt)} {detailTime.format(displayAt)} · 클릭 {visit.actions.filter(action => action.kind === 'click').length}회</span>
           </summary>
+          {visit.engagement?.length ? <VisitEngagement pages={visit.engagement} /> : null}
           <ol>
             {!cvLink && newVisit && !hasEntryView && <li>
               <time dateTime={new Date(visit.startedAt).toISOString()}>{detailTime.format(visit.startedAt)}</time>

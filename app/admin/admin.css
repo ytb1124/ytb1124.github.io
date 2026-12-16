@@ -79,9 +79,15 @@ button { cursor: pointer; }
 .admin-visit-kind[data-kind="site"] { color: #d8e8d7; background: #243629; }
 .admin-visit-kind[data-kind="cv"] { color: #d0e5fb; background: #23354b; }
 .admin-visit-card ol { list-style: none; padding: 0; margin: 16px 0 0; }
-.admin-visit-card li { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid #303030; }
+.admin-visit-card ol > li { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid #303030; }
 .admin-visit-card :is(time, small) { color: #b7b7b7; }
 .admin-visit-card small { display: block; overflow-wrap: anywhere; }
+.admin-visit-engagement { margin-top: 16px; background: #1b1b1b; border-radius: 8px; padding: 12px; }
+.admin-visit-engagement h4 { margin: 0 0 8px; }
+.admin-visit-engagement ul { list-style: none; margin: 0; padding: 0; }
+.admin-visit-engagement li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 6px 0; }
+.admin-visit-engagement li > span:last-child { color: #b7b7b7; font-variant-numeric: tabular-nums; }
+.admin-visit-engagement small { display: inline; margin-left: 4px; }
 .admin-card, .admin-subsection, .admin-image-field { margin: 14px 0; padding: 18px; border: 1px solid #2d2d2d; border-radius: 14px; background: #111; }
 .admin-card summary, .admin-subsection details summary { display: flex; justify-content: space-between; gap: 18px; cursor: pointer; font-weight: 700; }
 .admin-card summary span:last-child { color: #888; font-weight: 400; }
