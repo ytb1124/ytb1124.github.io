@@ -9,14 +9,16 @@ const stages = [
   { key: 'result', en: 'Result', ko: '결과' },
 ] as const;
 
-export function ProjectStory({ summary, locale, media }: {
+export function ProjectStory({ summary, locale, media, next }: {
   summary?: ProjectSummary;
   locale: Locale;
   media?: ReactNode;
+  /** What follows the project. It sits under the media on wide screens. */
+  next?: ReactNode;
 }) {
-  if (!summary) return media ?? null;
+  if (!summary) return <>{media}{next}</>;
   const entries = stages.filter(stage => summary[stage.key]?.trim());
-  if (!entries.length) return media ?? null;
+  if (!entries.length) return <>{media}{next}</>;
   const link = summary.situationLink;
   const situation = link && summary.situation.startsWith(link.label)
     ? <><a className="text-link" href={localizedPath(locale, link.href)}>{link.label}</a>{summary.situation.slice(link.label.length)}</>
@@ -32,5 +34,6 @@ export function ProjectStory({ summary, locale, media }: {
   return media ? <div className="project-overview">
     <div className="project-overview-media">{media}</div>
     {story}
-  </div> : story;
+    {next}
+  </div> : <>{story}{next}</>;
 }

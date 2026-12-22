@@ -97,3 +97,12 @@
   .music-overview .mixing-compact { padding: 18px 0 0; border: 0; border-top: 1px solid var(--line); }
   .credit-tags { gap: 4px; }
 }
+/* Concert record: four compact cards per row. Phones keep three. */
+@media (min-width: 761px) {
+  .site-frame .live-credits-section .credits-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; }
+  .site-frame main .live-credits-section .credits-gallery .activity-title-group h3 { font-size: 14px !important; line-height: 1.45 !important; }
+  .site-frame .live-credits-section .activity-meta { margin-top: 9px; }
+  .site-frame .live-credits-section .credits-gallery .activity-title-group > span { margin-top: 4px; font-size: 12px; }
+  .site-frame .live-credits-section .credit-tags { gap: 4px; margin-top: 7px; }
+  .site-frame .live-credits-section .credit-tags li { padding: 1px 6px; }
+}

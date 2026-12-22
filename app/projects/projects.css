@@ -3,7 +3,7 @@
 .site-frame .projects-page {
   --research-thumb-width: clamp(84px, 9vw, 116px);
   --tool-thumb-width: clamp(76px, 12vw, 128px);
-  max-width: 1240px;
+  max-width: calc(var(--frame) + 64px);
   margin: 0 auto;
   padding: calc(var(--header-height) + 32px) 32px 88px;
   color: var(--ink);

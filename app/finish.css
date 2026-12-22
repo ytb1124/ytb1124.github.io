@@ -725,3 +725,13 @@ body, .site-frame { font-family: var(--text-font); }
   .site-frame .home-research .home-inquiry-path > li > :is(.home-inquiry-marker, h3, h4) { grid-column: 1; }
   .site-frame .home-research .home-strand-projects { grid-area: 1 / 2 / 4; padding-top: 0; }
 }
+
+.site-frame .strand-project-result { margin: 8px 0 0; color: var(--soft); font-size: var(--fs-small); line-height: 1.55; text-wrap: pretty; }
+.locale-ko .strand-project-result { word-break: keep-all; }
+@media (min-width: 761px) {
+  .site-frame .home-research .home-inquiry-path { column-gap: 32px; }
+  .site-frame .home-strand-projects .strand-project + .strand-project { margin-top: 20px; }
+}
+@media (max-width: 640px) {
+  .site-frame .home-brief-copy .home-brief-role { margin-top: -12px; }
+}

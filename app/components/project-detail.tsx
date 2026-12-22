@@ -8,9 +8,11 @@ import { getSelectedWriting, writingProjectSlug } from '../data/writing';
 import { MacDownloadLink } from './mac-download-link';
 import { ProjectEvidence } from './project-evidence';
 import { ProjectFigure, ProjectImageGrid, ProjectPhotoGallery, type ProjectImage } from './project-figures';
+import { ProjectMore } from './project-more';
 import { ProjectStory } from './project-story';
 import { RoomListeningResults } from './room-listening-results';
 import { RendererDemo, RendererStudy } from './renderer-study';
+import { VideoPoster } from './video-poster';
 import { WritingCitation } from './writing-citation';
 
 const progressLabels = {
@@ -79,7 +81,7 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
     {video && <section id={hasProcessNotes ? undefined : 'process'} aria-labelledby="project-video-title">
       <h2 id="project-video-title">{videoTitle}</h2>
       <div className="detail-video">
-        <iframe src={video} title={`${title} · ${videoTitle}`} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+        <VideoPoster src={video} title={`${title} · ${videoTitle}`} locale={locale}/>
       </div>
     </section>}
     {project.demo && <section className="project-demo" aria-labelledby="demo-title">
@@ -100,6 +102,11 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
       </div>
     </section>}
   </> : undefined;
+  const nextStep = !isRendererStudy && summary?.next ? <div className="project-next-step">
+    <h2>{isCorrective ? (ko ? '후속 연구' : 'Follow-up study') : (ko ? '다음 단계' : 'Next step')}</h2>
+    <p>{summary.next}{isCorrective && <> <a className="text-link"
+      href={localizedPath(locale, '/projects/room-correction-listening-study')}>{ko ? '후속 연구 보기 →' : 'Read the follow-up study →'}</a></>}</p>
+  </div> : undefined;
   // The production tools keep their /music-production/ URLs but are listed on Projects.
   return <PageShell locale={locale} path={software ? musicProjectPath(project.slug) : `/projects/${project.slug}`} section={software ? '/projects' : undefined}>
     <article className={`project-detail detail-review project-${project.slug} locale-${locale}`}>
@@ -137,18 +144,16 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
         <ProjectFigure image={{ ...overviewFigure, alt: overviewFigure.caption[locale], caption: overviewFigure.caption[locale] }}
           sizes="(max-width: 1199px) 94vw, 1120px" eager/>
       </section>}
-      <ProjectStory summary={summary} locale={locale} media={isListeningStudy ? undefined : leadMedia}/>
+      <ProjectStory summary={summary} locale={locale} media={isListeningStudy ? undefined : leadMedia} next={nextStep}/>
       {isListeningStudy && <>
         <RoomListeningResults locale={locale} description={body}/>
-        <section className="project-depth room-study-setup" aria-labelledby="room-study-setup-title">
-          <h2 id="room-study-setup-title">{ko ? '측정 현장과 좌석 배치' : 'Measurement setup and seat layout'}</h2>
-          <ProjectImageGrid images={featuredImages} sizes="(max-width: 560px) 94vw, (max-width: 1199px) 46vw, 552px"/>
-        </section>
+        <ProjectMore className="room-study-setup" title={ko ? '측정 현장과 좌석 배치' : 'Measurement setup and seat layout'}>
+          <ProjectImageGrid images={featuredImages} sizes="(max-width: 560px) 94vw, (max-width: 1199px) 46vw, 472px"/>
+        </ProjectMore>
       </>}
-      {!isListeningStudy && !isRendererStudy && hasProcessNotes && <section className="project-depth project-process" id="process" aria-labelledby="process-title">
-        <h2 className="always-visible-heading" id="process-title">{project.status === 'Research concept'
-          ? (ko ? '연구 방향과 구현 계획' : 'Research direction and proposed build')
-          : (ko ? '작업 과정' : 'Process')}</h2>
+      {!isListeningStudy && !isRendererStudy && hasProcessNotes && <ProjectMore className="project-process" id="process" title={project.status === 'Research concept'
+        ? (ko ? '연구 방향과 구현 계획' : 'Research direction and proposed build')
+        : (ko ? '작업 과정' : 'Process')}>
         <div className="project-process-steps">
           {process.map(({ text, heading, image }, index) => <div className="project-process-step" key={index}>
             <div className="project-process-copy">
@@ -159,18 +164,12 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
           </div>)}
         </div>
         {project.sources?.length ? <div className="report-links">{project.sources.map(source => <a key={source.href} href={source.href}>{source.label} ↗</a>)}</div> : null}
-      </section>}
+      </ProjectMore>}
       {isRendererStudy && <RendererStudy locale={locale} images={images} resources={resources}/>}
-      {project.progress && <details className="detail-disclosure research-progress">
-        <summary>{ko ? '연구 진행 상황' : 'Research progress'}</summary>
+      {project.progress && <ProjectMore className="research-progress" title={ko ? '연구 진행 상황' : 'Research progress'}>
         <ol>{project.progress.map(step=><li key={step.label.en} data-state={step.state}><span className="milestone-state">{progressLabels[step.state][locale]}</span><h3>{step.label[locale]}</h3><p>{step.detail[locale]}</p></li>)}</ol>
         {isPassaggio && <ProjectEvidence locale={locale}/>}
-      </details>}
-      {!isRendererStudy && summary?.next && <div className="project-next-step">
-        <h2>{isCorrective ? (ko ? '후속 연구' : 'Follow-up study') : (ko ? '다음 단계' : 'Next step')}</h2>
-        <p>{summary.next}{isCorrective && <> <a className="text-link"
-          href={localizedPath(locale, '/projects/room-correction-listening-study')}>{ko ? '후속 연구 보기 →' : 'Read the follow-up study →'}</a></>}</p>
-      </div>}
+      </ProjectMore>}
       {!isRendererStudy && <ProjectPhotoGallery images={extraImages} locale={locale}/>}
     </article>
   </PageShell>;

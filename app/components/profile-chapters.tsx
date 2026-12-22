@@ -10,14 +10,15 @@ export type ProfileChapter = {
   content: ReactNode;
 };
 
-export function ProfileChapters({ id, title, chapters, expandAll, collapseAll }: {
+export function ProfileChapters({ id, title, chapters, defaultOpen = [], expandAll, collapseAll }: {
   id: string;
   title: string;
   chapters: ProfileChapter[];
+  defaultOpen?: string[];
   expandAll: string;
   collapseAll: string;
 }) {
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set(defaultOpen));
   const allOpen = open.size === chapters.length;
   const toggle = (chapterId: string) => setOpen(current => {
     const next = new Set(current);

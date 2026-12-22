@@ -1,6 +1,6 @@
 /* Shared reading scale and page rhythm. The opening hero keeps its own type. */
 .site-frame {
-  --frame: 1120px;
+  --frame: 960px;
   --gutter: max(32px, calc((100vw - var(--frame)) / 2));
   --header-height: 80px;
   --page-title-size: clamp(28px, 2.7vw, 36px);

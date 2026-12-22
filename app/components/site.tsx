@@ -1,6 +1,7 @@
 'use client';
 
 import { PortfolioImage } from './portfolio-image';
+import { VideoPoster } from './video-poster';
 import { useEffect, useRef, useState } from 'react';
 import { projectSummaries } from '../data/project-summaries';
 import { getProjectImage, getProjectSummary, Locale, localizedPath, Project, site, projectStatusLabel } from '../data/site';
@@ -149,5 +150,7 @@ export function YoutubeEmbed({ playlist = false, url, locale = 'en', title }: { 
       if (!playlist && video) src = `https://www.youtube.com/embed/${encodeURIComponent(video)}`;
     } catch { /* Keep the current embed when the saved link is incomplete. */ }
   }
-  return <div className="video-frame"><iframe src={src} title={title ?? (locale === 'ko' ? '유태빈 영상' : 'Taebin Yoo video')} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>;
+  const label = title ?? (locale === 'ko' ? '유태빈 영상' : 'Taebin Yoo video');
+  if (!playlist) return <div className="video-frame"><VideoPoster src={src} title={label} locale={locale}/></div>;
+  return <div className="video-frame"><iframe src={src} title={label} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>;
 }

@@ -84,6 +84,6 @@ export function ProfileExperience({ locale, expandAll, collapseAll }: {
     },
   ];
 
-  return <ProfileChapters id="experience" title={ko ? '경력' : 'Experience'} chapters={chapters}
+  return <ProfileChapters id="experience" title={ko ? '경력' : 'Experience'} chapters={chapters} defaultOpen={['experience-education']}
     expandAll={expandAll} collapseAll={collapseAll}/>;
 }

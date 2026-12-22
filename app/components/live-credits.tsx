@@ -80,7 +80,7 @@ export function LiveCredits({locale}:{locale:Locale}) {
     {!visible.length && <button className="credit-reset" type="button" onClick={() => setFilters(initialFilters)}>{ko ? '필터 초기화' : 'Clear filters'}</button>}
     <div className="activity-gallery credits-gallery" aria-label={ko ? '공연 참여 기록' : 'Live sound credits'}>
     {visible.map(item => <article className="activity-card" key={item.id}>
-      <div className="activity-media">{item.image ? <PortfolioImage src={item.image} alt="" width={600} height={450} sizes="auto, (max-width: 760px) 30vw, 360px"/> : <div className="activity-placeholder" aria-hidden="true">♪</div>}</div>
+      <div className="activity-media">{item.image ? <PortfolioImage src={item.image} alt="" width={600} height={450} sizes="auto, (max-width: 760px) 30vw, 240px"/> : <div className="activity-placeholder" aria-hidden="true">♪</div>}</div>
       <div className="activity-meta">
         <div className="activity-title-group">
           <h3>{ko ? item.title : item.englishTitle}</h3>

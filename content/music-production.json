@@ -22,8 +22,8 @@
           "ko": "7인 팀을 이끌어 Yamaha Sound xR Image 9.1채널 시스템을 사용한 야외 이머시브 콘서트를 제작했습니다."
         },
         "question": {
-          "en": "Find funding and build a spatial sound system with the equipment we could get, while coordinating the team’s production plans.",
-          "ko": "제작비를 마련하고, 구할 수 있는 장비로 공간 음향 시스템을 구성하면서 팀의 공연 제작 계획을 조율하고자 했습니다."
+          "en": "I had to find funding, build a spatial sound system with the equipment we could get, and settle the production plan with the team.",
+          "ko": "제작비를 마련하고, 구할 수 있는 장비로 공간 음향 시스템을 만들고, 팀과 공연 계획을 정해야 했습니다."
         },
         "image": "/framer/projects/live-immerssive-audio/cover.jpeg",
         "gallery": [
@@ -57,12 +57,12 @@
         },
         "body": {
           "en": [
-            "I secured ₩2 million with help from my department head and student council president. I borrowed a Sound xR Image processor from Yamaha Music Korea, paired it with our school’s equipment, and led production planning and sound-system engineering.",
-            "The seven of us worked through disagreements and agreed on a plan. After three months of preparation, four bands performed for an audience of about 200."
+            "My department head and student council president helped me secure ₩2 million. I borrowed a Sound xR Image processor from Yamaha Music Korea and connected it to our school’s equipment. I led the production planning and sound system design.",
+            "The seven of us had different opinions but agreed on a plan. After three months of preparation, four bands played for about 200 people."
           ],
           "ko": [
-            "학과장님과 학생회장에게 제안해 제작비 200만 원을 확보했습니다. 야마하뮤직코리아에서 Sound xR Image 프로세서를 대여해 학교 장비와 연결하고, 제작 기획과 음향 시스템 설계를 이끌었습니다.",
-            "팀원 일곱 명이 서로 다른 의견을 조율해 공연 계획을 확정했습니다. 석 달간 준비한 끝에 네 팀의 밴드가 약 200명의 관객 앞에서 공연했습니다."
+            "학과장님과 학생회장에게 제안해 제작비 200만 원을 마련했습니다. 야마하뮤직코리아에서 Sound xR Image 프로세서를 빌려 학교 장비와 연결했습니다. 제작 기획과 음향 시스템 설계는 제가 이끌었습니다.",
+            "팀원 일곱 명이 서로 다른 의견을 맞춰 공연 계획을 정했습니다. 석 달을 준비해 밴드 네 팀이 관객 약 200명 앞에서 공연했습니다."
           ]
         },
         "videoLabel": {
@@ -81,8 +81,8 @@
         "titleKo": "Yamaha Sound xR Image 야외 공연",
         "slug": "live-immersive-audio",
         "situation": {
-          "en": "I proposed an outdoor immersive concert at DIMA and recruited six classmates. Our first funding application was rejected, and the processor I had planned to use was unavailable.",
-          "ko": "학교에서 야외 이머시브 콘서트를 제안하고 동료 학생 여섯 명을 모았습니다. 첫 제작비 지원 신청이 탈락했고, 처음 쓰려던 프로세서도 구할 수 없었습니다."
+          "en": "I proposed an outdoor immersive concert at DIMA and recruited six classmates. Our first funding application was rejected, and we could not get the processor I had planned to use.",
+          "ko": "학교에서 야외 이머시브 콘서트를 제안하고 동료 학생 여섯 명을 모았습니다. 첫 제작비 지원에서 떨어졌고, 쓰려던 프로세서도 구할 수 없었습니다."
         }
       },
       {
@@ -165,8 +165,8 @@
           "ko": "동아방송예술대학교 팀원들과 서울의 공연장과 음향 엔지니어를 찾고 공연을 준비할 수 있는 비영리 플랫폼 MATRIX를 만들었습니다."
         },
         "question": {
-          "en": "Help a production team decide whether a venue fits its show and budget before making a booking inquiry.",
-          "ko": "공연팀이 대관 문의를 하기 전에 공연장 조건이 무대 구성과 예산에 맞는지 판단할 수 있게 하고자 했습니다."
+          "en": "I wanted production teams to know whether a venue fits their show and budget before they contact it.",
+          "ko": "공연팀이 대관을 문의하기 전에 공연장이 무대 구성과 예산에 맞는지 알 수 있게 하고자 했습니다."
         },
         "image": "/images/music-production/matrix-search-en.webp",
         "gallery": [
@@ -187,12 +187,12 @@
         "websiteUrlKo": "https://stagematrix.site",
         "body": {
           "en": [
-            "I developed the venue directory with my team. We put capacity, rental rates by day, and house equipment into a common format, with sources and dates for readers to check.",
-            "A band planning a Saturday show can shortlist venues by price and capacity, check which equipment is included, then prepare a rider with a stage plot and input list."
+            "My team and I built the venue search and comparison tools. We listed capacity, rates by day and house equipment in the same format for every venue, with the source and the date we checked it.",
+            "As of December 2026, MATRIX lists 208 venues in Seoul and 24 sound engineers. After comparing venues, users can also make a technical rider with a stage plot and input list."
           ],
           "ko": [
-            "팀원들과 공연장 검색·비교 기능을 개발했습니다. 수용 인원, 요일별 대관료, 보유 장비를 같은 기준으로 정리하고 출처와 확인 날짜를 함께 표시했습니다.",
-            "예를 들어 토요일 공연을 준비하는 밴드는 수용 인원과 대관료로 후보를 좁히고, 공연장별 장비를 비교한 뒤 무대 배치도와 인풋 리스트를 담은 테크니컬 라이더를 만들 수 있습니다."
+            "팀원들과 공연장 검색·비교 기능을 만들었습니다. 수용 인원, 요일별 대관료, 보유 장비를 같은 기준으로 정리하고 출처와 확인 날짜를 적었습니다.",
+            "2026년 12월 기준으로 서울 공연장 208곳과 엔지니어 24명의 정보를 볼 수 있습니다. 공연장을 비교한 뒤 무대 배치도와 인풋 리스트를 넣은 테크니컬 라이더도 만들 수 있습니다."
           ]
         },
         "videoLabel": {
@@ -204,8 +204,8 @@
         "sources": [],
         "slug": "matrix",
         "situation": {
-          "en": "Before choosing a venue, I needed to know what the rental covered and what gear we would have to bring. Rates, stage plans, and equipment lists were scattered across venue websites, PDFs, and social posts.",
-          "ko": "공연장을 고를 때 대관에 어떤 장비가 포함되고 무엇을 따로 준비해야 하는지 확인해야 했습니다. 대관료, 무대 도면, 장비 목록은 공연장 홈페이지와 PDF, SNS 게시물에 흩어져 있었습니다."
+          "en": "Before booking a venue, I had to check which gear came with it and what we needed to bring. Rates, stage plans and equipment lists were spread across websites, PDFs and social posts.",
+          "ko": "공연장을 고를 때마다 대관에 포함된 장비와 따로 준비할 장비를 확인해야 했습니다. 대관료와 무대 도면, 장비 목록은 홈페이지와 PDF, SNS에 흩어져 있었습니다."
         },
         "galleryCaptions": [
           {

@@ -40,6 +40,7 @@ export function StrandProject({ project, locale }: { project: Project; locale: L
           onClick={() => setOpen(value => !value)}
         />
       </div>
+      {!open && project.homeResult && <p className="strand-project-result">{project.homeResult[locale]}</p>}
       {open && <div className="strand-project-body" id={bodyId}>
         {highlights.length > 0 && <ul>{highlights.map(line => <li key={line}>{line}</li>)}</ul>}
         <a className="strand-project-more" href={href}>{ko ? '자세히 보기' : 'More details'} <span aria-hidden="true">→</span></a>

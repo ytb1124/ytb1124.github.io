@@ -1,8 +1,8 @@
 /* Shared layout for research, production tools, and music case studies. */
 .site-frame .project-detail.detail-review {
-  max-width: 1200px;
+  max-width: calc(var(--frame) + 64px);
   margin-inline: auto;
-  padding: calc(var(--header-height) + 28px) clamp(20px, 3vw, 40px) clamp(40px, 6vw, 64px);
+  padding: calc(var(--header-height) + 28px) clamp(20px, 3vw, 32px) clamp(40px, 6vw, 64px);
   background: transparent;
   color: var(--ink);
 }
@@ -351,4 +351,47 @@
 @media (max-width: 560px) {
   .site-frame .detail-review :is(.production-detail-photos, .room-study-setup) .project-image-grid { grid-template-columns: minmax(0, 1fr); }
   .site-frame .detail-review .listening-results :is(th, td) { padding-inline: 6px; }
+}
+
+/* Supporting process and photos stay folded so the media, overview and result come first. */
+.site-frame .detail-review .project-more { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--header-height) + 24px); }
+.site-frame .detail-review .project-more:last-child { border-bottom: 1px solid var(--line); }
+.site-frame .detail-review .project-more > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 14px; cursor: pointer; list-style: none; color: var(--ink);
+}
+.site-frame .detail-review .project-more > summary::-webkit-details-marker { display: none; }
+.site-frame .detail-review .project-more > summary h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+.site-frame .detail-review .project-more > summary::after { content: '+'; color: var(--soft); font-size: 24px; font-weight: 300; line-height: 1; }
+.site-frame .detail-review .project-more[open] > summary::after { content: '−'; }
+.site-frame .detail-review .project-more > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.site-frame .detail-review .project-more > summary:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.site-frame .detail-review .project-more-body { padding: 8px 0 28px; }
+.site-frame .detail-review .renderer-research-links { margin-block: 0 24px; }
+
+/* The next step fills the space under the media; on phones it follows the overview. */
+.site-frame .detail-review .project-next-step { margin: 0 0 24px; }
+.site-frame .detail-review .project-overview > .project-next-step {
+  grid-template-columns: minmax(0, 1fr); gap: 3px; margin: 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line);
+}
+.site-frame .detail-review .project-overview > .project-next-step p { max-width: 62ch; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+@media (min-width: 820px) {
+  .site-frame .detail-review .project-overview:has(> .project-next-step) {
+    grid-template-areas: "media story" "next story"; grid-template-rows: auto 1fr;
+  }
+  .site-frame .detail-review .project-overview:has(> .project-next-step) > .project-overview-media { grid-area: media; }
+  .site-frame .detail-review .project-overview:has(> .project-next-step) > .project-story { grid-area: story; }
+  .site-frame .detail-review .project-overview > .project-next-step { grid-area: next; }
+}
+.site-frame .detail-review .project-more-body > .report-links { margin-top: 0; }
+
+/* Seat results: the explanation beside the table on wide screens. */
+@media (min-width: 900px) {
+  .site-frame .detail-review .listening-results-content {
+    display: grid; max-width: none; column-gap: clamp(28px, 5vw, 64px);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto auto 1fr;
+  }
+  .site-frame .detail-review .listening-results-content > :not(table) { grid-column: 1; justify-self: start; align-self: start; }
+  .site-frame .detail-review .listening-results-content > table { grid-column: 2; grid-row: 1 / 5; align-self: start; }
+  .site-frame .detail-review .listening-pair-note { margin-top: 0; }
 }

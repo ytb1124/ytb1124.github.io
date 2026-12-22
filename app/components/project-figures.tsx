@@ -1,5 +1,6 @@
 import type { Locale } from '../data/site';
 import { PortfolioImage } from './portfolio-image';
+import { ProjectMore } from './project-more';
 
 export type ProjectImage = { src: string; alt: string; caption?: string; width?: number; height?: number };
 
@@ -15,10 +16,9 @@ export function ProjectFigure({ image, sizes, eager }: { image: ProjectImage; si
 
 export function ProjectPhotoGallery({ images, locale }: { images: ProjectImage[]; locale: Locale }) {
   if (!images.length) return null;
-  return <section className="project-depth project-photo-gallery" aria-labelledby="project-gallery-title">
-    <h2 id="project-gallery-title">{locale === 'ko' ? '사진과 화면' : 'Photos and screenshots'}</h2>
+  return <ProjectMore className="project-photo-gallery" title={locale === 'ko' ? '사진과 화면' : 'Photos and screenshots'}>
     <ProjectImageGrid images={images} sizes="(max-width: 899px) 45vw, 440px"/>
-  </section>;
+  </ProjectMore>;
 }
 
 export function ProjectImageGrid({ images, sizes }: { images: ProjectImage[]; sizes: string }) {

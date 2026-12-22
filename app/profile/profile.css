@@ -5,7 +5,7 @@
   --profile-period: 84px;
   --profile-rail: 16px;
   --profile-gap: clamp(14px, 4vw, 64px);
-  max-width: 1240px;
+  max-width: calc(var(--frame) + 64px);
   margin: 0 auto;
   padding: calc(var(--header-height) + clamp(24px, 3vw, 40px)) clamp(16px, 3vw, 32px) clamp(48px, 8vw, 96px);
   color: var(--ink);
@@ -135,7 +135,7 @@
 .site-frame .profile-chapter-photos { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 22px; }
 .site-frame .profile-chapter-photos figure { max-width: 100%; min-width: 0; margin: 0; }
 .site-frame .profile-chapter-photos img {
-  display: block; width: auto; max-width: 100%; height: auto; max-height: 180px; object-fit: contain; background: #161614;
+  display: block; width: auto; max-width: 100%; height: auto; max-height: 140px; object-fit: contain; background: #161614;
 }
 .site-frame .profile-chapter-photos figcaption { margin-top: 6px; color: var(--muted); font-size: var(--fs-label); line-height: 1.5; }
 
@@ -201,7 +201,7 @@
   .site-frame .profile-chapter-period { padding: 0 0 4px; }
   .site-frame .profile-chapter-head button { column-gap: 6px; }
   .site-frame .profile-chapter-photos { gap: 10px; }
-  .site-frame .profile-chapter-photos img { max-height: 140px; }
+  .site-frame .profile-chapter-photos img { max-height: 120px; }
   .site-frame .profile-podcast-title-row { flex-wrap: wrap; gap: 0 12px; }
 }
 
@@ -212,17 +212,17 @@
   .site-frame .profile-chapter-icon::after { transition: none; }
 }
 
-/* The podcast occupies the introduction's second column on wide screens. */
+/* Wide screens: the podcast sits over Experience, on the same two columns as the details below. */
 @media (min-width: 1024px) {
   .site-frame .profile-page {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(280px, 3fr);
     grid-template-areas: "intro podcast" "details details";
-    gap: clamp(28px, 3vw, 36px) var(--profile-gap); align-items: center;
+    gap: 32px clamp(24px, 3.5vw, 44px); align-items: start;
   }
   .site-frame .profile-intro { grid-area: intro; }
   .site-frame .profile-details { grid-area: details; margin-top: 0; }
-  .site-frame .profile-podcast {
-    grid-area: podcast; justify-self: end;
-    width: 100%; max-width: 420px; margin: 0; padding: 0; border: 0;
-  }
+  .site-frame .profile-podcast { grid-area: podcast; width: 100%; max-width: none; margin: 0; padding: 0; border: 0; gap: 10px; }
+  .site-frame .profile-podcast-label { margin-bottom: 2px; }
+  .site-frame .profile-podcast-title-row { flex-wrap: wrap; gap: 0 12px; }
+  .site-frame .profile-podcast-heading h2 { font-size: 16px; }
 }

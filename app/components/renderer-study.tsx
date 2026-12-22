@@ -1,4 +1,6 @@
 import type { Locale, ProjectResource } from '../data/site';
+import { VideoPoster } from './video-poster';
+import { ProjectMore } from './project-more';
 import { ProjectFigure, type ProjectImage } from './project-figures';
 
 const demoVideoId = 'GkepjVnSrog';
@@ -33,8 +35,8 @@ const copy = {
         ['DBAP fit the gains inside the triangle', 'Distance-based amplitude panning sends more signal to speakers closer to the source. With total output power held constant, the model reproduced the measured levels at all 12 positions.'],
         ['VBAP predicted which speakers received the signal', 'Vector base amplitude panning (VBAP) looks for the speakers that bracket the source direction. It identified the active outputs at all 51 positions I tested. To match the measured levels, I applied the same level correction to both outputs in each pair.']],
       ['What held up on a new layout',
-        ['Changing the speaker numbers changed the output', 'For example, I left all 5 speakers in place and swapped the numbers assigned to two of them. Even a speaker I hadn’t renumbered changed level. With the same numbering, levels still varied between runs, which made the outputs hard to predict.'],
-        ['The model worked on a new 2D layout', 'Using the same level correction, I predicted the output levels for a new arc of 16 speakers. The measured levels matched the predictions. In a separate 3D layout, it was harder to predict which speakers would receive the signal as I varied the source height.']],
+        ['Changing the speaker numbers changed the output', 'For example, I left all 5 speakers in place and swapped the numbers assigned to two of them. Even a speaker I hadn’t renumbered changed level. In a six-speaker test, the levels returned to their earlier values when I restored the numbers. I did not find the rule behind the change.'],
+        ['The model worked on new layouts, with one exception', 'Using the same level correction, I predicted the output levels for a new arc of 16 speakers. The measured levels matched the predictions. It also held on 9.1.6, a 3D layout. On part of an 18.1.4 layout, I predicted the wrong speakers when the source was high. The renderer had used the speakers’ internal IDs (UUIDs), which my model did not include.']],
     ] as const,
   },
   ko: {
@@ -65,8 +67,8 @@ const copy = {
         ['삼각형 안에서는 거리로 게인을 예측할 수 있었습니다', '거리 기반 진폭 패닝(DBAP)은 음원에 가까운 스피커에 더 큰 신호를 보냅니다. 전체 출력 전력이 일정하도록 계산한 모델로 삼각형 안의 12곳에서 스피커별 출력 레벨을 재현할 수 있었습니다.'],
         ['음원 방향을 기준으로 신호가 갈 채널을 예측했습니다', '벡터 기반 진폭 패닝(VBAP)으로 음원 방향 양옆의 스피커를 찾으니, 시험한 51곳 모두 예측한 채널에서 신호가 나왔습니다. 실제 출력 레벨까지 맞추려면 두 채널에 같은 보정을 적용해야 했습니다.']],
       ['스피커 배치를 바꿨을 때',
-        ['스피커 번호를 바꾸자 출력도 달라졌습니다', '예를 들어, 스피커 5대를 그대로 두고 그중 2대의 번호만 맞바꾸자 번호를 바꾸지 않은 스피커의 출력까지 달라졌습니다. 같은 번호로 다시 측정해도 값이 달라 출력을 예측하기 어려웠습니다.'],
-        ['새 평면 배치에서도 출력 레벨을 예측할 수 있었습니다', '앞서 구한 레벨 보정식으로 호 모양으로 배치한 스피커 16대의 출력을 예측했고, 측정값과도 잘 맞았습니다. 3D 배치에서 음원 높이를 바꿨을 때는 어느 스피커에 신호가 갈지 예측하기 어려웠습니다.']],
+        ['스피커 번호를 바꾸자 출력도 달라졌습니다', '예를 들어, 스피커 5대를 그대로 두고 그중 2대의 번호만 맞바꾸자 번호를 바꾸지 않은 스피커의 출력까지 달라졌습니다. 스피커 6대 실험에서는 번호를 되돌리자 출력도 원래 값으로 돌아왔습니다. 번호에 따라 출력이 바뀌는 규칙은 찾지 못했습니다.'],
+        ['새 배치에서도 대부분 출력 레벨을 예측할 수 있었습니다', '앞서 구한 레벨 보정식으로 호 모양으로 배치한 스피커 16대의 출력을 예측했고, 측정값과도 잘 맞았습니다. 3D인 9.1.6 배치에서도 예측이 맞았습니다. 18.1.4 배치 일부에서는 음원을 높였을 때 신호가 갈 스피커를 잘못 예측했습니다. 스피커의 내부 ID(UUID)에 따라 출력이 달라지는데, 처음 모델에는 이를 넣지 않았습니다.']],
     ] as const,
   },
 };
@@ -75,8 +77,9 @@ export function RendererDemo({ locale }: { locale: Locale }) {
   const text = copy[locale];
   return <section className="renderer-outcome" aria-labelledby="renderer-outcome-title">
     <h2 id="renderer-outcome-title">{text.outcomeTitle}</h2>
-    <iframe src={`https://www.youtube.com/embed/${demoVideoId}?playsinline=1&rel=0`}
-      title={text.outcomeTitle} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+    <div className="video-frame">
+      <VideoPoster src={`https://www.youtube.com/embed/${demoVideoId}?playsinline=1&rel=0`} title={text.outcomeTitle} locale={locale}/>
+    </div>
     <p>{text.outcomeWorkflow}</p>
   </section>;
 }
@@ -88,45 +91,47 @@ export function RendererStudy({ locale, images, resources }: {
 }) {
   const text = copy[locale];
   return <div className="renderer-study">
-    <section className="renderer-explanation" id="renderer-comparison" aria-labelledby="renderer-comparison-title">
-      <h2 id="renderer-comparison-title">{text.comparisonTitle}</h2>
-      <p className="renderer-comparison-intro">{text.comparisonIntro}</p>
-      <table className="renderer-comparison" role="table" aria-labelledby="renderer-comparison-title">
-        <thead role="rowgroup"><tr role="row">
-          <th scope="col" role="columnheader">{text.comparisonLabel}</th>
-          {rendererNames.map(name => <th scope="col" role="columnheader" key={name}>{name}</th>)}
-        </tr></thead>
-        <tbody role="rowgroup">
-          {text.comparisonRows.map(([label, ...results]) => <tr key={label} role="row">
-            <th scope="row" role="rowheader">{label}</th>
-            {results.map(([finding, detail], index) => <td key={rendererNames[index]} role="cell">
-              <span className="renderer-mobile-name" aria-hidden="true">{rendererNames[index]}</span>
-              <strong className="renderer-finding">{finding}</strong>
-              {detail}
-            </td>)}
-          </tr>)}
-        </tbody>
-      </table>
-      <nav className="renderer-research-links" aria-label={text.researchLinksLabel}>
-        {resources.filter(resource => !resource.primary && !resource.alternateLanguage).map(resource =>
-          <a key={resource.href} className="text-link" href={resource.href}
-            {...(!resource.localized ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{resource.label[locale]}</a>)}
-      </nav>
-    </section>
-    <section className="project-depth project-process" id="process" aria-labelledby="process-title">
-      <h2 id="process-title">{locale === 'ko' ? '측정 과정' : 'Measurement process'}</h2>
-      <div className="project-process-steps">
-        {text.studies.map((study, index) => {
-          const image = images[index];
-          return <section className="project-process-step" key={study.name}>
-            <div className="project-process-copy">
-              <h3>{study.name}</h3>
-              <p>{study.method}</p>
-            </div>
-            {image && <ProjectFigure image={image} sizes="(min-width: 1200px) 534px, (min-width: 900px) 44.5vw, (min-width: 667px) 94vw, calc(100vw - 40px)"/>}
-          </section>;
-        })}
-      </div>
-    </section>
+    <nav className="renderer-research-links" aria-label={text.researchLinksLabel}>
+      {resources.filter(resource => !resource.primary && !resource.alternateLanguage).map(resource =>
+        <a key={resource.href} className="text-link" href={resource.href}
+          {...(!resource.localized ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{resource.label[locale]}</a>)}
+    </nav>
+    <ProjectMore title={locale === 'ko' ? '실험 비교와 측정 과정' : 'Experiment comparison and measurement process'}>
+      <section className="renderer-explanation" id="renderer-comparison" aria-labelledby="renderer-comparison-title">
+        <h2 id="renderer-comparison-title">{text.comparisonTitle}</h2>
+        <p className="renderer-comparison-intro">{text.comparisonIntro}</p>
+        <table className="renderer-comparison" role="table" aria-labelledby="renderer-comparison-title">
+          <thead role="rowgroup"><tr role="row">
+            <th scope="col" role="columnheader">{text.comparisonLabel}</th>
+            {rendererNames.map(name => <th scope="col" role="columnheader" key={name}>{name}</th>)}
+          </tr></thead>
+          <tbody role="rowgroup">
+            {text.comparisonRows.map(([label, ...results]) => <tr key={label} role="row">
+              <th scope="row" role="rowheader">{label}</th>
+              {results.map(([finding, detail], index) => <td key={rendererNames[index]} role="cell">
+                <span className="renderer-mobile-name" aria-hidden="true">{rendererNames[index]}</span>
+                <strong className="renderer-finding">{finding}</strong>
+                {detail}
+              </td>)}
+            </tr>)}
+          </tbody>
+        </table>
+      </section>
+      <section className="project-depth project-process" id="process" aria-labelledby="process-title">
+        <h2 id="process-title">{locale === 'ko' ? '측정 과정' : 'Measurement process'}</h2>
+        <div className="project-process-steps">
+          {text.studies.map((study, index) => {
+            const image = images[index];
+            return <section className="project-process-step" key={study.name}>
+              <div className="project-process-copy">
+                <h3>{study.name}</h3>
+                <p>{study.method}</p>
+              </div>
+              {image && <ProjectFigure image={image} sizes="(min-width: 1200px) 534px, (min-width: 900px) 44.5vw, (min-width: 667px) 94vw, calc(100vw - 40px)"/>}
+            </section>;
+          })}
+        </div>
+      </section>
+    </ProjectMore>
   </div>;
 }
