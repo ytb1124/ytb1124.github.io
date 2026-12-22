@@ -20,9 +20,6 @@ export function ProfileExperience({ locale, expandAll, collapseAll }: {
           {experience.education.map(([, degree, period]) => <li key={degree}>{degree} <span>· {period}</span></li>)}
         </ul>
         <p>{copy.admission}</p>
-        <p className="profile-chapter-links">
-          <a href={site.socials.cv} target="_blank" rel="noopener noreferrer">{ko ? 'CV 보기 (PDF)' : 'View CV (PDF)'} ↗</a>
-        </p>
       </>,
     },
     {

@@ -6,6 +6,7 @@ export type ProfileChapter = {
   id: string;
   title: string;
   period?: string;
+  note?: ReactNode;
   content: ReactNode;
 };
 
@@ -47,6 +48,7 @@ export function ProfileChapters({ id, title, chapters, expandAll, collapseAll }:
                 <h3>
                   <button type="button" aria-expanded={isOpen} aria-controls={detailId} onClick={() => toggle(chapter.id)}>
                     <span className="profile-chapter-title">{chapter.title}</span>
+                    {chapter.note && <span className="profile-chapter-note">{chapter.note}</span>}
                     <span className="profile-chapter-icon" aria-hidden="true" />
                   </button>
                 </h3>

@@ -6,6 +6,10 @@
   "routes": [
     { "pattern": "admin-api.taebin.link", "custom_domain": true }
   ],
+  // Notices go to the owner's hub over a binding, so there is no token or URL.
+  "services": [
+    { "binding": "HUB", "service": "hub", "entrypoint": "Notify" }
+  ],
   "kv_namespaces": [
     { "binding": "AUTH_RATE_LIMIT", "id": "ac5856fc13a84423b4dc4be0ef02ad70" }
   ],

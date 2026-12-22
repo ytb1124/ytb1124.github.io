@@ -9,7 +9,9 @@ function isPortfolioPath(path: unknown): path is string {
     path.startsWith('/') && !path.startsWith('//') && !/[?#]/.test(path) && !/^\/admin(?:\/|$)/.test(path);
 }
 
-export async function recordPortfolioEvent(request: Request, db: D1Database) {
+export type PortfolioNotice = { id: string; title: string; body: string };
+
+export async function recordPortfolioEvent(request: Request, db: D1Database, notify?: (notice: PortfolioNotice) => void) {
   const body = await request.text();
   if (body.length > 2_048) return false;
 
@@ -84,14 +86,18 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
     typeof target !== 'string' || target.length > 400
   ) return false;
 
+  // Who it was, in words the owner would recognise at a glance.
+  const from = [school || ref || entryPath, country, region].filter(Boolean).join(' · ');
+
   if (kind === 'visit' && number === 1 && path === entryPath) {
-    await insertVisit.run();
+    const inserted = await insertVisit.run();
+    if (inserted.meta.changes > 0) notify?.({ id: `visit-${key}`, title: '👀 포트폴리오 방문', body: from });
     return true;
   }
   if ((kind !== 'click' && kind !== 'page') || number < 2 || !label) return false;
 
   // Requests can arrive out of order or be retried while the visitor navigates.
-  await db.batch([
+  const [, action] = await db.batch([
     insertVisit,
     db.prepare(`
       INSERT INTO portfolio_actions (visit_id, number, kind, at, path, label, target, page_title)
@@ -100,6 +106,9 @@ export async function recordPortfolioEvent(request: Request, db: D1Database) {
       ON CONFLICT(visit_id, number) DO NOTHING
     `).bind(number, kind, eventAt, path, label, target, pageTitle, key, school, ref),
   ]);
+  if (action.meta.changes > 0) {
+    notify?.({ id: `action-${key}-${number}`, title: kind === 'click' ? '🔗 링크 클릭' : '📄 페이지 이동', body: `${label} · ${from}` });
+  }
   return true;
 }
 

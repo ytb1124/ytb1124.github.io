@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { PageShell, YoutubeEmbed } from '../components/site';
-import { ProfileDetails } from '../components/profile-details';
 import { ProfileExperience } from '../components/profile-experience';
 import { ProfilePodcastHeading } from '../components/profile-podcast-heading';
 import { ProfileTimeline, type TimelineChapter } from '../components/profile-timeline';
@@ -30,7 +29,9 @@ export default function ProfilePage({ locale = 'en' as const }: { locale?: 'en' 
         </div>
       </header>
 
-      <ProfileDetails>
+      <div className="profile-details">
+        <ProfileExperience locale={locale} expandAll={copy.expandAll} collapseAll={copy.collapseAll}/>
+
         <ProfileTimeline
           chapters={story.chapters as TimelineChapter[]}
           locale={locale}
@@ -38,9 +39,7 @@ export default function ProfilePage({ locale = 'en' as const }: { locale?: 'en' 
           expandAll={copy.expandAll}
           collapseAll={copy.collapseAll}
         />
-
-        <ProfileExperience locale={locale} expandAll={copy.expandAll} collapseAll={copy.collapseAll}/>
-      </ProfileDetails>
+      </div>
       {/* Show the chapters and episode notes when interactive controls are unavailable. */}
       <noscript><style>{'.profile-chapter-detail{grid-template-rows:1fr!important;opacity:1!important;visibility:visible!important}.life-story-all,.profile-chapter-icon,.profile-podcast-toggle{display:none!important}.profile-podcast-copy[hidden]{display:block!important}'}</style></noscript>
 

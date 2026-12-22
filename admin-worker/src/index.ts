@@ -1,4 +1,4 @@
-import { readPortfolioLinkClicks, readPortfolioVisits, recordPortfolioEvent } from './portfolio-visits';
+import { readPortfolioLinkClicks, readPortfolioVisits, recordPortfolioEvent, type PortfolioNotice } from './portfolio-visits';
 
 interface Env {
   ADMIN_USERNAME: string;
@@ -7,6 +7,8 @@ interface Env {
   GITHUB_TOKEN: string;
   AUTH_RATE_LIMIT: KVNamespace;
   PORTFOLIO_VISITS: D1Database;
+  // The owner's hub; only present where the service binding is configured.
+  HUB?: { portfolio(notice: PortfolioNotice): Promise<void> };
 }
 
 const REPOSITORY = 'ytb1124/ytb1124.github.io';
@@ -172,7 +174,7 @@ function clientIp(request: Request) {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders(request) });
     const origin = request.headers.get('Origin');
     if (origin && !ALLOWED_ORIGINS.has(origin)) return json(request, { error: 'Origin not allowed' }, 403);
@@ -184,7 +186,11 @@ export default {
 
       if (pathname === '/portfolio-event' && request.method === 'POST') {
         if (!origin) return json(request, { error: 'Origin required' }, 403);
-        const recorded = await recordPortfolioEvent(request, env.PORTFOLIO_VISITS);
+        // Real time, but never at the cost of recording the visit.
+        const notify = env.HUB
+          ? (notice: PortfolioNotice) => ctx.waitUntil(env.HUB!.portfolio(notice).catch(() => {}))
+          : undefined;
+        const recorded = await recordPortfolioEvent(request, env.PORTFOLIO_VISITS, notify);
         if (!recorded) return json(request, { error: 'Invalid event' }, 400);
         return new Response(null, { status: 204, headers: corsHeaders(request) });
       }

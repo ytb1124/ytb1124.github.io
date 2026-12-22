@@ -10,13 +10,14 @@ export type TimelineChapter = {
   title: Localized;
   subtitle?: Localized;
   summary: Localized;
+  emphasis?: boolean;
   paragraphs: Record<Locale, string[]>;
   images?: { src: string; width: number; height: number; alt: Localized; caption?: Localized }[];
   links?: { href: string; label: Localized }[];
 };
 
 /**
- * My Story: chapters start closed with their period and title.
+ * My Story: chapters start closed with their period, title and any emphasized fact.
  * Summaries and details stay in the HTML for reading without JavaScript.
  */
 export function ProfileTimeline({ chapters, locale, title, expandAll, collapseAll }: {
@@ -31,9 +32,15 @@ export function ProfileTimeline({ chapters, locale, title, expandAll, collapseAl
       id: chapter.id,
       title: chapter.title[locale],
       period: chapter.period[locale],
+      note: chapter.emphasis && <>
+        {chapter.subtitle && <span>{chapter.subtitle[locale]}</span>}
+        <span>{chapter.summary[locale]}</span>
+      </>,
       content: <>
-        {chapter.subtitle && <p>{chapter.subtitle[locale]}</p>}
-        <p>{chapter.summary[locale]}</p>
+        {!chapter.emphasis && <>
+          {chapter.subtitle && <p>{chapter.subtitle[locale]}</p>}
+          <p>{chapter.summary[locale]}</p>
+        </>}
         {chapter.paragraphs[locale].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         {chapter.images && chapter.images.length > 0 && <div className="profile-chapter-photos">
           {chapter.images.map(image => <figure key={image.src}>
