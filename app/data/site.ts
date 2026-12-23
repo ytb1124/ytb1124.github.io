@@ -42,8 +42,6 @@ export type Project = {
   repository?: string;
   sources?: { label: string; href: string }[];
   ongoing?: boolean;
-  /** One-line outcome under the project on the home page. */
-  homeResult?: Record<Locale, string>;
   highlights?: Record<Locale, string[]>;
   shortTitle?: Record<Locale, string>;
   progress?: { label: Record<Locale, string>; state: 'done' | 'in-progress' | 'planned'; detail: Record<Locale, string> }[];

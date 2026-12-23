@@ -45,11 +45,6 @@ export function ProfileExperience({ locale, expandAll, collapseAll }: {
       content: <>
         <ul className="profile-experience-items">
           <li><strong>{copy.churchRole}</strong><p>{copy.churchDescription}</p></li>
-          <li>
-            <strong>{copy.listeningRole}</strong>
-            <p>{copy.listeningDescription} <a className="text-link" href="https://doi.org/10.1038/s44384-026-00059-4"
-              target="_blank" rel="noopener noreferrer">{ko ? '관련 논문 ↗' : 'Related paper ↗'}</a></p>
-          </li>
           <li><strong>{copy.tutorRole}</strong><p>{copy.tutorDescription}</p></li>
           <li><strong>{copy.militaryRole}</strong><p>{copy.militaryDescription}</p></li>
         </ul>

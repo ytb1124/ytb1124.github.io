@@ -74,7 +74,7 @@ export function ProjectDetail({project,locale,software=false}:{project:Project;l
         : <a key={resource.href} href={resource.href} className={className}
           {...(!resource.localized ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{label}</a>;
     }),
-    ...(project.repository && !isSoundManna ? [<a href={project.repository} key="code" target="_blank" rel="noopener noreferrer">{ko ? '코드 보기 ↗' : 'View code ↗'}</a>] : []),
+    ...(project.repository && !isSoundManna ? [<a href={project.repository} key="code" target="_blank" rel="noopener noreferrer">{isRendererStudy ? (ko ? '웹사이트 저장소 ↗' : 'Website repository ↗') : (ko ? '코드 보기 ↗' : 'View code ↗')}</a>] : []),
   ];
   const videoTitle = isPassaggio ? (ko ? 'Passaggio 튜토리얼' : 'Passaggio tutorial') : ko ? '시연 영상' : hasProcessNotes ? 'Project video' : 'Demo';
   const leadMedia = (hasVideo || featuredImages.length > 0) ? <>

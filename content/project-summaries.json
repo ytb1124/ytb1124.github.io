@@ -192,14 +192,14 @@
   "room-correction-listening-study": {
     "en": {
       "question": "We compared the sound at four seats in Jiseong Concert Hall with a reference from the small hall of the Konzerthaus Berlin.",
-      "situation": "When a sound with a Berlin hall’s acoustics plays in Jiseong Hall, Jiseong adds its own reflections. The existing correction method is tuned at one reference seat. Nobody had tested how it sounds at seats farther away.",
+      "situation": "When a sound with a Berlin hall’s acoustics plays in Jiseong Hall, Jiseong adds its own reflections. The existing correction method is tuned at one reference seat. It was unclear whether it would also help at seats farther away.",
       "task": "I wanted to know whether a correction tuned at the center seat also helps at other seats. I predicted its effect at each seat from the early-to-late energy ratio (C20).",
       "action": "We measured 12 seats and played four of them over headphones, with and without the correction. Participants rated how close each one sounded to the target, the Small Hall of the Konzerthaus Berlin.",
       "result": "The three seats away from the center ranked in the order we predicted. We had expected all three to move closer to the target hall, but average ratings rose at one and fell at two. Ratings also rose at the center seat, where the correction was tuned."
     },
     "ko": {
       "question": "지성관 콘서트홀 네 좌석의 재생음을 베를린 콘체르트하우스 소공연장의 기준음과 비교했습니다.",
-      "situation": "베를린 공연장의 울림을 입힌 소리를 지성홀에서 틀면 지성홀의 반사음이 섞입니다. 기존 보정 방법은 기준 좌석 한 곳에 맞춥니다. 멀리 떨어진 좌석에서 어떻게 들리는지는 확인된 적이 없었습니다.",
+      "situation": "베를린 공연장의 울림을 입힌 소리를 지성홀에서 틀면 지성홀의 반사음이 섞입니다. 기존 보정 방법은 기준 좌석 한 곳에 맞춥니다. 멀리 떨어진 좌석에서도 효과가 있는지는 불분명했습니다.",
       "task": "중앙 좌석에 맞춘 보정이 다른 좌석에서도 효과가 있는지 알아보고자 했습니다. 초기 에너지와 후기 에너지의 비(C20)로 좌석별 효과를 미리 예측했습니다.",
       "action": "객석 12곳을 측정하고, 그중 네 좌석의 보정 전후 소리를 헤드폰으로 들려줬습니다. 참가자는 각 소리가 목표 홀인 베를린 콘체르트하우스 소공연장과 얼마나 비슷한지 점수를 매겼습니다.",
       "result": "중앙을 뺀 세 좌석의 효과 순위는 예측과 같았습니다. 하지만 세 좌석 모두 목표 홀에 가까워진다는 예측과 달리, 평균 점수는 한 곳에서만 오르고 두 곳에서는 내려갔습니다. 보정 기준인 중앙 좌석의 점수는 올랐습니다."

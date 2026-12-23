@@ -187,8 +187,8 @@
     },
     {
       "number": "02.",
-      "title": "Adaptive Expression",
-      "koreanTitle": "적응형 표현",
+      "title": "Personalized Expression",
+      "koreanTitle": "연주자 맞춤 표현",
       "question": "How can we express our individuality?",
       "koreanQuestion": "각자의 개성을 어떻게 표현할 수 있을까?",
       "projectSlugs": [
@@ -280,7 +280,7 @@
         "progressionTitle": "How my questions have grown",
         "stages": [
           "Immersive Audio",
-          "Adaptive Expression",
+          "Personalized Expression",
           "Musical Participation"
         ]
       },
@@ -341,9 +341,7 @@
         "tutorDescription": "Teach Korean online in English to international learners.",
         "militaryRole": "Republic of Korea Army · 2021–2022",
         "militaryDescription": "Service at the Blue House / Presidential Security Service; discharged as Sergeant.",
-        "admission": "Admitted at 16 as the top-ranked early applicant in Audio Production (March 2020).",
-        "listeningRole": "Research participant · KAIST AIRIS Lab · 2025",
-        "listeningDescription": "Took part as a listener in a binaural playback preference experiment."
+        "admission": "Admitted at 16 as the top-ranked early applicant in Audio Production (March 2020)."
       },
       "contact": {
         "eyebrow": "LET’S TALK ABOUT SOUND & MUSIC",
@@ -379,7 +377,7 @@
         "progressionTitle": "질문은 이렇게 이어졌습니다",
         "stages": [
           "이머시브 오디오",
-          "적응형 표현",
+          "연주자 맞춤 표현",
           "음악적 참여"
         ]
       },
@@ -440,9 +438,7 @@
         "tutorDescription": "해외 학습자에게 영어로 한국어를 가르칩니다.",
         "militaryRole": "대한민국 육군 · 2021–2022",
         "militaryDescription": "청와대·대통령경호처 복무, 병장 전역",
-        "admission": "2020년 3월, 열여섯 살에 음향제작과 수시 전형 수석으로 입학했습니다.",
-        "listeningRole": "청취 실험 참여 · KAIST AIRIS Lab · 2025",
-        "listeningDescription": "바이노럴 재생 선호도 실험에 청취자로 참여했습니다."
+        "admission": "2020년 3월, 열여섯 살에 음향제작과 수시 전형 수석으로 입학했습니다."
       },
       "contact": {
         "eyebrow": "음향과 음악에 관해 이야기해요",

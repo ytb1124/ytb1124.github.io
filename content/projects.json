@@ -1,10 +1,6 @@
 [
   {
     "slug": "corrective-impulse-response",
-    "homeResult": {
-      "en": "With the filters applied to the recordings, early decay time at 500 Hz got longer on five of six paths.",
-      "ko": "녹음에 필터를 적용하자 여섯 경로 중 다섯 경로에서 500 Hz 초기 감쇠 시간이 길어졌습니다."
-    },
     "year": "2025",
     "category": "Acoustics system",
     "title": "Compensation Filter for Live Venues",
@@ -136,10 +132,6 @@
   },
   {
     "slug": "room-correction-listening-study",
-    "homeResult": {
-      "en": "The predicted order of three seats was right, but ratings fell at two seats we expected to improve.",
-      "ko": "세 좌석의 효과 순위는 예측과 같았지만, 좋아질 것으로 본 두 좌석의 점수는 내려갔습니다."
-    },
     "year": "2026",
     "category": "Spatial audio research",
     "title": "Predicting Room Correction Across Listening Positions",
@@ -215,13 +207,13 @@
     },
     "highlights": {
       "en": [
-        "The existing method tunes the correction at one seat. Nobody had tested how it sounds farther away.",
+        "The existing method tunes the correction at one seat. It was unclear whether it would also help farther away.",
         "I predicted the effect at each seat from the early-to-late energy ratio (C20).",
         "We measured 12 seats and tested four over headphones with the same center-seat correction.",
         "The three seats away from the center ranked as predicted, but ratings rose at only one of them."
       ],
       "ko": [
-        "기존 방법은 한 좌석에 맞춰 보정합니다. 멀리 떨어진 좌석에서 어떻게 들리는지는 확인된 적이 없었습니다.",
+        "기존 방법은 한 좌석에 맞춰 보정합니다. 멀리 떨어진 좌석에서도 효과가 있는지는 불분명했습니다.",
         "초기 에너지와 후기 에너지의 비(C20)로 좌석별 효과를 예측했습니다.",
         "객석 12곳을 측정하고, 중앙에 맞춘 보정을 네 좌석에서 헤드폰으로 평가했습니다.",
         "중앙을 뺀 세 좌석의 순위는 예측과 같았지만, 점수가 오른 곳은 한 곳뿐이었습니다."
@@ -392,10 +384,6 @@
   },
   {
     "slug": "electronic-drums",
-    "homeResult": {
-      "en": "The drummer said it was easier to play with the dynamics they wanted.",
-      "ko": "드러머는 원하는 셈여림을 표현하기 쉬워졌다고 했습니다."
-    },
     "year": "2025",
     "category": "Instrument",
     "title": "Personalized Electronic Drums",
@@ -676,10 +664,6 @@
   },
   {
     "slug": "sound-manna",
-    "homeResult": {
-      "en": "The prototype gives each listener a personal report. We have not tested it with implant users yet.",
-      "ko": "개인별 청취 리포트를 보여주는 프로토타입을 만들었습니다. 인공와우 사용자 평가는 아직 하지 않았습니다."
-    },
     "year": "2026",
     "category": "Music accessibility",
     "title": "Sound Manna (Music App for CI Users)",
