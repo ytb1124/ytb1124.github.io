@@ -1,5 +1,6 @@
 import goLinks from '../../content/go-links.json';
-import { isSchool, isVisitSource, portfolioRef, visitSourceFromRef, PORTFOLIO_ACTIVE_VIEW_LIMIT_MS, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type PageEngagement, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { visitAutomation } from './visit-automation';
+import { isSchool, isVisitSource, portfolioRef, referrerSite, visitSourceFromRef, PORTFOLIO_ACTIVE_VIEW_LIMIT_MS, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type PageEngagement, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -50,10 +51,17 @@ export async function recordPortfolioEvent(request: Request, db: D1Database, not
   const country = typeof edgeCountry === 'string' && /^[A-Z]{2}$/.test(edgeCountry) && edgeCountry !== 'XX'
     ? edgeCountry : null;
   const region = typeof edgeRegion === 'string' ? edgeRegion.trim().slice(0, 80) || null : null;
+  const edgeNetwork = request.cf?.asOrganization;
+  const network = typeof edgeNetwork === 'string' ? edgeNetwork.trim().slice(0, 120) || null : null;
+  const automation = visitAutomation(request.headers.get('User-Agent'), network, at);
+  // Where a visitor came from is extra detail, so a malformed value never rejects the event.
+  const fromSite = referrerSite(event.referrerSite);
+  const fromPage = isPortfolioPath(event.referrerPage) ? event.referrerPage : null;
   const insertVisit = db.prepare(`
-    INSERT INTO portfolio_visits (visit_key, school, started_at, entry_path, ref, country, region)
-    VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
-  `).bind(key, school, start, entryPath, ref, country, region);
+    INSERT INTO portfolio_visits (visit_key, school, started_at, entry_path, ref, country, region,
+      referrer_site, referrer_page, network, automation)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(visit_key) DO NOTHING
+  `).bind(key, school, start, entryPath, ref, country, region, fromSite, fromPage, network, automation);
 
   if (kind === 'engagement') {
     const { viewKey, activeMs, scrollDepth } = event;
@@ -87,11 +95,15 @@ export async function recordPortfolioEvent(request: Request, db: D1Database, not
   ) return false;
 
   // Who it was, in words the owner would recognise at a glance.
-  const from = [school || ref || entryPath, country, region].filter(Boolean).join(' · ');
+  const from = [
+    school || ref || entryPath, fromSite, fromPage, country, region, network, automation === 'hosting' && '클라우드·VPN',
+  ].filter(Boolean).join(' · ');
+  // Crawlers stay in the history but do not interrupt the owner.
+  const announce = automation && automation !== 'hosting' ? undefined : notify;
 
   if (kind === 'visit' && number === 1 && path === entryPath) {
     const inserted = await insertVisit.run();
-    if (inserted.meta.changes > 0) notify?.({ id: `visit-${key}`, title: '👀 포트폴리오 방문', body: from });
+    if (inserted.meta.changes > 0) announce?.({ id: `visit-${key}`, title: '👀 포트폴리오 방문', body: from });
     return true;
   }
   if ((kind !== 'click' && kind !== 'page') || number < 2 || !label) return false;
@@ -107,7 +119,7 @@ export async function recordPortfolioEvent(request: Request, db: D1Database, not
     `).bind(number, kind, eventAt, path, label, target, pageTitle, key, school, ref),
   ]);
   if (action.meta.changes > 0) {
-    notify?.({ id: `action-${key}-${number}`, title: kind === 'click' ? '🔗 링크 클릭' : '📄 페이지 이동', body: `${label} · ${from}` });
+    announce?.({ id: `action-${key}-${number}`, title: kind === 'click' ? '🔗 링크 클릭' : '📄 페이지 이동', body: `${label} · ${from}` });
   }
   return true;
 }
@@ -129,7 +141,8 @@ export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise
     ? parts : [null, null, null];
   const { results } = await db.prepare(`
     SELECT a.visit_id AS visitId, a.number, a.at, a.path, a.label, a.target, a.page_title AS pageTitle,
-      NULLIF(v.school, '') AS school, v.country, v.region
+      NULLIF(v.school, '') AS school, v.country, v.region,
+      v.referrer_site AS referrerSite, v.referrer_page AS referrerPage, v.network, v.automation
     FROM portfolio_actions a JOIN portfolio_visits v ON v.id = a.visit_id
     WHERE a.kind = 'click' AND a.at >= ?
       AND (? IS NULL OR v.school = ?)
@@ -203,7 +216,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   const history = db.prepare(`
     WITH recent AS (
       SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
-        COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref, country, region
+        COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref, country, region,
+        referrer_site AS referrerSite, referrer_page AS referrerPage, network, automation
       FROM portfolio_visits
       WHERE id < ? AND (? IS NULL OR school = ?)
         AND (started_at >= ? OR EXISTS (
@@ -235,8 +249,8 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   for (const row of results) {
     let visit = visits.get(row.id);
     if (!visit) {
-      const { id, school, startedAt, entryPath, ref, country, region } = row;
-      visit = { id, school, startedAt, entryPath, ref, country, region, actions: [] };
+      const { id, school, startedAt, entryPath, ref, country, region, referrerSite, referrerPage, network, automation } = row;
+      visit = { id, school, startedAt, entryPath, ref, country, region, referrerSite, referrerPage, network, automation, actions: [] };
       visits.set(row.id, visit);
     }
     if (row.number !== null) {

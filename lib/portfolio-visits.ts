@@ -30,6 +30,21 @@ export function portfolioRef(value: unknown) {
   return typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value) ? value : null;
 }
 
+/** Splits a referrer into another site's host or a page of this site. Query strings are dropped. */
+export function visitReferrer(referrer: string, origin: string): { site: string | null; page: string | null } {
+  try {
+    const url = new URL(referrer);
+    if (url.origin === origin) return { site: null, page: url.pathname };
+    return { site: referrerSite(url.hostname), page: null };
+  } catch {
+    return { site: null, page: null };
+  }
+}
+
+export function referrerSite(value: unknown) {
+  return typeof value === 'string' && value.length <= 120 && /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value) ? value.toLowerCase() : null;
+}
+
 export function visitSourceFromRef(ref: string | null): VisitSource | null {
   if (!ref) return null;
   const tag = ref.toLowerCase();
@@ -54,7 +69,14 @@ export type PageEngagement = {
   scrollDepth: number;
 };
 
-export type Visit = {
+export type VisitOrigin = {
+  referrerSite: string | null;
+  referrerPage: string | null;
+  network: string | null;
+  automation: string | null;
+};
+
+export type Visit = VisitOrigin & {
   id: number;
   school: VisitSource | null;
   ref: string | null;
@@ -88,6 +110,6 @@ export type VisitPage = {
 };
 
 export type LinkClick = Pick<VisitAction, 'number' | 'at' | 'path' | 'label' | 'target' | 'pageTitle'> &
-  Pick<Visit, 'school' | 'country' | 'region'> & { visitId: number };
+  Pick<Visit, 'school' | 'country' | 'region' | keyof VisitOrigin> & { visitId: number };
 
 export type LinkClickPage = { clicks: LinkClick[]; nextCursor: string | null };

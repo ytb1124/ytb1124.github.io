@@ -48,7 +48,7 @@ School links and portfolio pages opened with a `?ref=` tag start an anonymous, t
 
 The visit tables are managed by the admin Worker's D1 migrations. Apply new migrations before deploying changes to that Worker.
 
-For new visits, the Worker records Cloudflare's estimated country and first-level region when available. The visit history shows these estimates and stores no raw IP addresses.
+For new visits, the Worker records Cloudflare's estimated country and first-level region when available. The visit history shows these estimates and stores no raw IP addresses. It also stores the network name (such as a carrier or university), the external site or portfolio page the visitor came from when the browser reports it, and whether the visit looks automated. `admin-worker/src/visit-automation.ts` holds the bot rules. Visits that look like bots stay in the history and send no live notice. Cloud and VPN networks are only marked, because people use them too.
 
 ## Permanent CV links
 
@@ -56,4 +56,4 @@ CV links use `https://taebin.link/go/<slug>` with or without a trailing slash. E
 
 Same-site file destinations, including `/reports/*.pdf`, must exist at their exact paths in `dist/client`. The build fails with the slug and expected file path if a destination is missing.
 
-The redirect pages record CV clicks in **방문 기록**. An optional `?ref=umich` or other school tag assigns the click to that school. The redirect opens the configured destination as written. To register any additional slug for analytics, deploy the admin Worker after adding it to the same destination file.
+Report buttons on the site use the same addresses, so a click is not proof that someone read the CV. The redirect pages record clicks in **방문 기록**. An optional `?ref=umich` or other school tag assigns the click to that school. The redirect opens the configured destination as written. To register any additional slug for analytics, deploy the admin Worker after adding it to the same destination file.

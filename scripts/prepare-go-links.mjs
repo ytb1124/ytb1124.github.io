@@ -39,8 +39,12 @@ function openGoLink({ path, label, target }) {
   };
   const timer = setTimeout(leave, 200);
   try {
-    const tag = new URLSearchParams(location.search).get('ref');
+    const query = new URLSearchParams(location.search);
+    const tag = query.get('ref');
     const ref = /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(tag ?? '') ? tag : null;
+    // The Worker validates both values. Only the host or this site's path is sent.
+    const from = document.referrer ? new URL(document.referrer) : null;
+    const internal = from?.origin === location.origin;
     const at = Date.now();
     void fetch('https://admin-api.taebin.link/portfolio-event', {
       method: 'POST',
@@ -50,6 +54,8 @@ function openGoLink({ path, label, target }) {
       body: JSON.stringify({
         key: crypto.randomUUID(), entryPath: path, ref, startedAt: at, at,
         kind: 'click', number: 2, path, label, target,
+        referrerSite: internal || !from ? query.get('via') : from.hostname,
+        referrerPage: internal ? from.pathname : query.get('page'),
       }),
     }).then(leave, leave);
   } catch {
@@ -78,7 +84,7 @@ for (const [slug, target] of Object.entries(links)) {
   }
 
   const href = escapeAttribute(target);
-  const settings = JSON.stringify({ path: `/go/${slug}`, label: `CV · ${slug.replaceAll('-', ' ')}`, target })
+  const settings = JSON.stringify({ path: `/go/${slug}`, label: slug.replaceAll('-', ' '), target })
     .replaceAll('<', '\\u003c');
   const html = `<!doctype html>
 <html lang="en">

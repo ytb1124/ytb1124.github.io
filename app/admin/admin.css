@@ -78,6 +78,7 @@ button { cursor: pointer; }
 .admin-visit-kind { display: inline-block; vertical-align: baseline; margin: 0 0 4px 8px; padding: 3px 7px; border-radius: 6px; font-size: .8125rem; white-space: nowrap; }
 .admin-visit-kind[data-kind="site"] { color: #d8e8d7; background: #243629; }
 .admin-visit-kind[data-kind="cv"] { color: #d0e5fb; background: #23354b; }
+.admin-visit-kind[data-kind="bot"] { color: #f3dcb8; background: #46351c; }
 .admin-visit-card ol { list-style: none; padding: 0; margin: 16px 0 0; }
 .admin-visit-card ol > li { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid #303030; }
 .admin-visit-card :is(time, small) { color: #b7b7b7; }

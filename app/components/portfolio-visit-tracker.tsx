@@ -3,16 +3,18 @@
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import goLinks from '../../content/go-links.json';
-import { isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
+import { isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitReferrer, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
 import { observePageEngagement } from './portfolio-page-engagement';
 
 const storageKey = 'taebin-school-visit';
+const landingKey = 'taebin-landing-site';
 const idleTime = 30 * 60 * 1000;
 
 type Session = {
   key: string;
   entryPath: string;
   ref: string | null;
+  referrerSite?: string | null;
   startedAt: number;
   lastAt: number;
   number: number;
@@ -28,6 +30,17 @@ function readVisit() {
   } catch {
     return null;
   }
+}
+
+/** The other site that led to this tab, kept because later pages no longer know it. */
+function landingSite() {
+  const { site } = visitReferrer(document.referrer, location.origin);
+  try {
+    const saved = sessionStorage.getItem(landingKey);
+    if (saved !== null) return saved || null;
+    sessionStorage.setItem(landingKey, site ?? '');
+  } catch { /* The current page's referrer is still usable. */ }
+  return site;
 }
 
 function cleanLabel(label: string) {
@@ -57,9 +70,9 @@ function sendVisit(session: Session, kind: 'visit' | 'page' | 'click', path: str
     sessionStorage.setItem(storageKey, JSON.stringify(session));
   } catch { /* The in-memory session still works on the current page. */ }
 
-  const { key, entryPath, ref, startedAt, number } = session;
+  const { key, entryPath, ref, referrerSite, startedAt, number } = session;
   postPortfolioEvent({
-    key, entryPath, ref, startedAt, number, at, kind, path,
+    key, entryPath, ref, referrerSite, startedAt, number, at, kind, path,
     label: cleanLabel(label), target: target.slice(0, 400), pageTitle: title,
   });
 }
@@ -78,6 +91,18 @@ function useLinkForNavigation(link: HTMLAnchorElement, url: URL) {
   window.setTimeout(() => {
     if (link.href === url.href && original !== null) link.setAttribute('href', original);
   }, 0);
+}
+
+// Without a visit to attach to, the redirect page records the click on its own.
+// Tell it which page the link was on and which site led here. The links use
+// noreferrer, so the browser does not pass this along.
+function prepareUntrackedLink(link: HTMLAnchorElement) {
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || !url.pathname.startsWith('/go/')) return;
+  url.searchParams.set('page', location.pathname);
+  const site = landingSite();
+  if (site) url.searchParams.set('via', site);
+  useLinkForNavigation(link, url);
 }
 
 function prepareTrackedLink(link: HTMLAnchorElement, event: MouseEvent, visit: Session) {
@@ -112,19 +137,20 @@ export function PortfolioVisitTracker() {
     const path = (pathname || location.pathname).replace(/\/+$/, '') || '/';
     if (path === '/admin' || path.startsWith('/admin/')) return;
 
+    const referrerSite = landingSite();
     const ref = portfolioRef(new URLSearchParams(location.search).get('ref'));
     const isEntryPath = isVisitSource(path.slice(1));
     const pageKey = ref ? `${path}?ref=${ref}` : path;
     let measuredVisitKey: string | undefined;
     let stopMeasuring: (() => void) | undefined;
 
-    function measureVisit({ key, entryPath, ref, startedAt }: Session) {
+    function measureVisit({ key, entryPath, ref, referrerSite, startedAt }: Session) {
       if (measuredVisitKey === key) return;
       stopMeasuring?.();
       measuredVisitKey = key;
       const title = pageTitle();
       stopMeasuring = observePageEngagement(snapshot => postPortfolioEvent({
-        key, entryPath, ref, startedAt, at: Date.now(), path,
+        key, entryPath, ref, referrerSite, startedAt, at: Date.now(), path,
         kind: 'engagement', pageTitle: title, ...snapshot,
       }));
     }
@@ -140,7 +166,7 @@ export function PortfolioVisitTracker() {
         return active;
       }
       if (!isEntryPath && !ref) return null;
-      const session = { key: crypto.randomUUID(), entryPath: path, ref, startedAt: now, lastAt: now, number: 0 };
+      const session = { key: crypto.randomUUID(), entryPath: path, ref, referrerSite, startedAt: now, lastAt: now, number: 0 };
       visitRef.current = session;
       if (isEntryPath) lastPage.current = pageKey;
       sendVisit(session, 'visit', path);
@@ -169,7 +195,10 @@ export function PortfolioVisitTracker() {
         linkText.replace(/\s*[↗→↑↓]+\s*$/, '').trim() || control.querySelector('img')?.alt || target;
       if (!label) return;
       const visit = openVisit();
-      if (!visit) return;
+      if (!visit) {
+        if (control instanceof HTMLAnchorElement) prepareUntrackedLink(control);
+        return;
+      }
       measureVisit(visit);
       const title = pageTitle();
       const heading = control.closest<HTMLElement>('article')?.querySelector<HTMLElement>('h1, h2, h3')?.innerText.trim();

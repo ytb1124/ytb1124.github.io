@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { PORTFOLIO_API, visitSourceName, type LinkClick, type LinkClickPage } from '../../lib/portfolio-visits';
-import { visitLocation } from './visit-location';
+import { visitAutomationLabel, visitLocation, visitOrigin } from './visit-location';
 import { ActivityDetails, activityLabel } from './visit-activity';
 
 const day = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric' });
@@ -52,13 +52,17 @@ function ClickTable({ school, order }: { school: string; order: 'asc' | 'desc' }
         {page.clicks.map(click => {
           const timestamp = new Date(click.at).toISOString();
           const location = visitLocation(click.country, click.region);
+          const origin = visitOrigin(click);
+          const automation = visitAutomationLabel(click.automation);
           return <tr key={`${click.visitId}.${click.number}`}>
             <td><time dateTime={timestamp}>{day.format(click.at)}</time></td>
             <td><time dateTime={timestamp}>{time.format(click.at)}</time></td>
             <td>{activityLabel(click)}<ActivityDetails activity={click} /></td>
             <td>
               <span className={click.school ? undefined : 'admin-click-muted'}>{click.school ? visitSourceName(click.school) : '미상'}</span>
+              {automation && <span className="admin-visit-kind" data-kind="bot">{automation}</span>}
               {location && <small>{location}</small>}
+              {origin && <small>{origin}</small>}
             </td>
           </tr>;
         })}

@@ -23,7 +23,7 @@ function reportLink(path: string) {
 }
 
 export function activityLabel({ label, path, target }: Activity) {
-  return (reportLink(path) ?? reportLink(target))?.title ?? label;
+  return (reportLink(path) ?? reportLink(target))?.title ?? label.replace(/^CV · /, '');
 }
 
 export function pageLanguage(path: string) {
