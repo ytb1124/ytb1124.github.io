@@ -35,6 +35,8 @@ button { cursor: pointer; }
 .admin-visit-toolbar h2 { margin: 0; }
 .admin-visit-notice > div { flex-shrink: 0; }
 .admin-visit-settings { color: #c4c4c4; margin: 12px 0 22px; }
+.admin-visit-exclusion { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.admin-visit-exclusion input { width: 18px; height: 18px; margin: 0; accent-color: #f1eee6; }
 .admin-visit-views, .admin-click-pages { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
 .admin-visit-views [aria-pressed="true"] { color: #111; background: #f1eee6; }
 .admin-click-sort { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 8px; color: #b7b7b7; font-size: .875rem; }

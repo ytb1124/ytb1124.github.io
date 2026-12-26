@@ -59,7 +59,7 @@ function ClickTable({ school, order }: { school: string; order: 'asc' | 'desc' }
             <td><time dateTime={timestamp}>{time.format(click.at)}</time></td>
             <td>{activityLabel(click)}<ActivityDetails activity={click} /></td>
             <td>
-              <span className={click.school ? undefined : 'admin-click-muted'}>{click.school ? visitSourceName(click.school) : '미상'}</span>
+              <span className={click.school ? undefined : 'admin-click-muted'}>{click.school ? visitSourceName(click.school) : '일반·미상'}</span>
               {automation && <span className="admin-visit-kind" data-kind="bot">{automation}</span>}
               {location && <small>{location}</small>}
               {origin && <small>{origin}</small>}

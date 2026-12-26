@@ -39,6 +39,10 @@ function openGoLink({ path, label, target }) {
   };
   const timer = setTimeout(leave, 200);
   try {
+    // The owner's own browsers, set in /admin. Same key as VISIT_EXCLUSION_KEY.
+    if (localStorage.getItem('taebin-exclude-visits') === 'on') return leave();
+  } catch { /* Storage can be blocked. Record the click as usual. */ }
+  try {
     const query = new URLSearchParams(location.search);
     const tag = query.get('ref');
     const ref = /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(tag ?? '') ? tag : null;

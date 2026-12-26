@@ -44,7 +44,11 @@ The private editing screen is available at `/admin`. Public content is stored as
 
 `/michigan`, `/mcgill`, `/mit`, `/sfu`, and `/georgiatech` all render the main homepage component at their own URLs. Each page points its canonical URL to the homepage. To add a school address, add one entry with a `slug` and display `name` to the array in `content/school-links.json`. The next GitHub Pages deployment generates the address, and the admin Worker needs a deployment to accept visits for the new slug.
 
-School links and portfolio pages opened with a `?ref=` tag start an anonymous, tab-scoped visit. The admin shows the tag and entry path alongside the visit. School slugs and any optional `refs` aliases in the same school list are grouped under their school. For example, `/projects/sound-manna?ref=umich` is grouped under Michigan. The site records link and button clicks and subsequent page views on the portfolio in the same tab. Attribution expires after 30 minutes without activity. Visit history is available under **방문 기록** in `/admin` and uses Seoul time. While the signed-in admin page is open, new visits show a banner and can also trigger browser notifications after permission is granted.
+Every portfolio page starts an anonymous, tab-scoped visit. Visits without a school link, share link or `?ref=` tag are listed as **일반 방문** and send no notice unless the visitor opens a `/go/` report link. The admin shows the tag and entry path alongside the visit. School slugs and any optional `refs` aliases in the same school list are grouped under their school. For example, `/projects/sound-manna?ref=umich` is grouped under Michigan. The site records link and button clicks and subsequent page views on the portfolio in the same tab. Attribution expires after 30 minutes without activity. Visit history is available under **방문 기록** in `/admin` and uses Seoul time. While the signed-in admin page is open, new tagged visits and direct `/go/` clicks show a banner and can also trigger browser notifications after permission is granted.
+
+Opening `/admin` while signed in leaves that browser out of the history. The checkbox in **방문 기록** turns this on or off per browser. Clearing site data resets it until the next admin visit.
+
+Admin logins last 30 days and renew each time the admin page is opened.
 
 The visit tables are managed by the admin Worker's D1 migrations. Apply new migrations before deploying changes to that Worker.
 

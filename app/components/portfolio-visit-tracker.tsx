@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import goLinks from '../../content/go-links.json';
-import { isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitReferrer, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
+import { isExcludedBrowser, isSchool, isPortfolioShare, isVisitSource, portfolioRef, visitReferrer, visitSourceFromRef, PORTFOLIO_API } from '../../lib/portfolio-visits';
 import { observePageEngagement } from './portfolio-page-engagement';
 
 const storageKey = 'taebin-school-visit';
@@ -93,23 +93,11 @@ function useLinkForNavigation(link: HTMLAnchorElement, url: URL) {
   }, 0);
 }
 
-// Without a visit to attach to, the redirect page records the click on its own.
-// Tell it which page the link was on and which site led here. The links use
-// noreferrer, so the browser does not pass this along.
-function prepareUntrackedLink(link: HTMLAnchorElement) {
-  const url = new URL(link.href);
-  if (url.origin !== location.origin || !url.pathname.startsWith('/go/')) return;
-  url.searchParams.set('page', location.pathname);
-  const site = landingSite();
-  if (site) url.searchParams.set('via', site);
-  useLinkForNavigation(link, url);
-}
-
 function prepareTrackedLink(link: HTMLAnchorElement, event: MouseEvent, visit: Session) {
   const url = new URL(link.href);
   if (url.origin !== location.origin || link.hasAttribute('download') || url.searchParams.has('ref')) return;
 
-  // A portfolio click is already recorded in this visit. Standalone CV links
+  // A portfolio click is already recorded in this visit. Links opened from a CV
   // still go through the static redirect and record their own click.
   const slug = url.pathname.replace(/^\/go\/|\/$/g, '');
   if (url.pathname.startsWith('/go/') && Object.hasOwn(goLinks, slug)) {
@@ -135,7 +123,7 @@ export function PortfolioVisitTracker() {
 
   useEffect(() => {
     const path = (pathname || location.pathname).replace(/\/+$/, '') || '/';
-    if (path === '/admin' || path.startsWith('/admin/')) return;
+    if (path === '/admin' || path.startsWith('/admin/') || isExcludedBrowser()) return;
 
     const referrerSite = landingSite();
     const ref = portfolioRef(new URLSearchParams(location.search).get('ref'));
@@ -165,7 +153,6 @@ export function PortfolioVisitTracker() {
         visitRef.current = active;
         return active;
       }
-      if (!isEntryPath && !ref) return null;
       const session = { key: crypto.randomUUID(), entryPath: path, ref, referrerSite, startedAt: now, lastAt: now, number: 0 };
       visitRef.current = session;
       if (isEntryPath) lastPage.current = pageKey;
@@ -176,7 +163,6 @@ export function PortfolioVisitTracker() {
     function recordPage() {
       if (document.visibilityState !== 'visible' || lastPage.current === pageKey) return;
       const visit = openVisit();
-      if (!visit) return;
       measureVisit(visit);
       if (lastPage.current === pageKey) return;
       if (!isEntryPath) {
@@ -195,10 +181,6 @@ export function PortfolioVisitTracker() {
         linkText.replace(/\s*[↗→↑↓]+\s*$/, '').trim() || control.querySelector('img')?.alt || target;
       if (!label) return;
       const visit = openVisit();
-      if (!visit) {
-        if (control instanceof HTMLAnchorElement) prepareUntrackedLink(control);
-        return;
-      }
       measureVisit(visit);
       const title = pageTitle();
       const heading = control.closest<HTMLElement>('article')?.querySelector<HTMLElement>('h1, h2, h3')?.innerText.trim();

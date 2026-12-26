@@ -58,10 +58,13 @@ async function hmac(value: string, secret: string) {
   return base64Url(new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(value))));
 }
 
-async function createSession(env: Env) {
-  const csrf = base64Url(crypto.getRandomValues(new Uint8Array(24)));
-  const payload = base64Url(encoder.encode(JSON.stringify({ sub: env.ADMIN_USERNAME, exp: Date.now() + 12 * 60 * 60 * 1000, csrf })));
-  return { token: `${payload}.${await hmac(payload, env.SESSION_SECRET)}`, csrf };
+// Counted from the last time the admin page was opened. See GET /session.
+const SESSION_SECONDS = 30 * 24 * 60 * 60;
+
+async function createSession(env: Env, csrf = base64Url(crypto.getRandomValues(new Uint8Array(24)))) {
+  const payload = base64Url(encoder.encode(JSON.stringify({ sub: env.ADMIN_USERNAME, exp: Date.now() + SESSION_SECONDS * 1000, csrf })));
+  const token = `${payload}.${await hmac(payload, env.SESSION_SECRET)}`;
+  return { csrf, cookie: `taebin_admin=${token}; Domain=taebin.link; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_SECONDS}` };
 }
 
 function cookieValue(request: Request, name: string) {
@@ -209,7 +212,7 @@ export default {
         await env.AUTH_RATE_LIMIT.delete(key);
         const session = await createSession(env);
         return json(request, { ok: true, csrf: session.csrf }, 200, {
-          'Set-Cookie': `taebin_admin=${session.token}; Domain=taebin.link; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=43200`,
+          'Set-Cookie': session.cookie,
         });
       }
 
@@ -219,7 +222,11 @@ export default {
 
       const session = await readSession(request, env);
       if (!session) return json(request, { error: '로그인이 필요합니다.' }, 401);
-      if (pathname === '/session' && request.method === 'GET') return json(request, { authenticated: true, csrf: session.csrf });
+      if (pathname === '/session' && request.method === 'GET') {
+        // Keep the CSRF value so other open admin tabs can still save.
+        const { csrf, cookie } = await createSession(env, session.csrf);
+        return json(request, { authenticated: true, csrf }, 200, { 'Set-Cookie': cookie });
+      }
       if (pathname === '/portfolio-visits' && request.method === 'GET') return json(request, await readPortfolioVisits(env.PORTFOLIO_VISITS, url));
       if (pathname === '/portfolio-clicks' && request.method === 'GET') return json(request, await readPortfolioLinkClicks(env.PORTFOLIO_VISITS, url));
       if (request.method !== 'GET' && request.headers.get('X-Admin-CSRF') !== session.csrf) return json(request, { error: '잘못된 요청입니다.' }, 403);

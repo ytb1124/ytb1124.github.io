@@ -41,7 +41,6 @@ export async function recordPortfolioEvent(request: Request, db: D1Database, not
   if (isGoEntry &&
     (kind !== 'click' || number !== 2 || path !== entryPath || !Object.hasOwn(goLinks, entryPath.slice(4)))
   ) return false;
-  if (!school && !ref && !isGoEntry) return false;
 
   const now = Date.now();
   const start = Math.min(now, Math.max(now - 86_400_000, startedAt));
@@ -98,8 +97,11 @@ export async function recordPortfolioEvent(request: Request, db: D1Database, not
   const from = [
     school || ref || entryPath, fromSite, fromPage, country, region, network, automation === 'hosting' && '클라우드·VPN',
   ].filter(Boolean).join(' · ');
-  // Crawlers stay in the history but do not interrupt the owner.
-  const announce = automation && automation !== 'hosting' ? undefined : notify;
+  // Crawlers stay in the history but do not interrupt the owner. Neither do
+  // visits without a tagged link, unless they open a report.
+  const isCrawler = automation && automation !== 'hosting';
+  const isQuiet = !school && !ref && !isGoEntry && !(kind === 'click' && target.startsWith('/go/'));
+  const announce = isCrawler || isQuiet ? undefined : notify;
 
   if (kind === 'visit' && number === 1 && path === entryPath) {
     const inserted = await insertVisit.run();

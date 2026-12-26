@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { PORTFOLIO_API, portfolioEntrySlugs, visitSourceName, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type PageEngagement, type VisitSource, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
+import { PORTFOLIO_API, portfolioEntrySlugs, visitSourceName, isGeneralVisit, VISIT_EXCLUSION_KEY, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type PageEngagement, type VisitSource, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitPage } from '../../lib/portfolio-visits';
 import { PortfolioClickTimeline } from './portfolio-click-timeline';
 import { visitAutomationLabel, visitLocation, visitOrigin } from './visit-location';
 import { ActivityDetails, activityLabel, pageLanguage } from './visit-activity';
 
 const sourceOptions = [
   ...portfolioEntrySlugs.map(key => ({ key, name: visitSourceName(key), school: key })),
-  { key: UNATTRIBUTED_SCHOOL_FILTER, name: '학교 미상', school: null },
+  { key: UNATTRIBUTED_SCHOOL_FILTER, name: '일반 방문·미상', school: null },
 ];
 const visibleLinkCount = 3;
 const views = [
@@ -28,7 +28,7 @@ const detailTime = new Intl.DateTimeFormat('ko-KR', {
 });
 
 function visitName(visit: Visit) {
-  return visit.school ? visitSourceName(visit.school) : '학교 미상';
+  return visit.school ? visitSourceName(visit.school) : isGeneralVisit(visit) ? '일반 방문' : '학교 미상';
 }
 
 function isCvLinkVisit(visit: Visit) {
@@ -91,12 +91,29 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [permission, setPermission] = useState<NotificationPermission | 'unavailable'>('unavailable');
+  const [excluded, setExcluded] = useState(false);
   const openPanel = useRef(open);
   openPanel.current = open;
 
   useEffect(() => {
     if ('Notification' in window) setPermission(Notification.permission);
+    // This panel only renders after signing in, so the browser is the owner's.
+    // Leave it out of the history unless they turned that off here.
+    try {
+      const saved = localStorage.getItem(VISIT_EXCLUSION_KEY);
+      if (saved === null) localStorage.setItem(VISIT_EXCLUSION_KEY, 'on');
+      setExcluded(saved !== 'off');
+    } catch { /* Without storage this browser is recorded like any other. */ }
   }, []);
+
+  function changeExclusion(next: boolean) {
+    try {
+      localStorage.setItem(VISIT_EXCLUSION_KEY, next ? 'on' : 'off');
+      setExcluded(next);
+    } catch {
+      setError('이 브라우저에는 설정을 저장할 수 없습니다.');
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -109,10 +126,12 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
         const all = await fetchVisits('', { signal, summary: active && view === 'summary', engagement: details && !school });
         if (controller.signal.aborted) return;
         if (all.schoolSummaries) setSchoolSummaries(all.schoolSummaries);
-        const newest = all.visits[0];
         const previousId = latestId.current;
-        if (newest && previousId !== null && newest.id > previousId) {
-          const count = all.visits.filter(visit => visit.id > previousId).length;
+        // General visits are listed without a notice.
+        const fresh = previousId === null ? [] : all.visits.filter(visit => visit.id > previousId && !isGeneralVisit(visit));
+        const newest = fresh[0];
+        if (newest) {
+          const count = fresh.length;
           const message = count === 1
             ? `${time.format(visibleActivityTime(newest))} ${visitName(newest)} · ${isCvLinkVisit(newest) ? '자료 링크 클릭' : newest.startedAt >= VISITS_VISIBLE_SINCE ? '새 사이트 방문' : '사이트 활동'}${newest.ref ? ` · ref=${newest.ref}` : ''}`
             : `포트폴리오 새 활동 ${count}건`;
@@ -124,7 +143,7 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
             } catch { /* The admin banner is also available on mobile browsers. */ }
           }
         }
-        latestId.current = Math.max(previousId ?? 0, newest?.id ?? 0);
+        latestId.current = Math.max(previousId ?? 0, all.visits[0]?.id ?? 0);
         const page = details && school ? await fetchVisits(school, { signal, engagement: true }) : all;
         if (!controller.signal.aborted) {
           setRecent(page);
@@ -196,6 +215,10 @@ export function PortfolioVisits({ active, open }: { active: boolean; open: () =>
       </div>
       <div className="admin-visit-settings">
         <span>{date.format(VISITS_VISIBLE_SINCE)} {detailTime.format(VISITS_VISIBLE_SINCE)}부터 · 한국시간 · 15초마다 갱신</span>
+        <label className="admin-visit-exclusion">
+          <input type="checkbox" checked={excluded} onChange={event => changeExclusion(event.target.checked)} />
+          이 브라우저의 방문은 기록하지 않기
+        </label>
         {permission === 'default' && <button type="button" className="secondary" onClick={async () => {
           try { setPermission(await Notification.requestPermission()); } catch { setPermission('unavailable'); }
         }}>브라우저 알림 켜기</button>}

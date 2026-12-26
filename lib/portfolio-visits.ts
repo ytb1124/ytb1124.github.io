@@ -26,6 +26,23 @@ export function visitSourceName(source: VisitSource) {
   return isPortfolioShare(source) ? `/${source} 공유 링크` : schools[source] ?? source;
 }
 
+/** Browsers with this localStorage value set to `on` belong to the owner and are not recorded.
+    scripts/prepare-go-links.mjs reads the same key. */
+export const VISIT_EXCLUSION_KEY = 'taebin-exclude-visits';
+
+export function isExcludedBrowser() {
+  try {
+    return localStorage.getItem(VISIT_EXCLUSION_KEY) === 'on';
+  } catch {
+    return false;
+  }
+}
+
+/** A visit that came without a school, share or `?ref=` link. */
+export function isGeneralVisit({ school, ref, entryPath }: Pick<Visit, 'school' | 'ref' | 'entryPath'>) {
+  return !school && !ref && !entryPath?.startsWith('/go/');
+}
+
 export function portfolioRef(value: unknown) {
   return typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value) ? value : null;
 }
