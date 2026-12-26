@@ -123,10 +123,59 @@ export type SchoolVisitSummary = {
 export type VisitPage = {
   visits: Visit[];
   nextBefore: number | null;
-  schoolSummaries?: SchoolVisitSummary[];
 };
 
-export type LinkClick = Pick<VisitAction, 'number' | 'at' | 'path' | 'label' | 'target' | 'pageTitle'> &
-  Pick<Visit, 'school' | 'country' | 'region' | keyof VisitOrigin> & { visitId: number };
+export type VisitCounts = { visits: number; bots: number };
 
-export type LinkClickPage = { clicks: LinkClick[]; nextCursor: string | null };
+export type VisitOverview = {
+  /** Visits after the `after` id in the request, or null without one. */
+  fresh: VisitCounts | null;
+  /** The last seven days in Seoul, today included. */
+  week: VisitCounts;
+  /** Days without a visit are left out. */
+  daily: (VisitCounts & { day: string })[];
+  notable: Visit[];
+  notableCount: number;
+  /** Pages and reports by how many visits opened them. The home page is left out. */
+  popular: { path: string; label: string; visits: number }[];
+  schoolSummaries: SchoolVisitSummary[];
+};
+
+/** General visits are recorded from this day on, so earlier days look quieter than they were. */
+export const GENERAL_VISITS_SINCE_DAY = '2026-12-27';
+
+export function seoulDay(at: number) {
+  return new Date(at + 9 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/** Crawlers only. Cloud and VPN networks are marked too, but people use them. */
+export function isBotVisit({ automation }: Pick<Visit, 'automation'>) {
+  return automation !== null && automation !== 'hosting';
+}
+
+const institution = /universi|college|school|institut|academ|research|laborator|education|hochschule|\b(?:etri|kaist|postech|unist|gist|dgist|kisti|kreonet|ircam)\b|대학|연구/i;
+
+/** The network's owner when it looks like a university or research institute. */
+export function visitInstitution({ network, automation }: Pick<Visit, 'network' | 'automation'>) {
+  return network && !automation && institution.test(network) ? network : null;
+}
+
+export function visitActiveMs({ engagement }: Pick<Visit, 'engagement'>) {
+  return engagement?.reduce((total, page) => total + page.activeMs, 0) ?? 0;
+}
+
+export type VisitReason = 'link' | 'institution' | 'report' | 'long';
+const longVisitMs = 60_000;
+
+/** Why the owner may want to look at a visit. An empty list means it is an ordinary one. */
+export function visitReasons(visit: Visit): VisitReason[] {
+  if (isBotVisit(visit)) return [];
+  const reasons: VisitReason[] = [];
+  if (visit.school || visit.ref) reasons.push('link');
+  if (visitInstitution(visit)) reasons.push('institution');
+  // A report address opened on its own is often a crawler, so it does not count.
+  const browsed = !visit.entryPath?.startsWith('/go/');
+  if (browsed && visit.actions.some(({ kind, target }) => kind === 'click' && /^\/(?:go\/.*(?:paper|report|article)|reports\/)/.test(target))) reasons.push('report');
+  if (visitActiveMs(visit) >= longVisitMs) reasons.push('long');
+  return reasons;
+}

@@ -1,6 +1,6 @@
 import goLinks from '../../content/go-links.json';
 import { visitAutomation } from './visit-automation';
-import { isSchool, isVisitSource, portfolioRef, referrerSite, visitSourceFromRef, PORTFOLIO_ACTIVE_VIEW_LIMIT_MS, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type LinkClick, type LinkClickPage, type PageEngagement, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitPage } from '../../lib/portfolio-visits';
+import { isSchool, seoulDay, visitReasons, isVisitSource, portfolioRef, referrerSite, visitSourceFromRef, PORTFOLIO_ACTIVE_VIEW_LIMIT_MS, UNATTRIBUTED_SCHOOL_FILTER, VISITS_VISIBLE_SINCE, type PageEngagement, type SchoolLinkClicks, type SchoolVisitSummary, type Visit, type VisitAction, type VisitOverview, type VisitPage } from '../../lib/portfolio-visits';
 
 const batchSize = 20;
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -126,6 +126,10 @@ export async function recordPortfolioEvent(request: Request, db: D1Database, not
   return true;
 }
 
+const visitColumns = `id, NULLIF(school, '') AS school, started_at AS startedAt,
+  COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref, country, region,
+  referrer_site AS referrerSite, referrer_page AS referrerPage, network, automation`;
+
 type VisitRow = Omit<Visit, 'actions'> & ({ number: null } | VisitAction);
 
 function readSchoolFilter(url: URL) {
@@ -133,31 +137,85 @@ function readSchoolFilter(url: URL) {
   return school === UNATTRIBUTED_SCHOOL_FILTER ? '' : isVisitSource(school) ? school : null;
 }
 
-export async function readPortfolioLinkClicks(db: D1Database, url: URL): Promise<LinkClickPage> {
-  const school = readSchoolFilter(url);
-  const descending = url.searchParams.get('order') === 'desc';
-  const direction = descending ? 'DESC' : 'ASC';
-  const boundary = descending ? '<' : '>';
-  const parts = url.searchParams.get('cursor')?.split('.').map(Number) ?? [];
-  const [at, visitId, number] = parts.length === 3 && parts.every(value => Number.isSafeInteger(value) && value > 0)
-    ? parts : [null, null, null];
-  const { results } = await db.prepare(`
-    SELECT a.visit_id AS visitId, a.number, a.at, a.path, a.label, a.target, a.page_title AS pageTitle,
-      NULLIF(v.school, '') AS school, v.country, v.region,
-      v.referrer_site AS referrerSite, v.referrer_page AS referrerPage, v.network, v.automation
-    FROM portfolio_actions a JOIN portfolio_visits v ON v.id = a.visit_id
-    WHERE a.kind = 'click' AND a.at >= ?
-      AND (? IS NULL OR v.school = ?)
-      AND (? IS NULL OR (a.at, a.visit_id, a.number) ${boundary} (?, ?, ?))
-    ORDER BY a.at ${direction}, a.visit_id ${direction}, a.number ${direction}
-    LIMIT ?
-  `).bind(VISITS_VISIBLE_SINCE, school, school, at, at, visitId, number, batchSize + 1).all<LinkClick>();
+/** `bots=0` leaves out crawlers. Cloud and VPN networks stay, because people use them too. */
+function hidesBots(url: URL) {
+  return url.searchParams.get('bots') === '0' ? 1 : 0;
+}
 
-  const clicks = results.slice(0, batchSize);
-  const last = clicks.at(-1);
+const notBot = "(automation IS NULL OR automation = 'hosting')";
+const day = 86_400_000;
+const notableLimit = 5;
+const popularLimit = 6;
+
+/** Counts each page or report once per visit. Both languages count as one. */
+function popularContent(visits: Iterable<Visit>): VisitOverview['popular'] {
+  const found = new Map<string, VisitOverview['popular'][number]>();
+  for (const visit of visits) {
+    const seen = new Set<string>();
+    for (const { kind, path, label, target } of visit.actions) {
+      const link = path.startsWith('/go/') ? path : target;
+      const opened = kind === 'page' ? path.replace(/^\/ko(?=\/|$)/, '') || '/' : link.startsWith('/go/') ? link.replace(/-ko$/, '') : '';
+      if (!opened || opened === '/' || isVisitSource(opened.slice(1)) || seen.has(opened)) continue;
+      seen.add(opened);
+      const item = found.get(opened) ?? { path: opened, label, visits: 0 };
+      item.visits += 1;
+      found.set(opened, item);
+    }
+  }
+  return [...found.values()].sort((a, b) => b.visits - a.visits).slice(0, popularLimit);
+}
+
+/** What the owner should see first: how many visits are new, and which ones stand out. */
+export async function readPortfolioOverview(db: D1Database, url: URL): Promise<VisitOverview> {
+  const now = Date.now();
+  const after = Number(url.searchParams.get('after'));
+  const hasAfter = Number.isSafeInteger(after) && after > 0;
+  const since = Math.max(VISITS_VISIBLE_SINCE, now - 30 * day);
+  const weekStart = Date.parse(`${seoulDay(now - 6 * day)}T00:00:00+09:00`);
+  const recent = `SELECT id FROM portfolio_visits WHERE started_at >= ? AND ${notBot} ORDER BY id DESC LIMIT 300`;
+
+  const [counts, dailyRows, visitRows, actionRows, engagementRows] = await db.batch([
+    db.prepare(`
+      SELECT
+        COALESCE(SUM(id > ? AND ${notBot}), 0) AS freshVisits, COALESCE(SUM(id > ? AND NOT ${notBot}), 0) AS freshBots,
+        COALESCE(SUM(started_at >= ? AND ${notBot}), 0) AS weekVisits, COALESCE(SUM(started_at >= ? AND NOT ${notBot}), 0) AS weekBots
+      FROM portfolio_visits WHERE started_at >= ?
+    `).bind(hasAfter ? after : 0, hasAfter ? after : 0, weekStart, weekStart, VISITS_VISIBLE_SINCE),
+    db.prepare(`
+      SELECT date(started_at / 1000 + 32400, 'unixepoch') AS day,
+        SUM(${notBot}) AS visits, SUM(NOT ${notBot}) AS bots
+      FROM portfolio_visits WHERE started_at >= ? GROUP BY day ORDER BY day
+    `).bind(since),
+    db.prepare(`SELECT ${visitColumns} FROM portfolio_visits WHERE id IN (${recent}) ORDER BY id DESC`).bind(since),
+    db.prepare(`
+      SELECT visit_id AS visitId, number, kind, at, path, label, target, page_title AS pageTitle
+      FROM portfolio_actions WHERE visit_id IN (${recent}) ORDER BY visit_id, number
+    `).bind(since),
+    db.prepare(`
+      SELECT visit_id AS visitId, path, MAX(page_title) AS pageTitle,
+        SUM(active_ms) AS activeMs, MAX(scroll_depth) AS scrollDepth
+      FROM portfolio_page_engagement WHERE visit_id IN (${recent})
+      GROUP BY visit_id, path ORDER BY activeMs DESC
+    `).bind(since),
+  ]);
+
+  const visits = new Map((visitRows.results as Omit<Visit, 'actions'>[]).map(visit => [visit.id, { ...visit, actions: [] } as Visit]));
+  for (const { visitId, ...action } of actionRows.results as (VisitAction & { visitId: number })[]) visits.get(visitId)?.actions.push(action);
+  for (const { visitId, ...page } of engagementRows.results as (PageEngagement & { visitId: number })[]) {
+    const visit = visits.get(visitId);
+    if (visit) (visit.engagement ??= []).push(page);
+  }
+
+  const { freshVisits, freshBots, weekVisits, weekBots } = counts.results[0] as Record<string, number>;
+  const notable = [...visits.values()].filter(visit => visitReasons(visit).length > 0);
   return {
-    clicks,
-    nextCursor: last && results.length > batchSize ? `${last.at}.${last.visitId}.${last.number}` : null,
+    fresh: hasAfter ? { visits: freshVisits, bots: freshBots } : null,
+    week: { visits: weekVisits, bots: weekBots },
+    daily: dailyRows.results as VisitOverview['daily'],
+    notable: notable.slice(0, notableLimit),
+    notableCount: notable.length,
+    popular: popularContent(visits.values()),
+    schoolSummaries: await readSchoolSummaries(db),
   };
 }
 
@@ -217,11 +275,10 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
   const schoolFilter = readSchoolFilter(url);
   const history = db.prepare(`
     WITH recent AS (
-      SELECT id, NULLIF(school, '') AS school, started_at AS startedAt,
-        COALESCE(entry_path, '/' || NULLIF(school, '')) AS entryPath, ref, country, region,
-        referrer_site AS referrerSite, referrer_page AS referrerPage, network, automation
+      SELECT ${visitColumns}
       FROM portfolio_visits
       WHERE id < ? AND (? IS NULL OR school = ?)
+        AND (? = 0 OR automation IS NULL OR automation = 'hosting')
         AND (started_at >= ? OR EXISTS (
           SELECT 1 FROM portfolio_actions a WHERE a.visit_id = portfolio_visits.id AND a.at >= ?
         ))
@@ -237,15 +294,13 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
     Number.isSafeInteger(before) && before > 0 ? before : Number.MAX_SAFE_INTEGER,
     schoolFilter,
     schoolFilter,
+    hidesBots(url),
     VISITS_VISIBLE_SINCE,
     VISITS_VISIBLE_SINCE,
     batchSize + 1,
     VISITS_VISIBLE_SINCE,
   ).all<VisitRow>();
-  const [{ results }, schoolSummaries] = await Promise.all([
-    history,
-    url.searchParams.get('summary') === '1' ? readSchoolSummaries(db) : undefined,
-  ]);
+  const { results } = await history;
 
   const visits = new Map<number, Visit>();
   for (const row of results) {
@@ -277,5 +332,5 @@ export async function readPortfolioVisits(db: D1Database, url: URL): Promise<Vis
       if (visit) (visit.engagement ??= []).push(data);
     }
   }
-  return { visits: page, nextBefore: visits.size > batchSize ? page[page.length - 1].id : null, schoolSummaries };
+  return { visits: page, nextBefore: visits.size > batchSize ? page[page.length - 1].id : null };
 }

@@ -1,4 +1,4 @@
-import type { VisitAction } from '../../lib/portfolio-visits';
+import { isVisitSource, type VisitAction } from '../../lib/portfolio-visits';
 
 const reportTitles: Record<string, string> = {
   'l-isa-report': 'L-ISA 보고서',
@@ -24,6 +24,21 @@ function reportLink(path: string) {
 
 export function activityLabel({ label, path, target }: Activity) {
   return (reportLink(path) ?? reportLink(target))?.title ?? label.replace(/^CV · /, '');
+}
+
+export function isReport({ path, target }: Pick<Activity, 'path' | 'target'>) {
+  return Boolean(reportLink(path) ?? reportLink(target)) || target.startsWith('/reports/');
+}
+
+const pageNames: Record<string, string> = {
+  '/': '홈', '/profile': '소개', '/projects': '프로젝트 목록', '/music-production': '음악 작업', '/publications': '논문 목록', '/contact': '연락처',
+};
+
+/** A short Korean name for the main pages. Other pages keep their own title. */
+export function pageName(path: string, title: string) {
+  const page = path.replace(/^\/ko(?=\/|$)/, '') || '/';
+  // School and share links show the home page at their own address.
+  return pageNames[isVisitSource(page.slice(1)) ? '/' : page] ?? title;
 }
 
 export function pageLanguage(path: string) {
